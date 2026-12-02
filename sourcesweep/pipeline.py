@@ -55,7 +55,8 @@ def run(cfg, out, days=None, use_ai=True, history_dir=None, progress=print, hub=
         if quiet:
             skipped = True
             progress("No new relevant sources since the last scan: skipping the briefing")
-            story = (f"## State of the field\nNo material changes since the last scan ({change_summary['since']}): "
+            story = (f"## {screen.NEW_HEAD}\n- Nothing material: no new relevant sources and no trial changes.\n\n"
+                     f"## State of the field\nNo material changes since the last scan ({change_summary['since']}): "
                      "no new relevant sources and no trial changes. The previous report's briefing still stands; "
                      "the sources below are re-checked and current.")
         else:

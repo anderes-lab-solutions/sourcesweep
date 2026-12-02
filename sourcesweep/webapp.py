@@ -77,6 +77,7 @@ CSS = """
 .ss-feed a{color:#111827;text-decoration:none}.ss-feed a:hover{color:#1F4FD8;text-decoration:underline}
 .ss-note{color:#4B5563;font-size:.8rem;margin-top:2px}.ss-when{color:#4B5563;font-size:.8rem;text-align:right}
 .ss-scroll{overflow-x:auto}
+.ss-deck thead th{background:#1E3A4C;color:#fff;padding:8px 10px}.ss-deck td{padding:10px}.ss-deck tbody tr:nth-child(even){background:#F8FAFC}.ss-ul{margin:0;padding-left:16px}.ss-ul li{margin:0 0 3px}.ss-alias{font-style:italic;color:#4B5563;font-size:.82rem}.ss-new{margin:4px 0 8px;padding-left:20px}.ss-new li{margin:0 0 6px;line-height:1.45}
 .ss-table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
 .ss-table th{text-align:left;color:#4B5563;font-weight:500;font-size:.75rem;padding:6px 8px 6px 0;border-bottom:1px solid #E5E7EB}
 .ss-table td{padding:9px 8px 9px 0;border-top:1px solid #F1F5F9;vertical-align:top}.ss-nw{white-space:nowrap;color:#4B5563}
@@ -271,6 +272,31 @@ def _stage_colors(stage):
     return PILL["grey"]
 
 
+_CITE_RE = __import__("re").compile(r"\[((?:[SM]\d+\s*,?\s*)+)\]")
+
+
+def _cited(text, lookup):
+    """Escape text and turn [S#] / [M#] citations into chips linking to the source (title on hover)."""
+    out, pos = "", 0
+    for m in _CITE_RE.finditer(text or ""):
+        out += e(text[pos:m.start()]).rstrip()
+        for c in __import__("re").findall(r"[SM]\d+", m.group(1)):
+            x = lookup.get(c)
+            out += (f" <a class='ss-sid' href='{e(x.get('url', ''))}' target='_blank' title='{e(x.get('title', ''))}'>{c}</a>" if x
+                    else f" <span class='ss-sid'>{c}</span>")
+        pos = m.end()
+    return out + e((text or "")[pos:])
+
+
+def _md_bullets(md, lookup):
+    """A briefing's bullet list as HTML with citation chips (bold **x** kept)."""
+    items = [l.strip()[2:] for l in (md or "").splitlines() if l.strip().startswith(("- ", "* "))]
+    bold = lambda h: __import__("re").sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", h)
+    if not items:
+        return f"<p>{bold(_cited(md, lookup))}</p>" if md else ""
+    return "<ol class='ss-new'>" + "".join(f"<li>{bold(_cited(i, lookup))}</li>" for i in items) + "</ol>"
+
+
 def _open(run, cfg, slug):
     st.session_state.view = {"path": run["path"], "title": f"{cfg['name']} · {run['name']}", "stem": f"{slug}_{run['name']}"}
     st.rerun()
@@ -361,29 +387,36 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
         h.markdown(f"<h3 class='ss-h3'>What changed{' since ' + e(fmt(prev['date'])) if prev else ''}</h3>", unsafe_allow_html=True)
         if link.button("Open full report →", key=f"full_{slug}", type="tertiary", width="stretch"):
             _open(latest, cfg, slug)
+        whats_new = overview.section(brief, screen.NEW_HEAD)
+        if whats_new:
+            lookup = {i["sid"]: i for i in items}
+            st.markdown("<p class='ss-muted' style='margin:0 0 4px'>AI briefing, most important first</p>" + _md_bullets(whats_new, lookup),
+                        unsafe_allow_html=True)
         if not prev:
             st.markdown("<p class='ss-muted'>This is the first routine scan for this profile. Changes show here after the next one.</p>", unsafe_allow_html=True)
         else:
-            rows = []
-            for c in changes[:4]:
-                i = c["item"]
-                rows.append((_pill("Trial update", TAGC["Trial update"]),
-                             f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>: {e(c['field'])} {e(c['before'])} → {e(c['now'])}",
-                             f"{e(i['sid'])} · registry"))
-            for i in new_rel[: 10 - len(rows)]:
-                tag = overview.TAG.get(i["kind"], "Source")
-                note = scr.get(i["sid"], {}).get("note") or ""
-                rows.append((_pill(tag, TAGC.get(tag, PILL["grey"])),
-                             f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>" + (f"<div class='ss-note'>{e(note)}</div>" if note else ""),
-                             f"{e(i['sid'])} · {e(str(i.get('date', '')))}"))
-            if rows:
-                st.markdown("<div class='ss-feed'>" + "".join(f"<div class='ss-row'><div>{a}</div><div>{b}</div><div class='ss-when'>{c}</div></div>" for a, b, c in rows)
-                            + "</div>", unsafe_allow_html=True)
-                more = len(new_rel) + len(changes) - len(rows)
-                st.markdown(f"<p class='ss-muted'>{len(new_all)} new sources in all{f'; {more} more relevant changes in the full report' if more > 0 else ''}.</p>",
-                            unsafe_allow_html=True)
-            else:
-                st.markdown(f"<p class='ss-muted'>No new relevant sources or trial changes since {e(fmt(prev['date']))}.</p>", unsafe_allow_html=True)
+            feed = st.expander(f"New sources and trial changes ({len(new_rel) + len(changes)})", expanded=not whats_new)
+            with feed:
+                rows = []
+                for c in changes[:4]:
+                    i = c["item"]
+                    rows.append((_pill("Trial update", TAGC["Trial update"]),
+                                 f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>: {e(c['field'])} {e(c['before'])} → {e(c['now'])}",
+                                 f"{e(i['sid'])} · registry"))
+                for i in new_rel[: 10 - len(rows)]:
+                    tag = overview.TAG.get(i["kind"], "Source")
+                    note = scr.get(i["sid"], {}).get("note") or ""
+                    rows.append((_pill(tag, TAGC.get(tag, PILL["grey"])),
+                                 f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>" + (f"<div class='ss-note'>{e(note)}</div>" if note else ""),
+                                 f"{e(i['sid'])} · {e(str(i.get('date', '')))}"))
+                if rows:
+                    st.markdown("<div class='ss-feed'>" + "".join(f"<div class='ss-row'><div>{a}</div><div>{b}</div><div class='ss-when'>{c}</div></div>" for a, b, c in rows)
+                                + "</div>", unsafe_allow_html=True)
+                    more = len(new_rel) + len(changes) - len(rows)
+                    st.markdown(f"<p class='ss-muted'>{len(new_all)} new sources in all{f'; {more} more relevant changes in the full report' if more > 0 else ''}.</p>",
+                                unsafe_allow_html=True)
+                else:
+                    st.markdown(f"<p class='ss-muted'>No new relevant sources or trial changes since {e(fmt(prev['date']))}.</p>", unsafe_allow_html=True)
 
     a, b = st.columns([1, 1], gap="medium")
     with a, st.container(border=True):
@@ -401,7 +434,9 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
         st.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
         for n, r in enumerate(rs[:5]):
             used = (r["run"] or {}).get("profile") or {}
-            label = f"{fmt(r['date'])} · {(r['kind'] or ('scheduled' if r['run'] else 'Claude session')).split(',')[0]}"
+            eng = str((r["run"] or {}).get("engine", ""))
+            how = r["kind"] or ("Claude session" if (not r["run"] or "Claude session" in eng) else "scheduled")
+            label = f"{fmt(r['date'])} · {how.split(',')[0]}"
             if used.get("days"):
                 label += f" · {used['days']} days"
             if st.button(label, key=f"rr_{slug}_{n}", type="tertiary", width="stretch", icon=":material/description:"):
@@ -412,66 +447,94 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
 
 
 def _assets_card(p, slug, latest, items, brief):
-    """Key assets: the profile's master asset table (every program any run reported, ranked by stage), with the
-    programs that are new in the latest scan called out. Profiles without one show the latest briefing's table."""
+    """Key assets: the profile's master asset table (every program any run reported, ranked by stage), in the
+    report's columns, with programs new in the latest scan tagged. Profiles without one show the latest briefing's
+    table. Below it, the same programs grouped one row per asset, laid out for slides."""
     hist = p["folder"] / "history"
     am = master.load_assets(hist)
-    src = master.load(hist)["sources"]
-    by_mid = {e["mid"]: e for e in src.values()}
-    plain = master._plain
+    by_mid = {x["mid"]: x for x in master.load(hist)["sources"].values()}
     if am["rows"]:
-        rows = [{"id": r["id"], "asset": plain(r["asset"]), "company": plain(r["company"]), "mechanism": plain(r["mechanism"]),
-                 "stage": plain(r["stage"]), "trial": plain(r["trial"]), "result": plain(r["result"]),
-                 "src": master.latest_source(r, by_mid), "new": r.get("new_in") == latest["name"] and len(am["runs"]) > 1,
-                 "updated": r.get("last_updated")} for r in master.ranked(am)]
+        lookup = by_mid
+        rows = [dict(r, src=master.latest_source(r, by_mid), new=r.get("new_in") == latest["name"] and len(am["runs"]) > 1)
+                for r in master.ranked(am)]
     else:
-        by_sid = {i["sid"]: i for i in items}
-        rows = []
-        for r in overview.ranked_assets(brief)[0]:
-            s_ = by_sid.get(r["last_sid"])
-            rows.append(dict(r, id="", src=({"mid": s_["sid"], "url": s_["url"], "title": s_["title"], "date": r["last"]} if s_ else None),
-                             new=False, updated=""))
-    st.markdown(f"<h3 class='ss-h3'>Key assets{f' ({len(rows)})' if rows else ''} <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
-                "every program reported so far, most advanced stage first</span></h3>", unsafe_allow_html=True)
+        lookup = {i["sid"]: i for i in items}
+        head, raw = overview.assets_table(brief, keep_cites=True)
+        col = {h.lower(): n for n, h in enumerate(head)}
+        get = lambda r, k: r[col[k]] if k in col and col[k] < len(r) else ""
+        rows = [{"id": "", "asset": get(r, "asset"), "company": get(r, "company"), "mechanism": get(r, "mechanism"),
+                 "stage": get(r, "stage"), "trial": get(r, "lead trial"), "result": get(r, "latest result") or get(r, "what happened"),
+                 "src": None, "new": False, "last_updated": ""} for r in raw]
+        rows.sort(key=lambda r: overview.stage_rank(master._plain(r["stage"])))
+    plain = master._plain
+    st.markdown(f"<h3 class='ss-h3'>Key assets & companies{f' ({len(rows)})' if rows else ''} <span class='ss-muted' "
+                "style='font-size:.8rem;font-weight:400'>every program reported so far, most advanced stage first</span></h3>",
+                unsafe_allow_html=True)
     if not rows:
         st.markdown("<p class='ss-muted'>No key assets table yet (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
         return
-    new = [r for r in rows if r["new"]]
-    if new:
-        st.markdown("<p style='margin:4px 0 2px;font-weight:600'>New assets from this scan</p><p class='ss-muted' style='margin:0 0 8px'>"
-                    + ", ".join(e(f"{r['asset']} ({r['stage']})") for r in new) + "; added to the table below.</p>", unsafe_allow_html=True)
-    show_trial = any(r["trial"] for r in rows)
 
     def last_cell(r):
         x = r["src"]
         if not x:
             return ""
-        tip = " · ".join(t for t in (x.get("mid"), x.get("title")) if t)
-        return (f"<span class='ss-nw'>{e(str(x.get('date', '')))} · <a href='{e(x.get('url', ''))}' target='_blank' title='{e(tip)}' "
-                f"class='ss-sid'>{e(x.get('mid', ''))}</a></span>")
+        return (f"<span class='ss-nw'>{e(str(x.get('date', '')))}</span><br><a href='{e(x.get('url', ''))}' target='_blank' "
+                f"title='{e(x.get('title', ''))}' class='ss-sid'>{e(x.get('mid', ''))}</a>")
     trs = ""
     for r in rows:
-        co = f"<div class='ss-note'>{e(r['company'])}</div>" if r["company"] else ""
-        badge = " " + _pill("New", ("#DBEAFE", "#1E40AF")) if r["new"] else ""
-        stage = _pill(r["stage"], _stage_colors(r["stage"])) if r["stage"] else ""
-        trial = f"<td>{e(r['trial'])}</td>" if show_trial else ""
-        trs += f"<tr><td><b>{e(r['asset'])}</b>{badge}{co}</td><td>{stage}</td>{trial}<td>{e(r['result'])}</td><td>{last_cell(r)}</td></tr>"
-    ths = "".join(f"<th>{h_}</th>" for h_ in ("Asset", "Stage") + (("Lead trial",) if show_trial else ())
-                  + ("Latest result" if show_trial else "Latest update", "Most recent source"))
-    st.markdown(f"<div class='ss-scroll'><table class='ss-table'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
+        badge = "<br>" + _pill("New", ("#DBEAFE", "#1E40AF")) if r["new"] else ""
+        trs += (f"<tr><td><b>{e(plain(r['asset']))}</b>{badge}</td><td>{e(plain(r['company']))}</td>"
+                f"<td>{_cited(r['mechanism'], lookup)}</td><td>{_cited(r['stage'], lookup)}</td><td>{_cited(r['trial'], lookup)}</td>"
+                f"<td>{_cited(r['result'], lookup)}</td><td>{last_cell(r)}</td></tr>")
+    ths = "".join(f"<th>{h}</th>" for h in ("Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Last mention"))
+    st.markdown(f"<div class='ss-scroll'><table class='ss-table ss-assets'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
                 unsafe_allow_html=True)
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Most recent source date",
+    w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Last mention",
                 "Source ID", "Source title", "Source link", "Last updated"])
     for r in rows:
         x = r["src"] or {}
-        w.writerow([r["asset"], r["company"], r["mechanism"], r["stage"], r["trial"], r["result"], x.get("date", ""),
-                    x.get("mid", ""), x.get("title", ""), x.get("url", ""), r["updated"]])
+        w.writerow([plain(r["asset"]), plain(r["company"]), plain(r["mechanism"]), plain(r["stage"]), plain(r["trial"]),
+                    plain(r["result"]), x.get("date", ""), x.get("mid", ""), x.get("title", ""), x.get("url", ""), r.get("last_updated", "")])
     st.download_button("Download table (CSV)", buf.getvalue(), f"{slug}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
                        icon=":material/download:", help="Every row with its most recent source's title, link and ID.")
     st.caption("Programs a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
                "click it to open the source. All sources are in the Source list tab.")
+    _deck_table(slug, rows, lookup)
+
+
+def _deck_table(slug, rows, lookup):
+    """One row per asset with all its trials and results: ready to copy into a slide."""
+    plain = master._plain
+    groups = overview.by_asset(rows)
+    short = lambda stg: plain(stg).replace("Phase ", "Ph ")
+    st.markdown(f"<h3 class='ss-h3' style='margin-top:18px'>By asset ({len(groups)}) <span class='ss-muted' "
+                "style='font-size:.8rem;font-weight:400'>one row per asset with all its trials, for slides</span></h3>",
+                unsafe_allow_html=True)
+    trs, md = "", ["| Mechanism | Agent | Company | Stage | Trials | Key results |", "|---|---|---|---|---|---|"]
+    for g in groups:
+        ps = g["programs"]
+        top = ps[0]
+        new = " " + _pill("New", ("#DBEAFE", "#1E40AF")) if any(r["new"] for r in ps) else ""
+        agent = (f"<b>{e(g['asset'])}</b>{new}" + (f"<div class='ss-alias'>{e(g['aliases'])}</div>" if g["aliases"] else "")
+                 + f"<div class='ss-note'>{e(plain(g['company']))}</div>"
+                 + f"<div style='margin-top:4px'>{_pill(plain(top['stage']), _stage_colors(plain(top['stage'])))}</div>")
+        trials = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['trial'], lookup)}</li>" for r in ps if plain(r["trial"]))
+        found = [r for r in ps if plain(r["result"]) and not plain(r["result"]).lower().startswith(("no results", "no new results"))]
+        res = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['result'], lookup)}</li>" for r in found) or "<li class='ss-muted'>No results reported yet</li>"
+        trs += (f"<tr><td>{_cited(g['mechanism'], lookup) or '<span class=ss-muted>Not stated</span>'}</td><td>{agent}</td>"
+                f"<td><ul class='ss-ul'>{trials}</ul></td><td><ul class='ss-ul'>{res}</ul></td></tr>")
+        md.append("| " + " | ".join(x.replace("|", "/") for x in (
+            plain(g["mechanism"]) or "Not stated", g["asset"] + (f" ({g['aliases']})" if g["aliases"] else ""), plain(g["company"]),
+            plain(top["stage"]), "<br>".join(f"{short(r['stage'])}: {plain(r['trial'])}" for r in ps if plain(r["trial"])),
+            "<br>".join(f"{short(r['stage'])}: {plain(r['result'])}" for r in found) or "No results reported yet")) + " |")
+    ths = "".join(f"<th>{h}</th>" for h in ("Mechanism", "Agent", "Trials", "Key results"))
+    st.markdown(f"<div class='ss-scroll'><table class='ss-table ss-deck'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
+                unsafe_allow_html=True)
+    st.download_button("Download by-asset table (Markdown)", "\n".join(md) + "\n", f"{slug}_assets_by_asset.md", "text/markdown",
+                       key=f"amd_{slug}", icon=":material/download:",
+                       help="Pastes into PowerPoint, Word or Google Docs as a table via a Markdown converter, or edit as text.")
 
 
 def _source_list(p):

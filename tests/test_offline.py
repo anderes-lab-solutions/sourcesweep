@@ -435,3 +435,17 @@ def test_reports_do_not_list_uncited_sources(tmp_path):
     (tmp_path / "briefing.md").write_text(md)
     (tmp_path / "screening.json").write_text(json.dumps(scr))
     assert "not cited above" not in md and "not cited above" not in scanner.render(tmp_path).read_text()
+
+
+def test_whats_new_section_and_by_asset():
+    from sourcesweep import overview, screen
+    brief = "# X\n## What's new since the last scan\n- **A approved** [S1]\n- B [S2]\n\n## State of the field\nText [S1]\n"
+    assert overview.section(brief, screen.NEW_HEAD).splitlines() == ["- **A approved** [S1]", "- B [S2]"]
+    assert overview.section(brief, "Missing") == ""
+    assert screen._from_first_section("junk\n" + brief[4:]).startswith("## What's new")
+    rows = [{"asset": "Tgt (ABC-1)", "company": "Co", "mechanism": "Not stated in sources", "stage": "Phase 3", "trial": "T3", "result": "r3"},
+            {"asset": "Tgt", "company": "Co", "mechanism": "Kinase inhibitor [M2]", "stage": "Phase 1", "trial": "T1", "result": "r1"},
+            {"asset": "Other", "company": "Co2", "mechanism": "", "stage": "Phase 2", "trial": "", "result": ""}]
+    g = overview.by_asset(rows)
+    assert [x["asset"] for x in g] == ["Tgt", "Other"]
+    assert g[0]["aliases"] == "ABC-1" and g[0]["mechanism"] == "Kinase inhibitor [M2]" and len(g[0]["programs"]) == 2

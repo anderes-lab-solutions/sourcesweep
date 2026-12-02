@@ -173,8 +173,12 @@ Create `briefing.md` in `$OUT`:
 Window: <start> to <end> · <N> sources screened (<n3> directly relevant, <n2> context)
 Source status: <any failures>
 
+## What's new since the last scan
+(Only when changes are tracked.) 3–6 bullets, most important first: approvals, filings and pivotal readouts; then
+new competitors, trials and data; then deals, financings and conferences. One or two sentences each, cited [S#].
+If a source is new to the scan but older (e.g. a trial registered earlier), say so.
 ## State of the field
-2–3 short paragraphs, max 250 words, every claim cited [S#]. Lead with what changed, if tracked.
+2–3 short paragraphs, max 250 words, every claim cited [S#].
 ## Key assets & companies
 | Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
 |---|---|---|---|---|---|---|

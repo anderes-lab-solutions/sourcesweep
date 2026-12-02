@@ -130,6 +130,33 @@ def assets_table(brief, keep_cites=False):
     return [clean(c) for c in rows[0]], [[clean(c) for c in r] for r in rows[1:]]
 
 
+def section(brief, title):
+    """The body of one '## title' section of a briefing ('' if absent)."""
+    m = re.search(r"^##\s+" + re.escape(title) + r"\s*$(.*?)(?=^##\s|\Z)", brief or "", re.M | re.S | re.I)
+    return m.group(1).strip() if m else ""
+
+
+def by_asset(rows):
+    """Group per-program rows (master asset rows, ranked) into one entry per asset for a slide-style table:
+    name and aliases, company, mechanism, and every program's stage, trial and result, most advanced first."""
+    import re as _re
+    groups = {}
+    for r in rows:
+        key = _re.sub(r"\s*\(.*?\)", "", r["asset"]).strip().lower()
+        g = groups.setdefault(key, {"asset": "", "aliases": "", "company": "", "mechanism": "", "programs": []})
+        name = _re.sub(r"\s*\(.*?\)", "", r["asset"]).strip()
+        alias = "; ".join(_re.findall(r"\((.*?)\)", r["asset"]))
+        g["asset"] = g["asset"] or name
+        if len(alias) > len(g["aliases"]):
+            g["aliases"] = alias
+        g["company"] = g["company"] or r.get("company", "")
+        mech = r.get("mechanism", "")
+        if not g["mechanism"] and mech and not _re.match(r"not stated", _re.sub(r"\[.*?\]", "", mech).strip(), _re.I):
+            g["mechanism"] = mech
+        g["programs"].append(r)
+    return list(groups.values())
+
+
 def mix(items, scr):
     """Per source type: total and counts by relevance, in a fixed order."""
     out = []

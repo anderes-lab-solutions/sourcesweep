@@ -224,6 +224,19 @@ WRITING_RULES = """Rules, all of them:
 - A source may be cited in more than one section."""
 
 
+NEW_HEAD = "What's new since the last scan"
+WHATS_NEW = f"""There are changes since the previous scan. Open with a "{NEW_HEAD}" section: 3-6 bullets, the most important
+first (approvals, filings and pivotal readouts; then new competitors, trials and data; then deals, financings and
+conferences). Each bullet one or two sentences, cited. Only what is new in this window or new to these scans; if a
+source was first picked up now but is older (e.g. a trial registered earlier), say so. Then "State of the field" as usual."""
+
+
+def _from_first_section(text):
+    """Drop anything the model wrote before the first briefing section."""
+    hits = [i for i in (text.find("## " + NEW_HEAD), text.find("## State of the field")) if i >= 0]
+    return text[min(hits):] if hits else text
+
+
 def narrative(cfg, items, scr, usage, window, changes_md="", known_assets=""):
     """State of the field, key assets table and biology/science bullets, citing [S#], then a citation check."""
     if not available():
@@ -240,17 +253,16 @@ def narrative(cfg, items, scr, usage, window, changes_md="", known_assets=""):
     if known_assets and "| A" in known_assets:
         changes += ("\n\nPrograms already in the master asset table (for reference only; cite nothing from it). For a program "
                     "already listed, reuse its Asset and Lead trial wording exactly, so the rows can be matched:\n" + known_assets)
+    new_sec = f"## {NEW_HEAD}\n3-6 bullets, the most important first (see above).\n\n" if changes_md else ""
     prompt = f"""Write a landscape briefing for this reader:
 {cfg.get('context') or 'A biotech analyst following: ' + ', '.join(cfg['keywords'])}
 
 Window: {window[0]} to {window[1]}.
 {changes}
 {WRITING_RULES}
-If there are changes since the previous scan, open "State of the field" with them.
-
-Reply in markdown with exactly these three sections and nothing else:
-
-## State of the field
+{WHATS_NEW if changes_md else ''}
+Reply in markdown with exactly these sections and nothing else:
+{new_sec}## State of the field
 2-3 short paragraphs, at most 300 words in total.
 
 ## Key assets & companies
@@ -264,8 +276,7 @@ SOURCES:
     text = call(prompt, usage, max_tokens=6000).strip()
     if usage.last_stop == "max_tokens":
         text = call(prompt, usage, max_tokens=12000).strip()
-    i = text.find("## State of the field")
-    text = text[i:] if i >= 0 else text
+    text = _from_first_section(text)
     known = {it["sid"] for it in items}
     text = _strip_unknown_cites(text, known)
     checked, usage.check = check_briefing(text, items, scr, usage)
@@ -311,7 +322,7 @@ SOURCES (full text as available):
     if "=== CHANGES ===" not in out or "## State of the field" not in out:
         return text, ["citation check did not return a usable result; draft kept"]
     body, changes = out.split("=== CHANGES ===", 1)
-    body = body[body.find("## State of the field"):].strip()
+    body = _from_first_section(body).strip()
     changes = [c.strip("- ").strip() for c in changes.strip().splitlines() if c.strip().startswith("-")]
     return body, [c for c in changes if c.lower() != "none"]
 
