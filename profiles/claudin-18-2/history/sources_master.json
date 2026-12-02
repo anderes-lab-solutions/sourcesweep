@@ -1,0 +1,5139 @@
+{
+ "name": "Claudin 18.2 (example)",
+ "next": 271,
+ "runs": [
+  "2026-11-24"
+ ],
+ "sources": {
+  "trial:NCT07554742": {
+   "mid": "M1",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S1"
+    }
+   ],
+   "title": "Non-Invasive Detection of claudin18.2 in Pancreatic and Gastric/Gastroesophageal Junction Cancer by [68Ga]Ga-NODAGA-SNA014 PET Imaging",
+   "url": "https://clinicaltrials.gov/study/NCT07554742",
+   "venue": "Ruijin Hospital",
+   "date": "2026-04-28",
+   "rel": 2,
+   "note": "Non-invasive CLDN18.2 detection study",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07704866": {
+   "mid": "M2",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S2"
+    }
+   ],
+   "title": "A Phase I/II Study of FG-M108 Plus FG-B901 in Advanced CLDN18.2-Positive Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07704866",
+   "venue": "FutureGen Biopharmaceutical (Beijing) Co., Ltd",
+   "date": "2026-07-15",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07024615": {
+   "mid": "M3",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S3"
+    }
+   ],
+   "title": "A Study of ASP2138 Given Before Surgery, Then Chemotherapy After Surgery, in People With Pancreatic Ductal Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07024615",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-11-13",
+   "rel": 3,
+   "note": "ASP2138 (CLDN18.2\u00d7CD3) perioperative study",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05365581": {
+   "mid": "M4",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S4"
+    }
+   ],
+   "title": "A Study of ASP2138 Given by Itself or Given With Other Cancer Treatments in Adults With Stomach Cancer, Gastroesophageal Junction Cancer, or Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT05365581",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-09-11",
+   "rel": 3,
+   "note": "ASP2138 alone or in combination",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07673887": {
+   "mid": "M5",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S5"
+    }
+   ],
+   "title": "A Study of ASP2138 Together With Chemotherapy and Pembrolizumab in Adults With Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07673887",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-11-09",
+   "rel": 3,
+   "note": "ASP2138 + chemo + pembrolizumab",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07795346": {
+   "mid": "M6",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S6"
+    }
+   ],
+   "title": "A Study of ATG-022 Compared With Investigator's Choice of Treatment in Claudin 18.2-Positive Advanced Gastric or Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07795346",
+   "venue": "Antengene Biologics Limited",
+   "date": "2026-10-29",
+   "rel": 3,
+   "note": "ATG-022 (Antengene) randomized study",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT03505320": {
+   "mid": "M7",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S7"
+    }
+   ],
+   "title": "A Study of Zolbetuximab (IMAB362) in Adults With Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT03505320",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-08-31",
+   "rel": 3,
+   "note": "Zolbetuximab in gastric cancer (Astellas)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT03816163": {
+   "mid": "M8",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S8"
+    }
+   ],
+   "title": "A Study of Zolbetuximab (IMAB362) in Adults With Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT03816163",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-10-14",
+   "rel": 3,
+   "note": "Zolbetuximab in pancreatic cancer",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT04396821": {
+   "mid": "M9",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S9"
+    }
+   ],
+   "title": "A Trial to Evaluate Safety and Tolerability of TST001 in Advanced or Metastatic Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT04396821",
+   "venue": "Transcenta Therapeutics (Hangzhou) Co., Ltd.",
+   "date": "2026-09-29",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06346392": {
+   "mid": "M10",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S10"
+    }
+   ],
+   "title": "AZD0901 Compared With Investigator's Choice of Therapy in Participants With Second- or Later-line Advanced or Metastatic Gastric or Gastroesophageal Junction Adenocarcinoma Expressing Claudin18.2",
+   "url": "https://clinicaltrials.gov/study/NCT06346392",
+   "venue": "AstraZeneca",
+   "date": "2026-10-15",
+   "rel": 3,
+   "note": "AZD0901 (sonesitatug vedotin) Phase 3 vs investigator's choice",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06219941": {
+   "mid": "M11",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S11"
+    }
+   ],
+   "title": "AZD0901 in Participants With Advanced Solid Tumours Expressing Claudin18.2",
+   "url": "https://clinicaltrials.gov/study/NCT06219941",
+   "venue": "AstraZeneca",
+   "date": "2026-09-30",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07274579": {
+   "mid": "M12",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S12"
+    }
+   ],
+   "title": "An Artificial Intelligence Model for Aiding Claudin18.2 Expression Diagnosis in Gastric Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07274579",
+   "venue": "Nanfang Hospital, Southern Medical University",
+   "date": "2026-02-10",
+   "rel": 2,
+   "note": "AI model to aid CLDN18.2 expression diagnosis",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07680257": {
+   "mid": "M13",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S13"
+    }
+   ],
+   "title": "An Early Clinical Study to Evaluate the Safety and Efficacy of CLDN18.2 CAR T Cell Injection in Subjects With CLDN18.2-Positive Advanced Malignant Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07680257",
+   "venue": "Celest Therapeutics (Shanghai) Co., Ltd.",
+   "date": "2026-07-02",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07301814": {
+   "mid": "M14",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S14"
+    }
+   ],
+   "title": "Clinical Application of PET Imaging Targeting CLDN18.2 in Malignant Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07301814",
+   "venue": "Union Hospital, Tongji Medical College, Huazhong University of Science and Technology",
+   "date": "2025-12-24",
+   "rel": 2,
+   "note": "CLDN18.2-targeted PET imaging",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07627711": {
+   "mid": "M15",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S15"
+    }
+   ],
+   "title": "Dual-Target CAR-NK Cells Targeting Mesothelin (MSLN) and MUC1 in Advanced Pancreatic Ductal Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07627711",
+   "venue": "Beijing Biotech",
+   "date": "2026-06-04",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07480928": {
+   "mid": "M16",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S16"
+    }
+   ],
+   "title": "Dual-Targeting CAR-NK Cells Targeting Mesothelin (MSLN) and MUC1 in Advanced Pancreatic Ductal Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07480928",
+   "venue": "Beijing Biotech",
+   "date": "2026-03-18",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06084286": {
+   "mid": "M17",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S17"
+    }
+   ],
+   "title": "Dual-targeting CLDN18.2 and PD-L1 CAR-T for Patients with CLDN18.2-positive Advanced Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT06084286",
+   "venue": "Sichuan University",
+   "date": "2024-11-19",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07432295": {
+   "mid": "M18",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S18"
+    }
+   ],
+   "title": "Givastomig Combined With Nivolumab and Chemotherapy in Adults With CLDN18.2 Positive Metastatic Gastric Cancer (GIVA-2)",
+   "url": "https://clinicaltrials.gov/study/NCT07432295",
+   "venue": "I-Mab Biopharma US Limited",
+   "date": "2026-05-14",
+   "rel": 3,
+   "note": "Givastomig + nivolumab + chemo",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07569068": {
+   "mid": "M19",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S19"
+    }
+   ],
+   "title": "Neoadjuvant Tislelizumab + LM-302 + S-1 or Tislelizumab + SOX for CLDN18.2-Positive Gastric/GEJ Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07569068",
+   "venue": "Ruijin Hospital",
+   "date": "2026-05-06",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06649292": {
+   "mid": "M20",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S20"
+    }
+   ],
+   "title": "SHR-A1904 Compared With Investigator's Choice of Therapy in Claudin18.2 Positive Patitens With Second-line Advanced or Metastatic Gastric or Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT06649292",
+   "venue": "Shanghai Hengrui Pharmaceutical Co., Ltd.",
+   "date": "2026-05-15",
+   "rel": 3,
+   "note": "SHR-A1904 (Hengrui ADC) vs investigator's choice",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07431281": {
+   "mid": "M21",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S21"
+    }
+   ],
+   "title": "Sonesitatug Vedotin in Combination With Capecitabine With or Without Rilvegostomig in Participants With Advanced or Metastatic Gastric, Gastroesophageal Junction, or Esophageal Adenocarcinoma Expressing Claudin18.2",
+   "url": "https://clinicaltrials.gov/study/NCT07431281",
+   "venue": "AstraZeneca",
+   "date": "2026-10-16",
+   "rel": 3,
+   "note": "Sonesitatug vedotin + capecitabine \u00b1 rilvegostomig",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06005493": {
+   "mid": "M22",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S22"
+    }
+   ],
+   "title": "Study of AZD5863 in Adult Participants With Advanced or Metastatic Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT06005493",
+   "venue": "AstraZeneca",
+   "date": "2026-09-25",
+   "rel": 3,
+   "note": "AZD5863 Phase 1",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05862324": {
+   "mid": "M23",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S23"
+    }
+   ],
+   "title": "TAC T-cells for the Treatment of Claudin 18.2 Positive Solid Tumors (TACTIC-3)",
+   "url": "https://clinicaltrials.gov/study/NCT05862324",
+   "venue": "Triumvira Immunologics, Inc.",
+   "date": "2025-02-14",
+   "rel": 3,
+   "note": "TAC T-cells (TACTIC-3)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06792435": {
+   "mid": "M24",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S24"
+    }
+   ],
+   "title": "XNW27011 Study of Advanced Solid Tumor Subjects Who Failed Standard Therapies.",
+   "url": "https://clinicaltrials.gov/study/NCT06792435",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-08-11",
+   "rel": 3,
+   "note": "XNW27011 (Astellas)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07872722": {
+   "mid": "M25",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S25"
+    }
+   ],
+   "title": "Zolbetuximab, Durvalumab, and FLOT Combination Neoadjuvant Chemotherapy for CLDN18.2-Positive Gastric Cancer or Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07872722",
+   "venue": "National Cancer Center, Japan",
+   "date": "2026-10-20",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07481357": {
+   "mid": "M26",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S26"
+    }
+   ],
+   "title": "A First-In-Human Phase I/IIa Study to Evaluate DA 3501 in Patients With Advanced Gastric or Gastro-esophageal Junction Adenocarcinoma and Pancreatic Ductal Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07481357",
+   "venue": "Dong-A ST Co., Ltd.",
+   "date": "2026-05-20",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05934331": {
+   "mid": "M27",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S27"
+    }
+   ],
+   "title": "A LM-302 Combination With Other Anti-Tumor Therapies Phase ll Study",
+   "url": "https://clinicaltrials.gov/study/NCT05934331",
+   "venue": "LaNova Medicines Zhejiang Co., Ltd.",
+   "date": "2026-10-19",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07944664": {
+   "mid": "M28",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S28"
+    }
+   ],
+   "title": "A Phase 4, Single-arm, Interventional Study to Evaluate the Safety and Tolerability of Zolbetuximab Plus SOX as First-line Treatment of Chinese Participants With HER2-negative, Claudin (CLDN)18.2-Positive, La Unresectable or Metastatic GC/GEJC",
+   "url": "https://clinicaltrials.gov/study/NCT07944664",
+   "venue": "Rui-hua Xu, MD, PhD",
+   "date": "2026-11-18",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07103668": {
+   "mid": "M29",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S29"
+    }
+   ],
+   "title": "A Phase III Randomized Study in CLDN18.2-positive Unresectable Locally Advanced Gastric Cancer Patients",
+   "url": "https://clinicaltrials.gov/study/NCT07103668",
+   "venue": "Suzhou Immunofoco Biotechnology Co., Ltd",
+   "date": "2025-10-23",
+   "rel": 3,
+   "note": "Phase 3 in CLDN18.2+ gastric cancer (Immunofoco)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06396091": {
+   "mid": "M30",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S30"
+    }
+   ],
+   "title": "A Study of Zolbetuximab With Chemotherapy in Adults With Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06396091",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-10-16",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07079228": {
+   "mid": "M31",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S31"
+    }
+   ],
+   "title": "A Study to Compare QLS31905 and Chemotherapy With Placebo and Chemotherapy in Participants With Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07079228",
+   "venue": "Qilu Pharmaceutical Co., Ltd.",
+   "date": "2025-09-23",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07143604": {
+   "mid": "M32",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S32"
+    }
+   ],
+   "title": "A Study to Investigate the Effects of AZD0901 Monotherapy in Adult Participants With 2L+ Advanced or Metastatic Gastric or GEJ Adenocarcinoma Expressing CLDN18.2",
+   "url": "https://clinicaltrials.gov/study/NCT07143604",
+   "venue": "AstraZeneca",
+   "date": "2026-09-30",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07444541": {
+   "mid": "M33",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S33"
+    }
+   ],
+   "title": "ANO31905 in Combination With Chemotherapy for CLDN18.2-Positive Locally Advanced Unresectable or Metastatic Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07444541",
+   "venue": "Anova Innovation Limited",
+   "date": "2026-10-23",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05436093": {
+   "mid": "M34",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S34"
+    }
+   ],
+   "title": "CLDN18.2 Targeting Nanobody Probe for PET Imaging in Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT05436093",
+   "venue": "Peking University Cancer Hospital & Institute",
+   "date": "2026-08-26",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05994001": {
+   "mid": "M35",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S35"
+    }
+   ],
+   "title": "Candonilimab in Combination With LM-302 for Claudin 18.2 Positive-advanced Biliary Tract Cancer After Failure of Standard of Chemotherapy and PD1/PD-L1 Antibody",
+   "url": "https://clinicaltrials.gov/study/NCT05994001",
+   "venue": "Shanghai Zhongshan Hospital",
+   "date": "2026-09-15",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07394205": {
+   "mid": "M36",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S36"
+    }
+   ],
+   "title": "Clinical Study of CBG131 CAR-T Cell Injection for the Treatment of CLDN18.2-Positive Advanced Gastric and Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07394205",
+   "venue": "First Affiliated Hospital of Wenzhou Medical University",
+   "date": "2026-02-06",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07504445": {
+   "mid": "M37",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S37"
+    }
+   ],
+   "title": "Clinical Study on the Efficacy and Safety of CAR-DC in the Treatment of Advanced Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07504445",
+   "venue": "Peking University Shenzhen Hospital",
+   "date": "2026-06-03",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07385703": {
+   "mid": "M38",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S38"
+    }
+   ],
+   "title": "Clinical Study on the Efficacy and Safety of LM-302 Injection Combined With Tislelizumab and Tislelizumab Combined Chemotherapy for the Treatment of Gastric or Gastroesophageal Junction Adenocarcinoma.",
+   "url": "https://clinicaltrials.gov/study/NCT07385703",
+   "venue": "Shanghai Chia Tai Tianqing Pharmaceutical Technology Development Co., Ltd.",
+   "date": "2026-06-25",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07151872": {
+   "mid": "M39",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S39"
+    }
+   ],
+   "title": "Combination of QLS31905 and Chemotherapy \u00b1 QL2107 in Patients With CLDN18.2-positive Advanced Biliary Tract Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07151872",
+   "venue": "Qilu Pharmaceutical Co., Ltd.",
+   "date": "2025-09-03",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06942767": {
+   "mid": "M40",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S40"
+    }
+   ],
+   "title": "Combination of QLS31905, QL2107 and Chemotherapy as First-line Therapy in CLDN18.2-positive Unresectable Locally Advanced or Metastatic Gastric or Gastroesophageal Junction (GEJ) Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT06942767",
+   "venue": "Qilu Pharmaceutical Co., Ltd.",
+   "date": "2025-04-27",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07464470": {
+   "mid": "M41",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S41"
+    }
+   ],
+   "title": "Comparison of Molecular-Genetic Concordance of the Primary Tumor and Brain Metastases of Gastroesophageal Cancers",
+   "url": "https://clinicaltrials.gov/study/NCT07464470",
+   "venue": "Blokhin's Russian Cancer Research Center",
+   "date": "2026-10-05",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07622940": {
+   "mid": "M42",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S42"
+    }
+   ],
+   "title": "Dual-Target CLDN18.2/HER2 CAR-NK Cells for Advanced Esophageal Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07622940",
+   "venue": "Beijing Biotech",
+   "date": "2026-11-12",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07551362": {
+   "mid": "M43",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S43"
+    }
+   ],
+   "title": "Dual-target CLDN18.2/HER2 CAR-NK Cells for Advanced Gastric/GEJ Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07551362",
+   "venue": "Beijing Biotech",
+   "date": "2026-11-12",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06881017": {
+   "mid": "M44",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S44"
+    }
+   ],
+   "title": "Establishment of Precision Targeted Therapy Strategies for Advanced Gastric Cancer Based on Novel Molecular Subtyping",
+   "url": "https://clinicaltrials.gov/study/NCT06881017",
+   "venue": "China Medical University, China",
+   "date": "2025-03-18",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07415525": {
+   "mid": "M45",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S45"
+    }
+   ],
+   "title": "IBI343 Combined With Chemotherapy as Neoadjuvant Therapy in Borderline Resectable Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07415525",
+   "venue": "Zhejiang University",
+   "date": "2026-02-17",
+   "rel": 3,
+   "note": "IBI343 neoadjuvant in pancreatic cancer",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06770439": {
+   "mid": "M46",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S46"
+    }
+   ],
+   "title": "IBI343 Combined With Chemotherapy in Advanced Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06770439",
+   "venue": "Zhejiang University",
+   "date": "2025-09-23",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07692750": {
+   "mid": "M47",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S47"
+    }
+   ],
+   "title": "IBI343 Combined With Chemotherapy in Advanced Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07692750",
+   "venue": "Zhejiang Cancer Hospital",
+   "date": "2026-07-09",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07483554": {
+   "mid": "M48",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S48"
+    }
+   ],
+   "title": "IBI343 in Combination Therapy for Advanced Malignant Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07483554",
+   "venue": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "date": "2026-06-03",
+   "rel": 3,
+   "note": "IBI343 combinations (Innovent)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07483567": {
+   "mid": "M49",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S49"
+    }
+   ],
+   "title": "IBI343 in Combination With Sintilimab and SOX Regimen for Perioperative Treatment of Resectable, Locally Advanced Gastric or Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07483567",
+   "venue": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "date": "2026-06-02",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07584135": {
+   "mid": "M50",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S50"
+    }
+   ],
+   "title": "JS107 in Combination With Toripalimab and Chemotherapy for the Treatment of CLDN18.2-positive Gastric or Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07584135",
+   "venue": "NingBo Junyan Hongshi Biosciences Co., Ltd",
+   "date": "2026-06-29",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07284134": {
+   "mid": "M51",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S51"
+    }
+   ],
+   "title": "JS107 vs Investigator's Choice as Second-line or Later Therapy for Advanced CLDN18.2-Positive Gastricor GEJ Adenocarcinoma.",
+   "url": "https://clinicaltrials.gov/study/NCT07284134",
+   "venue": "Shanghai Junshi Bioscience Co., Ltd.",
+   "date": "2026-01-22",
+   "rel": 3,
+   "note": "JS107 vs investigator's choice (Junshi)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07066995": {
+   "mid": "M52",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S52"
+    }
+   ],
+   "title": "Mesothelin and Claudin 18.2 Dual-Target CAR-T Therapy in Advanced Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07066995",
+   "venue": "Essen Biotech",
+   "date": "2025-07-15",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06134960": {
+   "mid": "M53",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S53"
+    }
+   ],
+   "title": "NKG2D/CLDN18.21 CAR-T(KD-496) in the Treatment of Advanced NKG2DL+/CLDN18.2+ Solid Tumor",
+   "url": "https://clinicaltrials.gov/study/NCT06134960",
+   "venue": "Peking University",
+   "date": "2026-09-14",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07775859": {
+   "mid": "M54",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S54"
+    }
+   ],
+   "title": "NOMAD-GI: Molecular-guided Non-operative Management and Organ Preservation Strategy After Precision Therapy in Gastrointestinal Cancers",
+   "url": "https://clinicaltrials.gov/study/NCT07775859",
+   "venue": "Peking University Cancer Hospital & Institute",
+   "date": "2026-08-20",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06962137": {
+   "mid": "M55",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S55"
+    }
+   ],
+   "title": "Phase II RAINSPOT: Zolbetuximab-Paclitaxel-Ramucirumab for CLDN18.2 Positive Gastro-esophageal Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06962137",
+   "venue": "Universitaire Ziekenhuizen KU Leuven",
+   "date": "2025-12-22",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07716449": {
+   "mid": "M56",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S56"
+    }
+   ],
+   "title": "QLS31905 in Combination With CAPOX Versus Sintilimab in Combination With CAPOX as First-line Treatment in Patients With GC/GEJ",
+   "url": "https://clinicaltrials.gov/study/NCT07716449",
+   "venue": "Qilu Pharmaceutical Co., Ltd.",
+   "date": "2026-10-19",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05857332": {
+   "mid": "M57",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S57"
+    }
+   ],
+   "title": "SG1906 for CLDN18.2-Positive Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT05857332",
+   "venue": "Hangzhou Sumgen Biotech Co., Ltd.",
+   "date": "2026-08-11",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06350006": {
+   "mid": "M58",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S58"
+    }
+   ],
+   "title": "SHR-A1904 Combinations in CLDN18.2-Positive Advanced Solid Tumor",
+   "url": "https://clinicaltrials.gov/study/NCT06350006",
+   "venue": "Shanghai Hengrui Pharmaceutical Co., Ltd.",
+   "date": "2025-12-31",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06921928": {
+   "mid": "M59",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S59"
+    }
+   ],
+   "title": "Study for AZD4360 in Participants With Advanced Solid Tumours",
+   "url": "https://clinicaltrials.gov/study/NCT06921928",
+   "venue": "AstraZeneca",
+   "date": "2026-07-31",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07621562": {
+   "mid": "M60",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S60"
+    }
+   ],
+   "title": "Tafolecimab Combined With Sintilimab and SOX in the Treatment of pMMR/MSS Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07621562",
+   "venue": "First Affiliated Hospital of Zhejiang University",
+   "date": "2026-06-02",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06587425": {
+   "mid": "M61",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S61"
+    }
+   ],
+   "title": "The Efficacy and Safety of LM-302 in Combination With Candonilimab and Capecitabine for First-Line Treatment in Patients With Unresectable Advanced, Recurrent, or Metastatic CLDN18.2-Positive Gastric or Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT06587425",
+   "venue": "Shanghai Zhongshan Hospital",
+   "date": "2024-09-19",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07595237": {
+   "mid": "M62",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S62"
+    }
+   ],
+   "title": "A IIT Study of 177Lu-DOTA-SNA040",
+   "url": "https://clinicaltrials.gov/study/NCT07595237",
+   "venue": "SmartNuclide Biopharma",
+   "date": "2026-08-21",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06732856": {
+   "mid": "M63",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S63"
+    }
+   ],
+   "title": "A Phase Ib/II Trial of Neoadjuvant Zolbetuximab Plus Docetaxel, Oxaliplatin and S-1 Chemotherapy in Patients With Locally Advanced Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06732856",
+   "venue": "Asan Medical Center",
+   "date": "2025-07-28",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07383922": {
+   "mid": "M64",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S64"
+    }
+   ],
+   "title": "A Study of FG-M108+Chemotherapy vs Placebo+Chemotherapy in Claudin18.2-positive Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07383922",
+   "venue": "FutureGen Biopharmaceutical (Beijing) Co., Ltd",
+   "date": "2026-02-04",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05205850": {
+   "mid": "M65",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S65"
+    }
+   ],
+   "title": "A Study of RC118 in Patients with Locally Advanced Unresectable or Metastatic Malignant Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT05205850",
+   "venue": "RemeGen Co., Ltd.",
+   "date": "2025-01-27",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT03653507": {
+   "mid": "M66",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S66"
+    }
+   ],
+   "title": "A Study of Zolbetuximab (IMAB362) Plus CAPOX Compared With Placebo Plus CAPOX as First-line Treatment of Subjects With Claudin (CLDN) 18.2-positive, HER2-negative, Locally Advanced Unresectable or Metastatic Gastric or Gastroesophageal Junction (GEJ) Adenocarcinoma (GLOW).",
+   "url": "https://clinicaltrials.gov/study/NCT03653507",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-09-28",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07829757": {
+   "mid": "M67",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S67"
+    }
+   ],
+   "title": "A Study of Zolbetuximab Given With mFOLFOX6 or CAPOX Chemotherapy in Indian Adults With Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07829757",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-09-21",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06901531": {
+   "mid": "M68",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S68"
+    }
+   ],
+   "title": "A Study of Zolbetuximab Together With Pembrolizumab and Chemotherapy in Adults With Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06901531",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-11-05",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT03504397": {
+   "mid": "M69",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S69"
+    }
+   ],
+   "title": "A Study to Compare Zolbetuximab (IMAB362) and Chemotherapy With Placebo and Chemotherapy in Adults With Gastric Cancer.",
+   "url": "https://clinicaltrials.gov/study/NCT03504397",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-10-20",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07460375": {
+   "mid": "M70",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S70"
+    }
+   ],
+   "title": "A Study to Evaluate Claudin 18.2-Directed ADC LCB02A in Advanced Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07460375",
+   "venue": "LigaChem Biosciences, Inc.",
+   "date": "2026-10-19",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06468358": {
+   "mid": "M71",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S71"
+    }
+   ],
+   "title": "A Study to Evaluate LB1410 in Combination With LB4330 in Patients With Advanced or Metastatic Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT06468358",
+   "venue": "L & L Bio Co., Ltd., Ningbo, China",
+   "date": "2025-09-11",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07707531": {
+   "mid": "M72",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S72"
+    }
+   ],
+   "title": "A Study to Evaluate the Human Biodistribution and Dosimetry of the Radionuclide Labeled IR199 in Patients With Gastric Cancer and Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07707531",
+   "venue": "Huashan Hospital",
+   "date": "2026-07-16",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07266311": {
+   "mid": "M73",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S73"
+    }
+   ],
+   "title": "CAR-T for Claudin18.2 Positive Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07266311",
+   "venue": "Chengdu Ucello Biotechnology Co., Ltd.",
+   "date": "2025-12-05",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05539430": {
+   "mid": "M74",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S74"
+    }
+   ],
+   "title": "Claudin 18.2-Targeted Chimeric Antigen Receptor T-cells in Subjects With Unresectable, Locally Advanced, or Metastatic Gastric, Gastroesophageal Junction (GEJ), Esophageal, or Pancreatic Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT05539430",
+   "venue": "Legend Biotech USA Inc",
+   "date": "2026-09-02",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT04404595": {
+   "mid": "M75",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S75"
+    }
+   ],
+   "title": "Claudin18.2 CAR-T (CT041) in Patients With Gastric, Pancreatic Cancer, or Other Specified Digestive Cancers",
+   "url": "https://clinicaltrials.gov/study/NCT04404595",
+   "venue": "CARsgen Therapeutics Co., Ltd.",
+   "date": "2025-01-08",
+   "rel": 3,
+   "note": "CT041 (satri-cel) CAR-T",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06093425": {
+   "mid": "M76",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S76"
+    }
+   ],
+   "title": "Combination of Osemitamab (TST001), Pembrolizumab and Chemotherapy as First-line Therapy in Advanced or Metastatic GC/GEJ Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT06093425",
+   "venue": "Transcenta Therapeutics (Hangzhou) Co., Ltd.",
+   "date": "2026-09-29",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT04842812": {
+   "mid": "M77",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S77"
+    }
+   ],
+   "title": "Engineered TILs/CAR-TILs to Treat Advanced Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT04842812",
+   "venue": "Second Affiliated Hospital of Guangzhou Medical University",
+   "date": "2024-06-25",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07416240": {
+   "mid": "M78",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S78"
+    }
+   ],
+   "title": "Exploratory Clinical Study of Claudin18.2-Targeted Activated DC and CAR-T Therapy in Advanced Pancreatic Cancer.",
+   "url": "https://clinicaltrials.gov/study/NCT07416240",
+   "venue": "Hainan Cancer Hospital",
+   "date": "2026-02-18",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06946615": {
+   "mid": "M79",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S79"
+    }
+   ],
+   "title": "Exploratory Clinical Study of Claudin18.2-Targeted CAR-DC and CAR-T Therapy in Advanced Colorectal Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06946615",
+   "venue": "Second Affiliated Hospital, Zhejiang University, School of Medicine",
+   "date": "2026-11-16",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT03198052": {
+   "mid": "M80",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S80"
+    }
+   ],
+   "title": "GPC3/Mesothelin/Claudin18.2/GUCY2C/B7-H3/PSCA/PSMA/MUC1/TGF\u03b2/HER2/Lewis-Y/AXL/EGFR-CAR-T Cells Against Cancers",
+   "url": "https://clinicaltrials.gov/study/NCT03198052",
+   "venue": "Second Affiliated Hospital of Guangzhou Medical University",
+   "date": "2024-06-25",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07556640": {
+   "mid": "M81",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S81"
+    }
+   ],
+   "title": "LM-302 and S-1 Plus Intraperitoneal Paclitaxel With or Without Cadonilimab for Claudin 18.2-positive Gastric or Gastroesophageal Junction Adenocarcinoma With Peritoneal Metastasis: a Prospective, Exploratory Study",
+   "url": "https://clinicaltrials.gov/study/NCT07556640",
+   "venue": "Ruijin Hospital",
+   "date": "2026-04-29",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06351020": {
+   "mid": "M82",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S82"
+    }
+   ],
+   "title": "LM-302 for the Treatment of Subjects With Claudin18.2-Positive Gastric and Gastroesophageal Junction Adenocarcinoma.",
+   "url": "https://clinicaltrials.gov/study/NCT06351020",
+   "venue": "LaNova Medicines Zhejiang Co., Ltd.",
+   "date": "2026-02-06",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07597772": {
+   "mid": "M83",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S83"
+    }
+   ],
+   "title": "Preliminary Trial of SNA014 for Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07597772",
+   "venue": "SmartNuclide Biopharma",
+   "date": "2026-05-19",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07935369": {
+   "mid": "M84",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S84"
+    }
+   ],
+   "title": "RC118 Combined With RC148 as First-Line Treatment for Claudin 18.2-Positive, HER2-Negative Advanced G/GEJ Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07935369",
+   "venue": "RemeGen Co., Ltd.",
+   "date": "2026-11-13",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07427992": {
+   "mid": "M85",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S85"
+    }
+   ],
+   "title": "Real-WorlD ZolbetUximab in Patients With HER-2 Negative and CLaudin 18.2 PosItive MetastatiC AdEnocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07427992",
+   "venue": "European Institute of Oncology",
+   "date": "2026-02-23",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06446388": {
+   "mid": "M86",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S86"
+    }
+   ],
+   "title": "Study of QLS31905 and/or QL1706 Combination With Chemotherapy in the Advanced Malignant Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT06446388",
+   "venue": "Qilu Pharmaceutical Co., Ltd.",
+   "date": "2024-06-06",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06519591": {
+   "mid": "M87",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S87"
+    }
+   ],
+   "title": "Systemic Application of Cadonilimab, LM-302, and S-1 Combined With Intraperitoneal Infusion of Paclitaxel for the Treatment of Claudin 18.2-positive Gastric Cancer With Peritoneal Metastasis",
+   "url": "https://clinicaltrials.gov/study/NCT06519591",
+   "venue": "Ruijin Hospital",
+   "date": "2026-07-29",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07000253": {
+   "mid": "M88",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S88"
+    }
+   ],
+   "title": "Timing of Comprehensive Local Treatment After First-Line Systemic Therapy in Oligometastatic Esophageal or Gastric Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07000253",
+   "venue": "Academisch Medisch Centrum - Universiteit van Amsterdam (AMC-UvA)",
+   "date": "2026-09-10",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06782425": {
+   "mid": "M89",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S89"
+    }
+   ],
+   "title": "Treating Claudin18.2-positive Advanced Solid Tumors with XKDCT225(Targeting Claudin18.2-CAR-T)",
+   "url": "https://clinicaltrials.gov/study/NCT06782425",
+   "venue": "Shenzhen Celconta Life Science Co., Ltd.",
+   "date": "2025-01-17",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05620732": {
+   "mid": "M90",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S90"
+    }
+   ],
+   "title": "Treatment of Advanced Malignant Solid Tumors With Claudin18.2CAR-T",
+   "url": "https://clinicaltrials.gov/study/NCT05620732",
+   "venue": "Shenzhen University General Hospital",
+   "date": "2022-11-22",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07270991": {
+   "mid": "M91",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S91"
+    }
+   ],
+   "title": "Trifluridine/Tipiracil + Fruquintinib Versus Trifluridine/Tipiracil Alone for Metastatic Oeso-gastric Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07270991",
+   "venue": "Federation Francophone de Cancerologie Digestive",
+   "date": "2026-02-05",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06767449": {
+   "mid": "M92",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S92"
+    }
+   ],
+   "title": "Zolbetuximab Claudin18.2 Positive, HER2 Negative, Advanced Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06767449",
+   "venue": "Yonsei University",
+   "date": "2025-01-09",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07723534": {
+   "mid": "M93",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S93"
+    }
+   ],
+   "title": "Zolbetuximab With mFOLFOX6 or CAPOX in Claudin 18.2 Overexpressed Advanced or Metastatic Biliary Tract Cancers",
+   "url": "https://clinicaltrials.gov/study/NCT07723534",
+   "venue": "Midhun Malla",
+   "date": "2026-11-24",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07858500": {
+   "mid": "M94",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S94"
+    }
+   ],
+   "title": "Zolbetuximab and Other Cancer Treatments in People With Advanced Gastric or GEJ Cancer in Clinical Practice (RADIANCE)",
+   "url": "https://clinicaltrials.gov/study/NCT07858500",
+   "venue": "Astellas Pharma Europe Ltd.",
+   "date": "2026-10-28",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07515950": {
+   "mid": "M95",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S95"
+    }
+   ],
+   "title": "A COMPREHENSIVE BIOMARKER EVALUATION IN BILIARY TRACT CANCER",
+   "url": "https://clinicaltrials.gov/study/NCT07515950",
+   "venue": "MedSIR",
+   "date": "2026-04-07",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06985368": {
+   "mid": "M96",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S96"
+    }
+   ],
+   "title": "A Clinical Trial of SIBP-A18 Injection in the Treatment of Advanced Malignant Solid Tumor Patients",
+   "url": "https://clinicaltrials.gov/study/NCT06985368",
+   "venue": "Shanghai Institute Of Biological Products",
+   "date": "2026-01-07",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06921837": {
+   "mid": "M97",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S97"
+    }
+   ],
+   "title": "A First-in-Human Study Using BDC-4182 as a Single Agent in Advanced Gastric and Gastroesophageal Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06921837",
+   "venue": "Bolt Biotherapeutics, Inc.",
+   "date": "2026-01-27",
+   "rel": 3,
+   "note": "BDC-4182 ISAC first-in-human (Bolt)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05458219": {
+   "mid": "M98",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S98"
+    }
+   ],
+   "title": "A First-in-human Study of IBI343 in Subjects With Locally Advanced Unresectable or Metastatic Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT05458219",
+   "venue": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "date": "2026-05-04",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07488676": {
+   "mid": "M99",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S99"
+    }
+   ],
+   "title": "A Study of ASP546C in Adults With Gastroesophageal Cancer, Pancreatic Cancer or Other Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07488676",
+   "venue": "Astellas Pharma Global Development, Inc.",
+   "date": "2026-11-19",
+   "rel": 3,
+   "note": "ASP546C (Astellas)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07450976": {
+   "mid": "M100",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S100"
+    }
+   ],
+   "title": "A Study of SHR-A1904 in Previous Systemic Treatment Failed Biliary Tract Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07450976",
+   "venue": "Suzhou Suncadia Biopharmaceuticals Co., Ltd.",
+   "date": "2026-03-31",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05367635": {
+   "mid": "M101",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S101"
+    }
+   ],
+   "title": "A Study of SKB315 in Patients With Advanced Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT05367635",
+   "venue": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+   "date": "2026-05-08",
+   "rel": 3,
+   "note": "SKB315 (Kelun)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05911217": {
+   "mid": "M102",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S102"
+    }
+   ],
+   "title": "A Study to Evaluate the Efficacy and Safety of CT041 After Adjuvant Chemotherapy for Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT05911217",
+   "venue": "CARsgen Therapeutics Co., Ltd.",
+   "date": "2026-10-21",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06902545": {
+   "mid": "M103",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S103"
+    }
+   ],
+   "title": "A Study to Observe the Safety of VYLOY (Zolbetuximab) in People in South Korea With Gastric or Gastroesophageal Junction Cancer.",
+   "url": "https://clinicaltrials.gov/study/NCT06902545",
+   "venue": "Astellas Pharma Korea, Inc.",
+   "date": "2026-10-22",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT04495296": {
+   "mid": "M104",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S104"
+    }
+   ],
+   "title": "A Trial to Evaluate Safety, Tolerability, Pharmacokinetics and Preliminary Efficacy of TST001 in Advanced or Metastatic Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT04495296",
+   "venue": "Transcenta Therapeutics (Hangzhou) Co., Ltd.",
+   "date": "2026-09-29",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07290985": {
+   "mid": "M105",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S105"
+    }
+   ],
+   "title": "AACR Adaptive Biomarker-Driven Organ Preservation Trial in Gastroesophageal Adenocarcinomas",
+   "url": "https://clinicaltrials.gov/study/NCT07290985",
+   "venue": "American Association for Cancer Research",
+   "date": "2026-10-05",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06206733": {
+   "mid": "M106",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S106"
+    }
+   ],
+   "title": "ASKB589 in Combination With CAPOX and PD-1 Inhibitor in Patients With Advanced or Metastatic GC/GEJ Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT06206733",
+   "venue": "AskGene Pharma, Inc.",
+   "date": "2026-09-16",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05632939": {
+   "mid": "M107",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S107"
+    }
+   ],
+   "title": "ASKB589 in Combination With CAPOX and PD-1 Inhibitors in Patients With Advanced, and Unresectable G/GEJ Cancer.",
+   "url": "https://clinicaltrials.gov/study/NCT05632939",
+   "venue": "AskGene Pharma, Inc.",
+   "date": "2025-09-10",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07523529": {
+   "mid": "M108",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S108"
+    }
+   ],
+   "title": "Biomarker-Guided Dual-Target CAR-T Cells for Advanced Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07523529",
+   "venue": "Beijing Biotech",
+   "date": "2026-04-13",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07108504": {
+   "mid": "M109",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S109"
+    }
+   ],
+   "title": "Efficacy and Safety of LM-302 Combined With Gemcitabine CLDN 18.2 Positive Unresectable Locally Advanced or Metastatic Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07108504",
+   "venue": "Shanghai Zhongshan Hospital",
+   "date": "2025-08-07",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05156866": {
+   "mid": "M110",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S110"
+    }
+   ],
+   "title": "First in Human Study of TORL-2-307-ADC in Participants With Advanced Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT05156866",
+   "venue": "TORL Biotherapeutics, LLC",
+   "date": "2026-01-13",
+   "rel": 3,
+   "note": "TORL-2-307-ADC first-in-human",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07700160": {
+   "mid": "M111",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S111"
+    }
+   ],
+   "title": "First-in-Human Trial of VBC108 in Participants With Advanced Malignant Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07700160",
+   "venue": "VelaVigo Bio Inc",
+   "date": "2026-09-01",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06329973": {
+   "mid": "M112",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S112"
+    }
+   ],
+   "title": "Fruquintinib in Combination With Sintilimab and CAPEOX as First-line Treatment for G/GEJ Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06329973",
+   "venue": "Henan Cancer Hospital",
+   "date": "2025-07-17",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07882212": {
+   "mid": "M113",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S113"
+    }
+   ],
+   "title": "GRACE-DE: Prospective Multicenter Real-world Gastric Cancer Patients Starting AZ-developed and Approved Drugs in Germany (Umbrella Study)",
+   "url": "https://clinicaltrials.gov/study/NCT07882212",
+   "venue": "AstraZeneca",
+   "date": "2026-11-19",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06602037": {
+   "mid": "M114",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S114"
+    }
+   ],
+   "title": "ImmunoPET Imaging of Pancreatic Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06602037",
+   "venue": "RenJi Hospital",
+   "date": "2025-12-29",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07448493": {
+   "mid": "M115",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S115"
+    }
+   ],
+   "title": "Local Treatment Strategies for Brain Metastases of Gastric and Esophageal Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT07448493",
+   "venue": "Blokhin's Russian Cancer Research Center",
+   "date": "2026-03-04",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05702229": {
+   "mid": "M116",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S116"
+    }
+   ],
+   "title": "Novel Combinations in Participants With Locally Advanced Unresectable or Metastatic Gastric or Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT05702229",
+   "venue": "AstraZeneca",
+   "date": "2026-05-14",
+   "rel": 2,
+   "note": "Trial touching CLDN18.2 (imaging, combination or multi-target)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06857786": {
+   "mid": "M117",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S117"
+    }
+   ],
+   "title": "Postoperative Adjuvant Therapy for CT041 Gastric or Gastroesophageal Junction (G/GEJ) Adenocarcinoma Patients",
+   "url": "https://clinicaltrials.gov/study/NCT06857786",
+   "venue": "Peking University",
+   "date": "2025-03-04",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07609667": {
+   "mid": "M118",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S118"
+    }
+   ],
+   "title": "SKB315 in Combination Therapy in Patients With Advanced or Metastatic GC/ GEJ Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07609667",
+   "venue": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+   "date": "2026-05-27",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT07701681": {
+   "mid": "M119",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S119"
+    }
+   ],
+   "title": "Sacituzumab Tirumotecan (Sac-TMT/SKB264) Plus Tagitanlimab (KL-A167) in Patients With Recurrent or Metastatic Esophageal Squamous Cell Carcinoma and Gastric/Gastroesophageal Junction Adenocarcinoma",
+   "url": "https://clinicaltrials.gov/study/NCT07701681",
+   "venue": "Sun Yat-sen University",
+   "date": "2026-07-14",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT05482893": {
+   "mid": "M120",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S120"
+    }
+   ],
+   "title": "Spevatamig (PT886) as Monotherapy or in Combination With Chemo and/or Targeted Therapy and/or ICI, for the Treatment of Patients With Advanced Gastrointestinal Cancers, Including Gastric, Gastroesophageal Junction, Pancreatic Ductal or Biliary Tract Carcinomas (the TWINPEAK Study)",
+   "url": "https://clinicaltrials.gov/study/NCT05482893",
+   "venue": "Phanes Therapeutics",
+   "date": "2026-09-28",
+   "rel": 3,
+   "note": "Spevatamig (PT886) (Phanes)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT04581473": {
+   "mid": "M121",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S121"
+    }
+   ],
+   "title": "Study to Evaluate the Efficacy, Safety and Pharmacokinetics of CT041 Autologous CAR T-cell Injection",
+   "url": "https://clinicaltrials.gov/study/NCT04581473",
+   "venue": "CARsgen Therapeutics Co., Ltd.",
+   "date": "2025-06-05",
+   "rel": 3,
+   "note": "CLDN18.2-directed therapy trial",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "trial:NCT06468280": {
+   "mid": "M122",
+   "kind": "trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S122"
+    }
+   ],
+   "title": "Synergistic Effects of PD-1 Antibody and Chemotherapy/Targeted Therapy Followed by Surgery-centric Local Treatment in Patients With Limited-metastatic Gastric Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT06468280",
+   "venue": "Shanghai Zhongshan Hospital",
+   "date": "2026-01-21",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2024-510985-17-00": {
+   "mid": "M123",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S123"
+    }
+   ],
+   "title": "A Phase 2, Open-Label, Randomized Study to Assess the Efficacy and Safety of Zolbetuximab (IMAB362) in Combination with Nab-Paclitaxel and Gemcitabine (Nab-P + GEM) as First Line Treatment in Subjects with Claudin 18.2 (CLDN18.2) Positive, Metastatic Pancreatic Adenocarcinoma",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2024-510985-17-00",
+   "venue": "Astellas Pharma Global Development Inc.",
+   "date": "2026-06-30",
+   "rel": 3,
+   "note": "EU trial of a CLDN18.2-directed therapy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2023-504139-42-00": {
+   "mid": "M124",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S124"
+    }
+   ],
+   "title": "A Phase I/II Open-label Dose Escalation and Dose Expansion Study to Evaluate the Safety, Pharmacokinetics, Pharmacodynamics, and Efficacy of AZD5863, a T cell-engaging Bispecific Antibody that Targets Claudin 18.2 (CLDN18.2) and CD3 in Adult Participants with Advanced or Metastatic Solid Tumors.",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2023-504139-42-00",
+   "venue": "AstraZeneca AB",
+   "date": "2026-08-18",
+   "rel": 3,
+   "note": "EU trial of a CLDN18.2-directed therapy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2023-508275-37-00": {
+   "mid": "M125",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S125"
+    }
+   ],
+   "title": "A Phase II, Open-label, Multi-centre Study to Evaluate Safety, Tolerability, Efficacy, PK, and Immunogenicity of Sonesitatug vedotin as Monotherapy and in Combination with Anti-cancer Agents in Participants with Advanced Solid Tumours Expressing Claudin 18.2. (CLARITY-PanTumour01)",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2023-508275-37-00",
+   "venue": "AstraZeneca AB",
+   "date": "2026-11-16",
+   "rel": 3,
+   "note": "EU trial of a CLDN18.2-directed therapy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2023-508276-11-00": {
+   "mid": "M126",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S126"
+    }
+   ],
+   "title": "A Phase III Multi-center, Open-label, Sponsor-blinded, Randomized Study of AZD0901 Monotherapy Compared With Investigator\u2019s Choice of Therapy in Second- or Later-Line Adult Participants with Advanced/Metastatic Gastric or Gastroesophageal Junction Adenocarcinoma Expressing Claudin 18.2 (CLARITY-Gastric 01)",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2023-508276-11-00",
+   "venue": "AstraZeneca AB",
+   "date": "2026-11-16",
+   "rel": 3,
+   "note": "EU: AZD0901 Phase 3",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2023-504441-31-00": {
+   "mid": "M127",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S127"
+    }
+   ],
+   "title": "A multicentric phase 1/2 trial to evaluate the safety and efficacy of SOT102 as monotherapy and in combination with standard of care treatment in patients with gastric and pancreatic adenocarcinoma",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2023-504441-31-00",
+   "venue": "SOTIO Biotech a.s.",
+   "date": "2024-07-15",
+   "rel": 3,
+   "note": "EU trial of a CLDN18.2-directed therapy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2025-521358-41-00": {
+   "mid": "M128",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S128"
+    }
+   ],
+   "title": "Phase II RAINSPOT: a multicentric open label trial of Zolbetuximab-Paclitaxel-Ramucirumab in second line setting for CLDN18.2 positive gastro-esophageal adenocarcinoma",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2025-521358-41-00",
+   "venue": "UZ Leuven",
+   "date": "2026-02-13",
+   "rel": 3,
+   "note": "EU trial of a CLDN18.2-directed therapy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2024-519787-40-00": {
+   "mid": "M129",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S129"
+    }
+   ],
+   "title": "A Phase III, Multicentre, Randomised Controlled Study of Sonesitatug vedotin in Combination with Capecitabine with or without Rilvegostomig in First-line Claudin18.2-positive, HER2-negative, Advanced/Metastatic Gastric, Gastroesophageal Junction, or Esophageal Adenocarcinoma (CLARITY-Gastric 02)",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2024-519787-40-00",
+   "venue": "AstraZeneca AB",
+   "date": "2026-07-23",
+   "rel": 3,
+   "note": "EU: sonesitatug vedotin Phase 3 combination",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2025-520694-39-00": {
+   "mid": "M130",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S130"
+    }
+   ],
+   "title": "GRACIE : Phase II study evaluating ivonescimab in combination with chemotherapy for first- and second-line treatment of advanced or metastatic gastric and gastroesophageal adenocarcinoma patients",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2025-520694-39-00",
+   "venue": "Unicancer",
+   "date": "2026-08-17",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2024-519773-19-00": {
+   "mid": "M131",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S131"
+    }
+   ],
+   "title": "A Phase 3, Double-blind, Randomized Study of Zolbetuximab in Combination with Pembrolizumab and Chemotherapy (CAPOX or mFOLFOX6) in First-line Treatment of Locally Advanced Unresectable or Metastatic Gastric or Gastroesophageal Junction Adenocarcinoma in Participants Whose Tumors are HER2-negative, Claudin (CLDN) 18.2-positive and Programmed Death-ligand 1 (PD-L1)-positive",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2024-519773-19-00",
+   "venue": "Astellas Pharma Global Development Inc.",
+   "date": "2026-10-14",
+   "rel": 3,
+   "note": "EU: zolbetuximab + pembrolizumab Phase 3",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "eu_trial:2024-518281-27-00": {
+   "mid": "M132",
+   "kind": "eu_trial",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S132"
+    }
+   ],
+   "title": "A Phase I/II Open-label Dose Escalation and Dose Expansion Study to Evaluate the Safety, Pharmacokinetics, Pharmacodynamics, and Efficacy of AZD4360 in Adult Participants with Advanced Solid Tumours",
+   "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2024-518281-27-00",
+   "venue": "AstraZeneca AB",
+   "date": "2026-10-28",
+   "rel": 3,
+   "note": "EU trial of a CLDN18.2-directed therapy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42980888": {
+   "mid": "M133",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S133"
+    }
+   ],
+   "title": "Advancing CLDN18.2-Targeted Therapies in Pancreatic Cancer: Current Clinical Development and Therapeutic Opportunities",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42980888/",
+   "venue": "Curr Treat Options Oncol",
+   "date": "2026 Nov",
+   "rel": 3,
+   "note": "Review of CLDN18.2 therapies in pancreatic cancer",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42927317": {
+   "mid": "M134",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S134"
+    }
+   ],
+   "title": "Beyond PD-L1 and HER2: emerging predictive biomarkers in gastroesophageal tumors",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42927317/",
+   "venue": "ESMO Gastrointest Oncol",
+   "date": "2026 Dec",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43061364": {
+   "mid": "M135",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S135"
+    }
+   ],
+   "title": "CAR-T and CAR-NK cell therapy targets in gastrointestinal malignancies: a narrative review of clinical evidence and future directions",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43061364/",
+   "venue": "Front Oncol",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42962829": {
+   "mid": "M136",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S136"
+    }
+   ],
+   "title": "CLDN18.2-targeted CAR-NK cells suppress gastric cancer growth in preclinical models",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42962829/",
+   "venue": "Biochem Pharmacol",
+   "date": "2026 Dec",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42994379": {
+   "mid": "M137",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S137"
+    }
+   ],
+   "title": "Claudin 18.2 as a specific diagnostic marker for pulmonary invasive mucinous adenocarcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42994379/",
+   "venue": "Pathol Res Pract",
+   "date": "2026 Nov",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42867382": {
+   "mid": "M138",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S138"
+    }
+   ],
+   "title": "Claudin 18.2: from a tight junction protein to a breakthrough target in solid tumor immunotherapy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42867382/",
+   "venue": "Biomarkers",
+   "date": "2026 Oct",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42845003": {
+   "mid": "M139",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S139"
+    }
+   ],
+   "title": "Dynamic changes of claudin 18.2 expression after systemic therapy in gastric and esophagogastric junction cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42845003/",
+   "venue": "Cancer",
+   "date": "2026 Oct",
+   "rel": 3,
+   "note": "CLDN18.2 status shifts after therapy in 155 paired GC/EGJC samples; supports re-testing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42946432": {
+   "mid": "M140",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S140"
+    }
+   ],
+   "title": "Evaluation of Claudin 18.2 Expression Changes Following Chemotherapy in Pancreatic Ductal Adenocarcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42946432/",
+   "venue": "Anticancer Res",
+   "date": "2026 Nov",
+   "rel": 3,
+   "note": "CLDN18.2 positivity fell after chemo in PDAC (41.9% to 24.3%)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42834043": {
+   "mid": "M141",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S141"
+    }
+   ],
+   "title": "Extracellular vesicle proteins monitor and interfere with CLDN18.2-targeted CAR-T cell and antibody therapies against gastrointestinal cancers",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42834043/",
+   "venue": "Nat Commun",
+   "date": "2026 Sep",
+   "rel": 3,
+   "note": "Circulating EV proteins track and interfere with CLDN18.2 CAR-T/antibody efficacy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43009849": {
+   "mid": "M142",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S142"
+    }
+   ],
+   "title": "High tissue factor (CD142) expression identifies a poor-prognosis subgroup of esophageal and esophagogastric junction adenocarcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43009849/",
+   "venue": "BMC Cancer",
+   "date": "2026 Nov",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43064824": {
+   "mid": "M143",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S143"
+    }
+   ],
+   "title": "Histopathological evolution of transient zolbetuximab-induced protein-losing gastropathy: insights from two surgical cases",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43064824/",
+   "venue": "Virchows Arch",
+   "date": "2026 Nov",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42855229": {
+   "mid": "M144",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S144"
+    }
+   ],
+   "title": "Oncolytic adenovirus-mediated delivery of anti-CLDN18.2 IgG3 for the treatment of solid tumors",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42855229/",
+   "venue": "J Immunother Cancer",
+   "date": "2026 Oct",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42969736": {
+   "mid": "M145",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S145"
+    }
+   ],
+   "title": "Preclinical Study of the 89Zr/177Lu-Labeled Engineered VHH-based Antibody for CLDN18.2-Targeted Radiotheranostics",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42969736/",
+   "venue": "Mol Pharm",
+   "date": "2026 Nov",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43019741": {
+   "mid": "M146",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S146"
+    }
+   ],
+   "title": "Resistance of digestive system malignancies to Claudin 18.2-targeting therapy: Mechanistic heterogeneity, tumor ecosystem remodeling, and rational precision strategies",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43019741/",
+   "venue": "Drug Resist Updat",
+   "date": "2026 Aug",
+   "rel": 3,
+   "note": "Review of resistance to CLDN18.2 therapy",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42870621": {
+   "mid": "M147",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S147"
+    }
+   ],
+   "title": "Review Article: Overcoming Antigen Expression Barriers in CAR-T Therapy for Solid Tumors",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42870621/",
+   "venue": "Crit Rev Oncog",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42907728": {
+   "mid": "M148",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S148"
+    }
+   ],
+   "title": "TRACE-CLDN: An Integrated Computational Pathology Framework for Tumor-Restricted Quantification of CLDN18.2 Expression Burden from H&E Whole-Slide Images in Intrahepatic Cholangiocarcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42907728/",
+   "venue": "J Imaging Inform Med",
+   "date": "2026 Oct",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42955495": {
+   "mid": "M149",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S149"
+    }
+   ],
+   "title": "Treatment Options After Recurrence Following Perioperative Durvalumab Plus FLOT for Gastric and Gastroesophageal Junction Adenocarcinoma: A Biology-First Sequencing Framework",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42955495/",
+   "venue": "Curr Treat Options Oncol",
+   "date": "2026 Oct",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43007374": {
+   "mid": "M150",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S150"
+    }
+   ],
+   "title": "Tumor microenvironment features of CLDN18.2-positive gastric cancer and advances in targeted and immunotherapy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43007374/",
+   "venue": "Med Oncol",
+   "date": "2026 Nov",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42923497": {
+   "mid": "M151",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S151"
+    }
+   ],
+   "title": "Zolbetuximab plus mFOLFOX6 for Claudin-18.2-Positive Advanced Gastric Cancer with Multiple Bone Metastases and Disseminated Intravascular Coagulation: A Case Report",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42923497/",
+   "venue": "Case Rep Oncol",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42883892": {
+   "mid": "M152",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S152"
+    }
+   ],
+   "title": "Advances in Treatment of Refractory Advanced and Recurrent Cervical Adenocarcinoma: Molecular Heterogeneity and Differences from Squamous Cell Carcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42883892/",
+   "venue": "Int J Mol Sci",
+   "date": "2026 Sep",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42846761": {
+   "mid": "M153",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S153"
+    }
+   ],
+   "title": "Antibody-drug conjugates in gastric cancer: from targeted cytotoxicity to immune modulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42846761/",
+   "venue": "Front Immunol",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42857022": {
+   "mid": "M154",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S154"
+    }
+   ],
+   "title": "CLDN18 and FGFR2 splicing variants are emerging tumor-associated antigens for cancer therapy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42857022/",
+   "venue": "Front Mol Med",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42944548": {
+   "mid": "M155",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S155"
+    }
+   ],
+   "title": "CLDN18.2 ADCs \"A Real Step Forward\" for Stomach Cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42944548/",
+   "venue": "Cancer Discov",
+   "date": "2026 Oct",
+   "rel": 3,
+   "note": "Cancer Discovery news: CLDN18.2 ADCs in stomach cancer",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43048926": {
+   "mid": "M156",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S156"
+    }
+   ],
+   "title": "CLDN18.2 Expression and Regional Variability in Early Gastric Cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43048926/",
+   "venue": "Int J Surg Pathol",
+   "date": "2026 Nov",
+   "rel": 3,
+   "note": "Regional variability of CLDN18.2 in early GC",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43046502": {
+   "mid": "M157",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S157"
+    }
+   ],
+   "title": "CLDN18.2 and PD-L1 in gastric and gastroesophageal junction adenocarcinoma: concurrent positivity and association",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43046502/",
+   "venue": "Biomark Med",
+   "date": "2026 Nov",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42991091": {
+   "mid": "M158",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S158"
+    }
+   ],
+   "title": "CLDN18.2 in colorectal mucinous adenocarcinoma: a lineage-associated biomarker and emerging translational target",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42991091/",
+   "venue": "Front Pharmacol",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42822733": {
+   "mid": "M159",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S159"
+    }
+   ],
+   "title": "Claudin 18.2 immunohistochemistry in gastroesophageal adenocarcinomas: A study of interobserver variability among gastrointestinal pathologists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42822733/",
+   "venue": "Hum Pathol",
+   "date": "2026 Oct",
+   "rel": 3,
+   "note": "Substantial interobserver agreement on zolbetuximab eligibility; weak staining varies most",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42848149": {
+   "mid": "M160",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S160"
+    }
+   ],
+   "title": "Comparative efficacy of CLDN18.2-directed regimens in advanced gastric/gastroesophageal junction adenocarcinoma: a meta-analysis of single-arm trials",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42848149/",
+   "venue": "Invest New Drugs",
+   "date": "2026 Dec",
+   "rel": 3,
+   "note": "Comparison of CLDN18.2 regimens",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42840911": {
+   "mid": "M161",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S161"
+    }
+   ],
+   "title": "Correction: Deep learning prediction of MSI/dMMR, EBV, HER2, PD-L1, and CLDN18.2 status directly from hematoxylin and eosin-stained slides in gastric and gastroesophageal junction adenocarcinoma: a systematic review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42840911/",
+   "venue": "Front Oncol",
+   "date": "2026",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42797465": {
+   "mid": "M162",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S162"
+    }
+   ],
+   "title": "Current and Emerging Targeted Therapy in Advanced Gastroesophageal Adenocarcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42797465/",
+   "venue": "Pharmaceuticals (Basel)",
+   "date": "2026 Sep",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43057069": {
+   "mid": "M163",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S163"
+    }
+   ],
+   "title": "Current perspectives of CAR-T cells therapy in peritoneal carcinomatosis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43057069/",
+   "venue": "Eur J Surg Oncol",
+   "date": "2026 Nov",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42857070": {
+   "mid": "M164",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S164"
+    }
+   ],
+   "title": "Deep learning prediction of MSI/dMMR, EBV, HER2, PD-L1, and CLDN18.2 status directly from hematoxylin and eosin-stained slides in gastric and gastroesophageal junction adenocarcinoma: a systematic review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42857070/",
+   "venue": "Front Oncol",
+   "date": "2026",
+   "rel": 2,
+   "note": "Deep learning predicts CLDN18.2 status from slides",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42974198": {
+   "mid": "M165",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S165"
+    }
+   ],
+   "title": "Evidence and clinical implications of target antigen changes and reassessment after ADC therapy in solid tumors",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42974198/",
+   "venue": "Front Oncol",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43024131": {
+   "mid": "M166",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S166"
+    }
+   ],
+   "title": "HER2-low gastric cancer as a biologically distinct subgroup: DDR pathway alterations, immune activation, and therapeutic implications",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43024131/",
+   "venue": "Gastric Cancer",
+   "date": "2026 Nov",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42789227": {
+   "mid": "M167",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S167"
+    }
+   ],
+   "title": "Making Zolbetuximab deliverable in practice: multidisciplinary management of nausea, vomiting, gastritis, and hypoalbuminemia in first-line CLDN18.2-positive, HER2-negative gastric/GEJ adenocarcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42789227/",
+   "venue": "Med Oncol",
+   "date": "2026 Sep",
+   "rel": 3,
+   "note": "Managing zolbetuximab nausea/vomiting",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43019709": {
+   "mid": "M168",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S168"
+    }
+   ],
+   "title": "Mapping the overlap of predictive biomarkers in an advanced Austrian multicenter gastroesophageal adenocarcinoma real-world cohort - results from the AGMT GASTRIC-5 registry",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43019709/",
+   "venue": "Eur J Cancer",
+   "date": "2026 Nov",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42991489": {
+   "mid": "M169",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S169"
+    }
+   ],
+   "title": "Mechanism-resolving development of solid-tumor CAR T-cell therapy: linking programmable control to tissue pharmacodynamics",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42991489/",
+   "venue": "Front Immunol",
+   "date": "2026",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42790057": {
+   "mid": "M170",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S170"
+    }
+   ],
+   "title": "Peritumoral CT radiomics reveals CLDN18.2-related imaging phenotypes beyond the tumor boundary in gastric cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42790057/",
+   "venue": "Eur J Radiol",
+   "date": "2026 Dec",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42838045": {
+   "mid": "M171",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S171"
+    }
+   ],
+   "title": "STING reprogramming by estrogen promotes neutrophil extracellular trap formation and sex-biased resistance to ADC therapy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42838045/",
+   "venue": "Cell",
+   "date": "2026 Oct",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43012288": {
+   "mid": "M172",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S172"
+    }
+   ],
+   "title": "STRIVE: An Integrated In Silico Framework for Structure-Guided De Novo Design and Off-Target Risk Prioritization of CLDN4-Targeting scFv Candidates",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43012288/",
+   "venue": "Curr Gene Ther",
+   "date": "2026 Nov",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42829718": {
+   "mid": "M173",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S173"
+    }
+   ],
+   "title": "Spatial Fibroblast-Macrophage Niches in Gastric Cancer: Mechanisms of Immune Exclusion, Therapeutic Resistance, and Targeted Intervention",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42829718/",
+   "venue": "Onco Targets Ther",
+   "date": "2026",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42822735": {
+   "mid": "M174",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S174"
+    }
+   ],
+   "title": "Spatial and interlesional heterogeneity of FGFR2b expression in paired primary and metastatic gastric and gastroesophageal junction adenocarcinomas",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42822735/",
+   "venue": "Hum Pathol",
+   "date": "2026 Oct",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42994328": {
+   "mid": "M175",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S175"
+    }
+   ],
+   "title": "State-of-the-art treatment of Oesophagogastric junction adenocarcinoma: a systematic review and meta-analysis of randomized clinical trials",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42994328/",
+   "venue": "Cancer Treat Rev",
+   "date": "2026 Oct",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42999985": {
+   "mid": "M176",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S176"
+    }
+   ],
+   "title": "The Transformation of Oncology Drug Development in China: Toward a New Phase of Innovation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42999985/",
+   "venue": "Cancer Discov",
+   "date": "2026 Nov",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43041568": {
+   "mid": "M177",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S177"
+    }
+   ],
+   "title": "[Association of Claudin18.2 Expression in Gastric Adenocarcinoma Tissues With Clinicopathologic Characteristics and Survival Prognosis]",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43041568/",
+   "venue": "Sichuan Da Xue Xue Bao Yi Xue Ban",
+   "date": "2026 Sep",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42964552": {
+   "mid": "M178",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S178"
+    }
+   ],
+   "title": "Advanced Gastric Cancer With Cutaneous Metastases, With Effective Relief From Immunotherapy: Case Report",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42964552/",
+   "venue": "Case Rep Surg",
+   "date": "2026",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42953524": {
+   "mid": "M179",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S179"
+    }
+   ],
+   "title": "Advances in immunotherapy for gastrointestinal malignancies",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42953524/",
+   "venue": "Front Immunol",
+   "date": "2026",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42900315": {
+   "mid": "M180",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S180"
+    }
+   ],
+   "title": "Antibody-Drug Conjugates in Biliary Tract Cancer: Current Evidence, Emerging Targets, and Future Directions",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42900315/",
+   "venue": "Curr Oncol Rep",
+   "date": "2026 Oct",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43040172": {
+   "mid": "M181",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S181"
+    }
+   ],
+   "title": "Claudin-18 Expression and Postoperative Prognosis in Intrahepatic Cholangiocarcinoma: Relationship with Histological Duct Type",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43040172/",
+   "venue": "Ann Surg Oncol",
+   "date": "2026 Nov",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42932274": {
+   "mid": "M182",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S182"
+    }
+   ],
+   "title": "Claudin-18 expression is associated with poorer overall survival in colorectal cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42932274/",
+   "venue": "PLoS One",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42874981": {
+   "mid": "M183",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S183"
+    }
+   ],
+   "title": "Combined noise and CO exposure compromises blood-testis barrier integrity through epigenetic dysregulation of tight junction proteins: Protection by pterostilbene",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42874981/",
+   "venue": "Food Chem Toxicol",
+   "date": "2026 Oct",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42797417": {
+   "mid": "M184",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S184"
+    }
+   ],
+   "title": "Contemporary Landscape of Active Clinical Trials in Pancreatic Ductal Adenocarcinoma: A ClinicalTrials.gov-Based Narrative Review with a Scoping Approach",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42797417/",
+   "venue": "Pharmaceuticals (Basel)",
+   "date": "2026 Aug",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43004418": {
+   "mid": "M185",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S185"
+    }
+   ],
+   "title": "Current and emerging strategies to enhance chemotherapeutic efficacy in pancreatic ductal adenocarcinoma",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43004418/",
+   "venue": "BMC Med",
+   "date": "2026 Aug",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42849114": {
+   "mid": "M186",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S186"
+    }
+   ],
+   "title": "Engineering CAR-T cell therapies for digestive tract cancer: advances, challenges, and strategies to overcome tumor heterogeneity and immunosuppressive barriers",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42849114/",
+   "venue": "Neoplasia",
+   "date": "2026 Dec",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43025398": {
+   "mid": "M187",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S187"
+    }
+   ],
+   "title": "First-line treatment of gastric cancer: Five trials to watch",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43025398/",
+   "venue": "Med",
+   "date": "2026 Nov",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43075425": {
+   "mid": "M188",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S188"
+    }
+   ],
+   "title": "From epithelial-mesenchymal transition to liquid biopsy: mechanisms of gastric cancer metastatic dissemination and circulating biomarker-guided anti-recurrence strategies",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43075425/",
+   "venue": "Front Oncol",
+   "date": "2026",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42970231": {
+   "mid": "M189",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S189"
+    }
+   ],
+   "title": "Gastric cancer biomarker testing in Japan: a second nationwide survey of testing practices and associations with testing location",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42970231/",
+   "venue": "Gastric Cancer",
+   "date": "2026 Nov",
+   "rel": 2,
+   "note": "Japan survey: 34.6% of sites test CLDN18 in-house",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42995234": {
+   "mid": "M190",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S190"
+    }
+   ],
+   "title": "In situ CAR engineering and nanoparticle-mediated TREM2 degradation for macrophage reprogramming in malignant ascites",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42995234/",
+   "venue": "Nat Mater",
+   "date": "2026 Nov",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:43055353": {
+   "mid": "M191",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S191"
+    }
+   ],
+   "title": "Integrating genetic and lung tissue proteomics data to identify susceptibility proteins for lung cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43055353/",
+   "venue": "J Natl Cancer Inst",
+   "date": "2026 Nov",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42957402": {
+   "mid": "M192",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S192"
+    }
+   ],
+   "title": "Novel Radiotracers in PET Imaging",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42957402/",
+   "venue": "Radiol Clin North Am",
+   "date": "2026 Nov",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42824688": {
+   "mid": "M193",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S193"
+    }
+   ],
+   "title": "Novel associations of Claudin gene variants with kidney stone disease",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42824688/",
+   "venue": "Clin Kidney J",
+   "date": "2026 Oct",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42804804": {
+   "mid": "M194",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S194"
+    }
+   ],
+   "title": "Repurposing Gastric Cancer Biomarkers for Mucinous Ovarian Carcinoma: ERBB2 and Claudin 18.2 as Therapeutic Targets",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42804804/",
+   "venue": "Int J Gynecol Pathol",
+   "date": "2026 Sep",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42873824": {
+   "mid": "M195",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S195"
+    }
+   ],
+   "title": "Retrospective Analysis of Zolbetuximab-Associated Hypoalbuminemia in Claudin 18.2-Positive Advanced Gastric Cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42873824/",
+   "venue": "Cancer Rep (Hoboken)",
+   "date": "2026 Oct",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42974107": {
+   "mid": "M196",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S196"
+    }
+   ],
+   "title": "TM9SF1 Promotes YAP-Mediated EMT of Alveolar Epithelial Cells in VILI by Enhancing Autophagic Degradation of CLDN18",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42974107/",
+   "venue": "Pulm Circ",
+   "date": "2026 Oct",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42787785": {
+   "mid": "M197",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S197"
+    }
+   ],
+   "title": "TROP2 expression in gastric and GEJ adenocarcinomas: associations with clinicopathological features, biomarkers, and treatment outcomes",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42787785/",
+   "venue": "ESMO Gastrointest Oncol",
+   "date": "2026 Dec",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42966710": {
+   "mid": "M198",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S198"
+    }
+   ],
+   "title": "The changing role of the gastroenterologist in the management of advanced gastric cancer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42966710/",
+   "venue": "Dig Liver Dis",
+   "date": "2026 Oct",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42897545": {
+   "mid": "M199",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S199"
+    }
+   ],
+   "title": "VHH-based antigen recognition programs Claudin18.2 CAR-T cells for durable activity in low-antigen solid tumors",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42897545/",
+   "venue": "J Transl Med",
+   "date": "2026 Jul",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42898640": {
+   "mid": "M200",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S200"
+    }
+   ],
+   "title": "Why only 3 months? Immunological constraints on CAR-T therapy in gastrointestinal cancers",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42898640/",
+   "venue": "Front Immunol",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42802119": {
+   "mid": "M201",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S201"
+    }
+   ],
+   "title": "[Novel therapeutic strategies for liver metastases driven by the common microenvironment]",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42802119/",
+   "venue": "Zhonghua Gan Zang Bing Za Zhi",
+   "date": "2026 Sep",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42893424": {
+   "mid": "M202",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S202"
+    }
+   ],
+   "title": "CAR-T Cell Therapy in Solid Tumors: Implications of Satri-cel for Gastric and Gastrointestinal Cancers",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42893424/",
+   "venue": "Technol Cancer Res Treat",
+   "date": "2026",
+   "rel": 2,
+   "note": "Context: GI oncology, CAR-T or biomarker",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42932139": {
+   "mid": "M203",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S203"
+    }
+   ],
+   "title": "Zolbetuximab plus chemotherapy versus immune checkpoint inhibitor plus chemotherapy as first-line treatment for HER2-negative advanced gastric or gastroesophageal junction adenocarcinoma: an anchored indirect meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42932139/",
+   "venue": "Clin Transl Oncol",
+   "date": "2026 Oct",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "paper:42787158": {
+   "mid": "M204",
+   "kind": "paper",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S204"
+    }
+   ],
+   "title": "Zolbetuximab-associated adverse event reporting signals in gastric cancer: a FAERS disproportionality analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42787158/",
+   "venue": "Front Pharmacol",
+   "date": "2026",
+   "rel": 3,
+   "note": "CLDN18.2 therapy or biomarker paper",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "preprint:PPR1364771": {
+   "mid": "M205",
+   "kind": "preprint",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S205"
+    }
+   ],
+   "title": "Binding mechanisms of therapeutic antibodies to human claudin-18.2",
+   "url": "https://doi.org/10.64898/2026.11.09.765403",
+   "venue": "bioRxiv",
+   "date": "2026-11-11",
+   "rel": 3,
+   "note": "Binding mechanisms of therapeutic anti-CLDN18.2 antibodies",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "preprint:PPR1333317": {
+   "mid": "M206",
+   "kind": "preprint",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S206"
+    }
+   ],
+   "title": "Cldn18 evolution reveals pleiotropic constraints in vertebrate stomach loss",
+   "url": "https://doi.org/10.64898/2026.09.30.755615",
+   "venue": "bioRxiv",
+   "date": "2026-10-02",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "preprint:PPR1353486": {
+   "mid": "M207",
+   "kind": "preprint",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S207"
+    }
+   ],
+   "title": "Pan-Cancer Immunogenomic Quantification of T and NK Cell Barriers in Solid Tumors Reveals Stromal\u2013Metabolic Bottlenecks for Adoptive Cell Therapy",
+   "url": "https://doi.org/10.20944/preprints202610.3080.v1",
+   "venue": "Preprints.org",
+   "date": "2026-10-30",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001654954-26-008615:a6704w.htm": {
+   "mid": "M208",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S208"
+    }
+   ],
+   "title": "ASTRAZENECA PLC (AZN): 6-K ASTRAZENECA ANNOUNCES EQUITY INVESTMENT IN SUMMIT",
+   "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426008615/a6704w.htm",
+   "venue": "ASTRAZENECA PLC (AZN)",
+   "date": "2026-09-29",
+   "rel": 3,
+   "note": "AstraZeneca $2B Summit investment; sone-ve + ivonescimab GI trials",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-435065:nbp-ex99_1.htm": {
+   "mid": "M209",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S209"
+    }
+   ],
+   "title": "NovaBridge Biosciences (NBP): 6-K EX-99.1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1778016/000119312526435065/nbp-ex99_1.htm",
+   "venue": "NovaBridge Biosciences (NBP)",
+   "date": "2026-10-28",
+   "rel": 3,
+   "note": "NovaBridge: givastomig leads its portfolio",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001326732-26-000063:xncr-20260930.htm": {
+   "mid": "M210",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S210"
+    }
+   ],
+   "title": "Xencor Inc (XNCR): 10-Q 10-Q",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673226000063/xncr-20260930.htm",
+   "venue": "Xencor Inc (XNCR)",
+   "date": "2026-11-04",
+   "rel": 3,
+   "note": "Xencor: Astellas ASP2138 uses XmAb 2+1 format",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001326732-26-000062:xncr-20261104xexx991.htm": {
+   "mid": "M211",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S211"
+    }
+   ],
+   "title": "Xencor Inc (XNCR): 8-K EX-99.1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673226000062/xncr-20261104xexx991.htm",
+   "venue": "Xencor Inc (XNCR)",
+   "date": "2026-11-04",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001599298-26-000092:ivonescimabcrlscenariopr.htm": {
+   "mid": "M212",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S212"
+    }
+   ],
+   "title": "Summit Therapeutics Inc. (SMMT): 8-K EX-99.1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000092/ivonescimabcrlscenariopr.htm",
+   "venue": "Summit Therapeutics Inc. (SMMT)",
+   "date": "2026-11-16",
+   "rel": 3,
+   "note": "Summit: sone-ve + ivonescimab plans",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001654954-26-009256:a0835b.htm": {
+   "mid": "M213",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S213"
+    }
+   ],
+   "title": "ASTRAZENECA PLC (AZN): 6-K 3RD QUARTER RESULTS",
+   "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426009256/a0835b.htm",
+   "venue": "ASTRAZENECA PLC (AZN)",
+   "date": "2026-10-30",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001628280-26-071191:allo-20260930.htm": {
+   "mid": "M214",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S214"
+    }
+   ],
+   "title": "Allogene Therapeutics, Inc. (ALLO): 10-Q 10-Q",
+   "url": "https://www.sec.gov/Archives/edgar/data/1737287/000162828026071191/allo-20260930.htm",
+   "venue": "Allogene Therapeutics, Inc. (ALLO)",
+   "date": "2026-11-06",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-458877:bolt-20260930.htm": {
+   "mid": "M215",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S215"
+    }
+   ],
+   "title": "Bolt Biotherapeutics, Inc. (BOLT): 10-Q 10-Q",
+   "url": "https://www.sec.gov/Archives/edgar/data/1641281/000119312526458877/bolt-20260930.htm",
+   "venue": "Bolt Biotherapeutics, Inc. (BOLT)",
+   "date": "2026-11-13",
+   "rel": 3,
+   "note": "Bolt: BDC-4182 Phase 1/2 to complete by end of 2026",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-429647:bolt-20261023.htm": {
+   "mid": "M216",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S216"
+    }
+   ],
+   "title": "Bolt Biotherapeutics, Inc. (BOLT): 8-K 8-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/1641281/000119312526429647/bolt-20261023.htm",
+   "venue": "Bolt Biotherapeutics, Inc. (BOLT)",
+   "date": "2026-10-23",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-458403:bolt-ex99_1.htm": {
+   "mid": "M217",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S217"
+    }
+   ],
+   "title": "Bolt Biotherapeutics, Inc. (BOLT): 8-K EX-99.1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1641281/000119312526458403/bolt-ex99_1.htm",
+   "venue": "Bolt Biotherapeutics, Inc. (BOLT)",
+   "date": "2026-11-12",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-430974:6-k_-_giva.htm": {
+   "mid": "M218",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S218"
+    }
+   ],
+   "title": "NovaBridge Biosciences (NBP): 6-K 6-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/1778016/000119312526430974/6-k_-_giva.htm",
+   "venue": "NovaBridge Biosciences (NBP)",
+   "date": "2026-10-26",
+   "rel": 3,
+   "note": "NovaBridge: mature Phase 1b givastomig data at ESMO",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001599298-26-000090:smmt-20260930.htm": {
+   "mid": "M219",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S219"
+    }
+   ],
+   "title": "Summit Therapeutics Inc. (SMMT): 10-Q 10-Q",
+   "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000090/smmt-20260930.htm",
+   "venue": "Summit Therapeutics Inc. (SMMT)",
+   "date": "2026-11-04",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-447652:d170959d424b7.htm": {
+   "mid": "M220",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S220"
+    }
+   ],
+   "title": "Summit Therapeutics Inc. (SMMT): 424B7 424B7",
+   "url": "https://www.sec.gov/Archives/edgar/data/1599298/000119312526447652/d170959d424b7.htm",
+   "venue": "Summit Therapeutics Inc. (SMMT)",
+   "date": "2026-11-04",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001213900-26-112279:ea030959601ex99-1.htm": {
+   "mid": "M221",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S221"
+    }
+   ],
+   "title": "Xencor Inc (XNCR): 8-K PRESENTATION DATED OCTOBER 26, 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000121390026112279/ea030959601ex99-1.htm",
+   "venue": "Xencor Inc (XNCR)",
+   "date": "2026-10-26",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-454453:xlo-20260930.htm": {
+   "mid": "M222",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S222"
+    }
+   ],
+   "title": "Xilio Therapeutics, Inc. (XLO): 10-Q 10-Q",
+   "url": "https://www.sec.gov/Archives/edgar/data/1840233/000119312526454453/xlo-20260930.htm",
+   "venue": "Xilio Therapeutics, Inc. (XLO)",
+   "date": "2026-11-10",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-454449:xlo-ex99_1.htm": {
+   "mid": "M223",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S223"
+    }
+   ],
+   "title": "Xilio Therapeutics, Inc. (XLO): 8-K EX-99.1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1840233/000119312526454449/xlo-ex99_1.htm",
+   "venue": "Xilio Therapeutics, Inc. (XLO)",
+   "date": "2026-11-10",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001628280-26-072768:a2026nov-contextxcorpdec.htm": {
+   "mid": "M224",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S224"
+    }
+   ],
+   "title": "Context Therapeutics Inc. (CNTX): 8-K EX-99.2",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842952/000162828026072768/a2026nov-contextxcorpdec.htm",
+   "venue": "Context Therapeutics Inc. (CNTX)",
+   "date": "2026-11-10",
+   "rel": 1,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-471000:d126024d425.htm": {
+   "mid": "M225",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S225"
+    }
+   ],
+   "title": "Personalis, Inc. (PSNL): 425 425",
+   "url": "https://www.sec.gov/Archives/edgar/data/1527753/000119312526471000/d126024d425.htm",
+   "venue": "Personalis, Inc. (PSNL)",
+   "date": "2026-11-23",
+   "rel": 2,
+   "note": "Tempus/Personalis deal lists a CLDN18 biomarker assay",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "sec:0001193125-26-470996:d126024dex991.htm": {
+   "mid": "M226",
+   "kind": "sec",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S226"
+    }
+   ],
+   "title": "Personalis, Inc. (PSNL): 8-K EX-99.1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1527753/000119312526470996/d126024dex991.htm",
+   "venue": "Personalis, Inc. (PSNL)",
+   "date": "2026-11-23",
+   "rel": 2,
+   "note": "Filing that mentions CLDN18.2 in passing",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMioAJBVV95cUxQM25mdEZfMkZwTDhYWHUwOGxfSGpiNXVUWWNtd1Vzb0liN29xM2l0b0dEcEwxZmU3Nl82eGJ6QUZobDF0QndxWVRUdE93R09xVGVYVVFCaWhmWmJQQ3J3YVRIdlF4ZFZGOENpMF9QRm9FNDZtRjFkRi1ZSVV1X1NCRERhVlNmMF80MzRCNUV1M2VDOGk4VXQxdjQ2WS1pbmVXMXZYWlctMXVrc1BVSGdySFBDaTRqcUpmdVI3cEhMa195NVVJY21ITFF2ZmpqT1NvaHFOVFBYQ3h3R1JIS0MtcDFhS2RjZ1NWVVNZcVBWb0pSelBUaWFwOVVaU010em9SNFQ5OURSdVdKMHhrVWhOajc2b1hGRWc4N290T1BrX0c?oc=5": {
+   "mid": "M227",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S227"
+    }
+   ],
+   "title": "2026 ESMO LBA | Innovent Announces International Phase 3 Study of Arcotatug Tavatecan (CLDN18.2-ADC) in Gastric Cancer Met Dual Primary Endpoints of PFS and OS - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQM25mdEZfMkZwTDhYWHUwOGxfSGpiNXVUWWNtd1Vzb0liN29xM2l0b0dEcEwxZmU3Nl82eGJ6QUZobDF0QndxWVRUdE93R09xVGVYVVFCaWhmWmJQQ3J3YVRIdlF4ZFZGOENpMF9QRm9FNDZtRjFkRi1ZSVV1X1NCRERhVlNmMF80MzRCNUV1M2VDOGk4VXQxdjQ2WS1pbmVXMXZYWlctMXVrc1BVSGdySFBDaTRqcUpmdVI3cEhMa195NVVJY21ITFF2ZmpqT1NvaHFOVFBYQ3h3R1JIS0MtcDFhS2RjZ1NWVVNZcVBWb0pSelBUaWFwOVVaU010em9SNFQ5OURSdVdKMHhrVWhOajc2b1hGRWc4N290T1BrX0c?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-23",
+   "rel": 3,
+   "note": "Innovent IBI343 (arcotatug tavatecan) Phase 3 at ESMO",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMiogFBVV95cUxPTW1obEhXTjdPSUpwSWVOOWNpT0NEUkN3SWViaFJRbmJlWVBBN0VBY1J5MlotX2t1aVR5NjNCV050aDl3eE1YTm9hTE1KUE50WUhma0d5NGhDbnZNS2tfRmJiU2FkWm9JbEt6SS1kakZjN0wzRDh4cWU3S2V5dFU0cE9WRkYtWjFEWVowTGNFSlpHYzdkSVRwV2stbU5LT3FEdVE?oc=5": {
+   "mid": "M228",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S228"
+    }
+   ],
+   "title": "From Scientific Hypothesis to Clinical Practice: The Next Chapter for CLDN18.2 - Fierce Biotech",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTW1obEhXTjdPSUpwSWVOOWNpT0NEUkN3SWViaFJRbmJlWVBBN0VBY1J5MlotX2t1aVR5NjNCV050aDl3eE1YTm9hTE1KUE50WUhma0d5NGhDbnZNS2tfRmJiU2FkWm9JbEt6SS1kakZjN0wzRDh4cWU3S2V5dFU0cE9WRkYtWjFEWVowTGNFSlpHYzdkSVRwV2stbU5LT3FEdVE?oc=5",
+   "venue": "Fierce Biotech",
+   "date": "2026-10-19",
+   "rel": 3,
+   "note": "Company news on a CLDN18.2 program",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMiqAJBVV95cUxQMlJ2NEs4aklvQmpEbVM0UV9kdWZDd2lzeUpObW9oUTF5S0wwM2tOWW9XSG1Za19aN0JSaHdWV3JfUVFMWkZueVJxWnhnTDVXY0NXMFhSdnBTLXR6S05mTnEybFhhYTYxMDhPWlhlOG90YnMxbHdfZ0NldFpvTklLektKdlJ0U3NMNnY4RXdldXY4d21wSElQSWxBT1JKMzFZVHByU1RucXc0UTgxNkY3MlB4S3dtVWoxU1hYc3g2YlIydWlHM3lSSlpxOVdVc3dpWDNSOW9hTEM2bkhRRndNaGdJWkh1TzRtREpDNDJuUGZtNDVDWGNueHo5VkZfaUphNXhHUl84QXNFME9YR2RWZXBtRDJFXzR1bEdQTlpwNWtKRm1oaW1wWA?oc=5": {
+   "mid": "M229",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S229"
+    }
+   ],
+   "title": "Immuneering to Collaborate with Astellas on Clinical Studies of Investigational CLDN18.2 Programs in Combination with Atebimetinib for Pancreatic Cancer Patients - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQMlJ2NEs4aklvQmpEbVM0UV9kdWZDd2lzeUpObW9oUTF5S0wwM2tOWW9XSG1Za19aN0JSaHdWV3JfUVFMWkZueVJxWnhnTDVXY0NXMFhSdnBTLXR6S05mTnEybFhhYTYxMDhPWlhlOG90YnMxbHdfZ0NldFpvTklLektKdlJ0U3NMNnY4RXdldXY4d21wSElQSWxBT1JKMzFZVHByU1RucXc0UTgxNkY3MlB4S3dtVWoxU1hYc3g2YlIydWlHM3lSSlpxOVdVc3dpWDNSOW9hTEM2bkhRRndNaGdJWkh1TzRtREpDNDJuUGZtNDVDWGNueHo5VkZfaUphNXhHUl84QXNFME9YR2RWZXBtRDJFXzR1bEdQTlpwNWtKRm1oaW1wWA?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-11-12",
+   "rel": 3,
+   "note": "Immuneering\u2013Astellas CLDN18.2 clinical collaboration",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMimgJBVV95cUxNRXQ1NUg1anRWMW9hR2xvUXFyRVQ3TmtOYlNHZjZtYVJiWUd3TEl6NnFIN3lJdGcwb1k3UDlqZ0JMYlpfWjlYWGpFQ3JiMElvZWJJOTNJNGFmV3dUejZHQkNtdklFNnE5MXVlVnpQaHp5dGhfSzI1RXhNTFAybWVBUG5KZWI0b1R6VGhiNDFFQlhpaWZMdXNVX2ZSY2gydlNIUzluX2xCNndoQm5FYmNBZjFhRDlfNkZNRTNwa0tnOUdvczEtQWliMUszSjZwaGdibnkyV2pBejdHYzNkUXRkMUVpV2p6MHZHTXZBTDU0VzFMS3RRVGI0Y0JRUUxTVFRzeGxVQ3BheFlfbkxzOGJxY2p1bFRrVDFHZFE?oc=5": {
+   "mid": "M230",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S230"
+    }
+   ],
+   "title": "Sonesitatug vedotin granted Priority Review in the US for 2nd and later-line treatment of patients with CLDN18.2-positive advanced gastric/GEJ cancers - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNRXQ1NUg1anRWMW9hR2xvUXFyRVQ3TmtOYlNHZjZtYVJiWUd3TEl6NnFIN3lJdGcwb1k3UDlqZ0JMYlpfWjlYWGpFQ3JiMElvZWJJOTNJNGFmV3dUejZHQkNtdklFNnE5MXVlVnpQaHp5dGhfSzI1RXhNTFAybWVBUG5KZWI0b1R6VGhiNDFFQlhpaWZMdXNVX2ZSY2gydlNIUzluX2xCNndoQm5FYmNBZjFhRDlfNkZNRTNwa0tnOUdvczEtQWliMUszSjZwaGdibnkyV2pBejdHYzNkUXRkMUVpV2p6MHZHTXZBTDU0VzFMS3RRVGI0Y0JRUUxTVFRzeGxVQ3BheFlfbkxzOGJxY2p1bFRrVDFHZFE?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-11-19",
+   "rel": 3,
+   "note": "Sone-ve US Priority Review, 2L+ gastric",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMijgJBVV95cUxOS1dzU3BVVlJxMGxkcUNTM3JVVFdydHhWcnd1YTNIVWd5b0J1UVlDcnd5RkdNQjNlOWJENFR1WG5ST1lzVmlERUN2YjVfTFQ4R2E0LU1TM1hVelhPZW04ZVkwWDV5Y3pOWVhmdV94SlNaRTJZYU9sQm85ejMyclhiRk5FNVdqY3FxcnA0M2ZCZ3NYUmxBcEZCMjF2RzR4el92c1lfZWNrY24tWS1KVXRJVUw5R1ZJSDFMNnZ3VDA2aGVCX1lXaXVxeUdQVTFnRUtRMjN4dnBCTlhnOV83SS0tbU1PejNNUzNtemNETWNZV2Z2Y01ObTRWRmxyQi1LV3BweWNzYUNESDQyUWc0bVE?oc=5": {
+   "mid": "M231",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S231"
+    }
+   ],
+   "title": "Sonesitatug vedotin reduced the risk of death by 42% in 2nd and later-line CLDN18.2-positive advanced gastric/GEJ cancers in CLARITY-Gastric01 - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOS1dzU3BVVlJxMGxkcUNTM3JVVFdydHhWcnd1YTNIVWd5b0J1UVlDcnd5RkdNQjNlOWJENFR1WG5ST1lzVmlERUN2YjVfTFQ4R2E0LU1TM1hVelhPZW04ZVkwWDV5Y3pOWVhmdV94SlNaRTJZYU9sQm85ejMyclhiRk5FNVdqY3FxcnA0M2ZCZ3NYUmxBcEZCMjF2RzR4el92c1lfZWNrY24tWS1KVXRJVUw5R1ZJSDFMNnZ3VDA2aGVCX1lXaXVxeUdQVTFnRUtRMjN4dnBCTlhnOV83SS0tbU1PejNNUzNtemNETWNZV2Z2Y01ObTRWRmxyQi1LV3BweWNzYUNESDQyUWc0bVE?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-26",
+   "rel": 3,
+   "note": "CLARITY-Gastric01: sone-ve cut risk of death by 42% (headline)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVDdWeHh1NC1XV3hObXRCSFFSOEZERTRLWmpCRXhHRTZ6RFhWOUdtV3Z5VjhxNkl5Y3hJUDY3RHA5cmVyWGpVZm4tSVBqZWRxNDRON054NWxkNjJCZUhPal9zM2oyUW5LTlBNQm5JMlV3STBBMmpIa2lZRG85MDlpSDFpM3hRU2tveEgtcHh1RTh2Wi1Wd1g2UU1iSHFpZXpHWVA0TkV1MkN6eV9hR29NdFMyV3RvaUhZUVdr?oc=5": {
+   "mid": "M232",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S232"
+    }
+   ],
+   "title": "Antengene Presents Latest Clinical Results for ATG-022 and ATG-037 at ESMO 2026 - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVDdWeHh1NC1XV3hObXRCSFFSOEZERTRLWmpCRXhHRTZ6RFhWOUdtV3Z5VjhxNkl5Y3hJUDY3RHA5cmVyWGpVZm4tSVBqZWRxNDRON054NWxkNjJCZUhPal9zM2oyUW5LTlBNQm5JMlV3STBBMmpIa2lZRG85MDlpSDFpM3hRU2tveEgtcHh1RTh2Wi1Wd1g2UU1iSHFpZXpHWVA0TkV1MkN6eV9hR29NdFMyV3RvaUhZUVdr?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-26",
+   "rel": 3,
+   "note": "Antengene ATG-022 ESMO data",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMi6gFBVV95cUxNTXVyYUFma253cEpTaDIteEp1T1ExdGZ6WWZJLUs4b1ZOUi1IZUp4S19Id1JBMVlIam1JRzZkRUFnUFBjLXR0dU04UGZBVGtZaExPalhUbDc2amRyaWlLYzhPUVNMWnBRdWlkV2xsM081WGktSnNuZU9wSEYxS3REVkJ5YlhTNFNJU1JRTUU2VVBWT0RoMENKeEh3WUFkeW02QkQxYXlOQ2ZzSGlKNVktSF9DLVhYMExGcTNxeHgyTUE4SVdSTk1aTFhLLWJHSXUwZ2p2ODJPMFg0MnNMRVl4YmtpdWZ1RDRXWGc?oc=5": {
+   "mid": "M233",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S233"
+    }
+   ],
+   "title": "Astellas Highlights Data Advancing Cancer Care and Innovation for Patients with Hard-to-Treat Cancers at ESMO 2026 - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNTXVyYUFma253cEpTaDIteEp1T1ExdGZ6WWZJLUs4b1ZOUi1IZUp4S19Id1JBMVlIam1JRzZkRUFnUFBjLXR0dU04UGZBVGtZaExPalhUbDc2amRyaWlLYzhPUVNMWnBRdWlkV2xsM081WGktSnNuZU9wSEYxS3REVkJ5YlhTNFNJU1JRTUU2VVBWT0RoMENKeEh3WUFkeW02QkQxYXlOQ2ZzSGlKNVktSF9DLVhYMExGcTNxeHgyTUE4SVdSTk1aTFhLLWJHSXUwZ2p2ODJPMFg0MnNMRVl4YmtpdWZ1RDRXWGc?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-07",
+   "rel": 3,
+   "note": "Company news on a CLDN18.2 program",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTkI0X0lKYUE5WjZhRzVqbDNGTTBiZ1Zqc1RaT05ZTFk1RURzaC02N1EyV1JOemEyd2hvNldxeTRtWnp3emVCS1VLeG1lVDNlTWtRak1SRFZMOEw1aXh2UlhCYXlQU3NSbmpmcjZKaG5ONjhrSkNkNTFHd2cwQjdnVXU1RTJBNUFNTjQ1Y2lZTU4xZWlGQWwxMmpPVmVneWhKUi1Bb3FtaE9oc0phdXQzdm5xeXZaNVR6bXJJ?oc=5": {
+   "mid": "M234",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S234"
+    }
+   ],
+   "title": "AstraZeneca scales Summit\u2019s PD-1xVEGF strategy with $2B investment to fuel ADC combos - Fierce Biotech",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTkI0X0lKYUE5WjZhRzVqbDNGTTBiZ1Zqc1RaT05ZTFk1RURzaC02N1EyV1JOemEyd2hvNldxeTRtWnp3emVCS1VLeG1lVDNlTWtRak1SRFZMOEw1aXh2UlhCYXlQU3NSbmpmcjZKaG5ONjhrSkNkNTFHd2cwQjdnVXU1RTJBNUFNTjQ1Y2lZTU4xZWlGQWwxMmpPVmVneWhKUi1Bb3FtaE9oc0phdXQzdm5xeXZaNVR6bXJJ?oc=5",
+   "venue": "Fierce Biotech",
+   "date": "2026-09-29",
+   "rel": 2,
+   "note": "Adjacent company news",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMi0AJBVV95cUxNdml3OW9JcHNaa09WMXVlTWIzQ2Q1U1d3bXRUMlIxT2R2WTBqNlYtOWs5UW9qRzlHNFlxNXQ2Q01FS2pUbzhVWFJJaHU0aXJzbGw0bldaWEVOYVVRU2cyUXZmUmNRbmpQUTZhMXk2RHZ3U3VoMmY1S1dhbzVUNlYyUkNOZkxLUUpvQnRLdFVhTUJOZlNxekJndUpXeHRtT2d0TmdibGMzeEY3Z21RdUJkMUxOUHpKUVBPZVhNS3BQaGNJd3ItVF95ZDZPdUNDSnJvbldBVzdYc285SUd3cHg3NkxVUFB3eFg5VndCRHUwYjFleVlKWkdPZnloZEEzNDlEYURnbDJUa3BuOXNuNklIREs1SzlHdU1XTDNvZFBoME1paFZIbHVfUUhKV29mYURsaC1kTGw4Qi1pREVKLTNSQk83cnJRbk9wQm9IaTdVRGQ?oc=5": {
+   "mid": "M235",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S235"
+    }
+   ],
+   "title": "AstraZeneca to present overall survival data from four pivotal Phase III trials in Presidential Symposia at ESMO 2026 featuring Sone-Ve, IMFINZI\u00ae (durvalumab), TAGRISSO\u00ae (osimertinib) and savolitinib - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNdml3OW9JcHNaa09WMXVlTWIzQ2Q1U1d3bXRUMlIxT2R2WTBqNlYtOWs5UW9qRzlHNFlxNXQ2Q01FS2pUbzhVWFJJaHU0aXJzbGw0bldaWEVOYVVRU2cyUXZmUmNRbmpQUTZhMXk2RHZ3U3VoMmY1S1dhbzVUNlYyUkNOZkxLUUpvQnRLdFVhTUJOZlNxekJndUpXeHRtT2d0TmdibGMzeEY3Z21RdUJkMUxOUHpKUVBPZVhNS3BQaGNJd3ItVF95ZDZPdUNDSnJvbldBVzdYc285SUd3cHg3NkxVUFB3eFg5VndCRHUwYjFleVlKWkdPZnloZEEzNDlEYURnbDJUa3BuOXNuNklIREs1SzlHdU1XTDNvZFBoME1paFZIbHVfUUhKV29mYURsaC1kTGw4Qi1pREVKLTNSQk83cnJRbk9wQm9IaTdVRGQ?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-19",
+   "rel": 3,
+   "note": "Company news on a CLDN18.2 program",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMi1wFBVV95cUxON3lDb1YtR09GSzdoUnRKYWxJZVJvNDBiQ1dzWFpVYVRuaTNsTkNUZUs0dlpFVFBfdFNJWlV2NHhxYnVYaF83MlB5TzZLWjRTbUk0b2Z3NFBRd1FVNjJiS0F3YkFoV1FuLXA5VFh6dVRBbnppdTUyNHZXTE11VWhWNFhCMlNJZVNUelhHZWxzMUFCMjJWbU1pTHp3MmNsWnFuSjRZbWFKMFVXcEt0Zm1iUlhybTlhcjZibUFoZlVaLWpqNHoyc3l5NTJfSl8yYkkxc3ptRFJJdw?oc=5": {
+   "mid": "M236",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S236"
+    }
+   ],
+   "title": "CARsgen's CAR-T Product Satri-cel Included in China's Commercial Health Insurance Innovative Drug List - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxON3lDb1YtR09GSzdoUnRKYWxJZVJvNDBiQ1dzWFpVYVRuaTNsTkNUZUs0dlpFVFBfdFNJWlV2NHhxYnVYaF83MlB5TzZLWjRTbUk0b2Z3NFBRd1FVNjJiS0F3YkFoV1FuLXA5VFh6dVRBbnppdTUyNHZXTE11VWhWNFhCMlNJZVNUelhHZWxzMUFCMjJWbU1pTHp3MmNsWnFuSjRZbWFKMFVXcEt0Zm1iUlhybTlhcjZibUFoZlVaLWpqNHoyc3l5NTJfSl8yYkkxc3ptRFJJdw?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-11-15",
+   "rel": 3,
+   "note": "Satri-cel added to China commercial insurance innovative drug list",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMisgFBVV95cUxPQVl1VGJDbnF3Tm1nOWNSME9tOHhQSnVDU2ozcGZ3cVVLTVRhNUU2WnNIajAwdTJ0V3NaQ3RLZ05waXd5VGRhYmwtVE9JMFMxdHQzRG94Q0tCVzdCcHA2VzF5TjZQQzhUUVp0ME9SSVRHV3k3TXllQXNfVFNMTkY2TFNWOUl0M0Naa0EzMHdCRFNRaUhMMEpnek5ISEQ1U1RxdXlHUWJtN0hRVkpka0ROb1pn?oc=5": {
+   "mid": "M237",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S237"
+    }
+   ],
+   "title": "ESMO: AstraZeneca exec insists phase 3 ADC data \u2018robust\u2019 enough for regulators despite PFS miss - Fierce Biotech",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQVl1VGJDbnF3Tm1nOWNSME9tOHhQSnVDU2ozcGZ3cVVLTVRhNUU2WnNIajAwdTJ0V3NaQ3RLZ05waXd5VGRhYmwtVE9JMFMxdHQzRG94Q0tCVzdCcHA2VzF5TjZQQzhUUVp0ME9SSVRHV3k3TXllQXNfVFNMTkY2TFNWOUl0M0Naa0EzMHdCRFNRaUhMMEpnek5ISEQ1U1RxdXlHUWJtN0hRVkpka0ROb1pn?oc=5",
+   "venue": "Fierce Biotech",
+   "date": "2026-10-25",
+   "rel": 3,
+   "note": "AstraZeneca defends Phase 3 data despite PFS questions",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMiogFBVV95cUxQZUNIUjduMUx5NVVFYUNnMXJEdGJISWZMMUkxQ19KTkpEdy1wTjdOWnI2aTVoR3ZwbmZ4d3hVSmsycnFLU0ZvUVR3VG5wczExd3FqWWw5VHlrcDNJc2VJQlBrUmFURXcweUxZN0RaOXFfc1dYUDduZGNHRl95dF9sbmtOWnF3ZDBoZnFjNnV0SVdxZEExbVFmWk93V0VFRHE5S0E?oc=5": {
+   "mid": "M238",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S238"
+    }
+   ],
+   "title": "ESMO: Takeda\u2019s $1.2B bet on Innovent \u2018absolutely\u2019 pays off with details of ADC\u2019s phase 3 win - Fierce Biotech",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZUNIUjduMUx5NVVFYUNnMXJEdGJISWZMMUkxQ19KTkpEdy1wTjdOWnI2aTVoR3ZwbmZ4d3hVSmsycnFLU0ZvUVR3VG5wczExd3FqWWw5VHlrcDNJc2VJQlBrUmFURXcweUxZN0RaOXFfc1dYUDduZGNHRl95dF9sbmtOWnF3ZDBoZnFjNnV0SVdxZEExbVFmWk93V0VFRHE5S0E?oc=5",
+   "venue": "Fierce Biotech",
+   "date": "2026-10-23",
+   "rel": 3,
+   "note": "Takeda's $1.2B Innovent deal: ADC Phase 3 details",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMiiwJBVV95cUxOVkVLZVRMazdERHdMbUN1eERMR2dfTmN1dXB5Q0E5RnJMeFZWazNKbG5CVVhQTHA5TWctNENrb1lLUkhuUk5vaWlhSGx2V2E2azdKdUd4bm84MllmVkttOW9OblNuZkZoX1M1RE1IRXpCYXkzY0FWU2lfekI1WDdFUFhFQ1R3dmRVbTRxdE5NRllSY0NxNHpDYjZLOEV3RmxTNEc5TW5UXzFHTlNyMEJfb0h2T0p3Wk9mWXpDSjNUZGVmR1pfY3Yyalh6NDVIaXNOTTRUSWoyZUdRS2JCTms4NzYtcUNJRERFVktwVWdiVWdBcUpMTV83STNZTzFPWWFYWURsMU85bUNPYlE?oc=5": {
+   "mid": "M239",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S239"
+    }
+   ],
+   "title": "Immuneering Presents Additional Data Demonstrating Atebimetinib\u2019s Broad Potential as a Backbone for Combination Therapy in Pancreatic Cancer - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOVkVLZVRMazdERHdMbUN1eERMR2dfTmN1dXB5Q0E5RnJMeFZWazNKbG5CVVhQTHA5TWctNENrb1lLUkhuUk5vaWlhSGx2V2E2azdKdUd4bm84MllmVkttOW9OblNuZkZoX1M1RE1IRXpCYXkzY0FWU2lfekI1WDdFUFhFQ1R3dmRVbTRxdE5NRllSY0NxNHpDYjZLOEV3RmxTNEc5TW5UXzFHTlNyMEJfb0h2T0p3Wk9mWXpDSjNUZGVmR1pfY3Yyalh6NDVIaXNOTTRUSWoyZUdRS2JCTms4NzYtcUNJRERFVktwVWdiVWdBcUpMTV83STNZTzFPWWFYWURsMU85bUNPYlE?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-11-18",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMikAJBVV95cUxQSUI4LThXbDNjY2JaNXNUMGxueDZQVGNST2NGNmxtVG5zVEJZNEZhZHlzalVRUG1NeWFpT1RSaHJvdml1VklvOE40SlRSZFhwemxDVXZzVE9ETXdVMGlWR2RVcWZRTmVKbWhMcXUxSWx4QTVLZW5hLWtIMjlnQ1pkak5LdG01X25ZSkRJbE44cmRHeTRWNWhQb0N2eFlEaV8tendqUEdsMFp1U3M3T0lOZlo5aDZhZ1dtTTdKdkFyZTF4TUlHd2tZR1dVMXVzVk5iYXF6bGRqR0RGemFUVE81UEktcHc5cUoyN1J6S3N1MjlVVUVWRGY2RFY0OEJpZ1ROVVVLM0JYZWY4T0xqT1RRSA?oc=5": {
+   "mid": "M240",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S240"
+    }
+   ],
+   "title": "NovaBridge Biosciences Announces Expanded Givastomig Safety and Efficacy Data to be Presented at the European Society for Medical Oncology 2026 - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQSUI4LThXbDNjY2JaNXNUMGxueDZQVGNST2NGNmxtVG5zVEJZNEZhZHlzalVRUG1NeWFpT1RSaHJvdml1VklvOE40SlRSZFhwemxDVXZzVE9ETXdVMGlWR2RVcWZRTmVKbWhMcXUxSWx4QTVLZW5hLWtIMjlnQ1pkak5LdG01X25ZSkRJbE44cmRHeTRWNWhQb0N2eFlEaV8tendqUEdsMFp1U3M3T0lOZlo5aDZhZ1dtTTdKdkFyZTF4TUlHd2tZR1dVMXVzVk5iYXF6bGRqR0RGemFUVE81UEktcHc5cUoyN1J6S3N1MjlVVUVWRGY2RFY0OEJpZ1ROVVVLM0JYZWY4T0xqT1RRSA?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-08",
+   "rel": 3,
+   "note": "Company news on a CLDN18.2 program",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMi7wFBVV95cUxOYUNWZGJVVDZwY3Vzel96dDQtY292cDYyRE1MU1YwMEZVcUVBd2pNdEU2V2RnN0N4Q01FOUFrc01fTmEtN0g1LWJRTG1WYW5XY1RqUVRzbHpsWWJTY1FZRk5TT09LanFVanVLallFcXlkUUpyanNSbWp5bE1iMkdzWjBSbGphemlwR0lOemVTcVNKSkRRRFlOb1ZKWG10dUtvOHJscVlqUk0yckZnOWEtVzVJd1g4SVhzckpYcHZBaG9oVUFnbTkzUDQ0cUFFTWswbDBEc3hIWDdJcVZoZWZhUFQxSDA3bEdKZ3V1X3hOYw?oc=5": {
+   "mid": "M241",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S241"
+    }
+   ],
+   "title": "NovaBridge Biosciences Reports Mature Phase 1b Data at ESMO 2026 Positioning Givastomig for Registrational Development - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOYUNWZGJVVDZwY3Vzel96dDQtY292cDYyRE1MU1YwMEZVcUVBd2pNdEU2V2RnN0N4Q01FOUFrc01fTmEtN0g1LWJRTG1WYW5XY1RqUVRzbHpsWWJTY1FZRk5TT09LanFVanVLallFcXlkUUpyanNSbWp5bE1iMkdzWjBSbGphemlwR0lOemVTcVNKSkRRRFlOb1ZKWG10dUtvOHJscVlqUk0yckZnOWEtVzVJd1g4SVhzckpYcHZBaG9oVUFnbTkzUDQ0cUFFTWswbDBEc3hIWDdJcVZoZWZhUFQxSDA3bEdKZ3V1X3hOYw?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-26",
+   "rel": 3,
+   "note": "Givastomig positioned for registrational development",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZmhSbXJSc0NNbjllMThBMUQyUW8xTVZ1VDdrbEhnd3FrWjZ4Ym13elRoanFNUzlySUZ6TDRRd3lELWNhSDBBbGJ5OE4tbTBuWVRDVDJaNnphQ2ZkZ1BkcG14WWR6MV9hUnpkUlNGdS1KVTJVS01YYnVhNHptM2h4a3Y4S2wtSWJxZGFmYzFjcG1QbDhDZGxtWllhaGxPQUZYVktNRXE1Q3l3UzJBZzNRb184QWdtMDBxb1hPSkFJTUpVcjJuQ2syWTFUQVQ2YldzcEE2T24tb3RDLWk2WnBDaHV3?oc=5": {
+   "mid": "M242",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S242"
+    }
+   ],
+   "title": "Phanes Therapeutics announces first patient with colorectal cancer (CRC) dosed in clinical study of spevatamig - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZmhSbXJSc0NNbjllMThBMUQyUW8xTVZ1VDdrbEhnd3FrWjZ4Ym13elRoanFNUzlySUZ6TDRRd3lELWNhSDBBbGJ5OE4tbTBuWVRDVDJaNnphQ2ZkZ1BkcG14WWR6MV9hUnpkUlNGdS1KVTJVS01YYnVhNHptM2h4a3Y4S2wtSWJxZGFmYzFjcG1QbDhDZGxtWllhaGxPQUZYVktNRXE1Q3l3UzJBZzNRb184QWdtMDBxb1hPSkFJTUpVcjJuQ2syWTFUQVQ2YldzcEE2T24tb3RDLWk2WnBDaHV3?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-15",
+   "rel": 2,
+   "note": "Adjacent company news",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkVoMHRyQnRMZll3Y000TDhMRVVOMXc4d0RwbTRlbHRxcVg5X19ab0ZKeXV6MDdrMHlvTVZydzMyS1lmWDVBYmpqMTQ1WEFPYUUxbjV0UUo4VmtpLXRKY3FWU09yenZBRU5XNFZGUjN5Z1djaTBLbVpTeFg4SUpYNmtOMXZxcWF2RXdWdGdDdDlsUHdtV1BIcHljUU5qYnpiTDQ2SnF4Rlg?oc=5": {
+   "mid": "M243",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S243"
+    }
+   ],
+   "title": "Summit snags $2B investment from AstraZeneca, clearing financial overhang - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkVoMHRyQnRMZll3Y000TDhMRVVOMXc4d0RwbTRlbHRxcVg5X19ab0ZKeXV6MDdrMHlvTVZydzMyS1lmWDVBYmpqMTQ1WEFPYUUxbjV0UUo4VmtpLXRKY3FWU09yenZBRU5XNFZGUjN5Z1djaTBLbVpTeFg4SUpYNmtOMXZxcWF2RXdWdGdDdDlsUHdtV1BIcHljUU5qYnpiTDQ2SnF4Rlg?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-09-29",
+   "rel": 2,
+   "note": "Adjacent company news",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMi7gJBVV95cUxOVEJwdUtkU21BdEwtbUk2d1lhVlgwVXpJeFhpeHhVemtNdzJGb0VqRnZEa0k1Y3RPZFliaWpmNWJNaFhlR1diblhNMUE5Zk1ac2ZjUF9rTTlIczlXekFDSC05U09qYmswbG9tVXpVVHMwX21ZMmdXSTZndC1nTTBXa2Z5eHhKeXAteFcyS3dzWVVxM1ppamkwczF1T1A5WThIaklCVmluT3BENE5ua1NjSGZKRnFzdDB4QkFsU0NqV1cyb2ZUOTJ1M1RVVUxrQjhFaTFIeERjT2VOQ1RsMldaY1UtbXhxZjNsZjhZT3V6WEJneEo0bS1IQk5EZnNpZjVsWTFnaS1iaUlDRUg3NGdGU2NtYVlvM3RVZTJqaW42ZlZuUkxVN0Y1a1ZHTjlYMEM4Y2RYeVB1aDJORXBpYkpJWWwxdE4xVjdNOUJOalMxYmVfb3d5eDFmNDVBTmRhVW0yLTlfTVZRLU1EXzBFaWc?oc=5": {
+   "mid": "M244",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S244"
+    }
+   ],
+   "title": "Takeda Announces Arcotatug Tavatecan (TAK-921) Demonstrated Statistically Significant and Clinically Meaningful Improvements in Overall Survival and Progression-Free Survival in Phase 3 Advanced Gastric Cancer Study - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxOVEJwdUtkU21BdEwtbUk2d1lhVlgwVXpJeFhpeHhVemtNdzJGb0VqRnZEa0k1Y3RPZFliaWpmNWJNaFhlR1diblhNMUE5Zk1ac2ZjUF9rTTlIczlXekFDSC05U09qYmswbG9tVXpVVHMwX21ZMmdXSTZndC1nTTBXa2Z5eHhKeXAteFcyS3dzWVVxM1ppamkwczF1T1A5WThIaklCVmluT3BENE5ua1NjSGZKRnFzdDB4QkFsU0NqV1cyb2ZUOTJ1M1RVVUxrQjhFaTFIeERjT2VOQ1RsMldaY1UtbXhxZjNsZjhZT3V6WEJneEo0bS1IQk5EZnNpZjVsWTFnaS1iaUlDRUg3NGdGU2NtYVlvM3RVZTJqaW42ZlZuUkxVN0Y1a1ZHTjlYMEM4Y2RYeVB1aDJORXBpYkpJWWwxdE4xVjdNOUJOalMxYmVfb3d5eDFmNDVBTmRhVW0yLTlfTVZRLU1EXzBFaWc?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-10-23",
+   "rel": 3,
+   "note": "Takeda: arcotatug tavatecan (TAK-921) met Phase 3 endpoints (headline)",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "press:https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNVFMd2lXMksySnAwRDRGWWJpN1VjNDlSUk10M25CTWVUOTZYNzRzTFZKSWhSVXNnNjhkU0drYk9zeWlyMzI0bFYtRHlwVXhRTFN3M3MwMkp5dmhWZk1PcEhfeDVBR2l6di1Xc3lORXN0WExwaDVyZVkyQ2pmN1E1MUdrQm96RVRtZ0x2dG5URUNRZE1vb3c1Yy1abVpIRnVVamZ5ajY1cDlwbXJDX1ViblNKUVNnRmI1cGRIdWswU0xqTFlGM0NhTmQ3U19aZkhLNUo3N1BVdklHdXQtQk5n?oc=5": {
+   "mid": "M245",
+   "kind": "press",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S245"
+    }
+   ],
+   "title": "Xilio Therapeutics Reports Third Quarter 2026 Financial Results and Provides Pipeline and Business Updates - BioSpace",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNVFMd2lXMksySnAwRDRGWWJpN1VjNDlSUk10M25CTWVUOTZYNzRzTFZKSWhSVXNnNjhkU0drYk9zeWlyMzI0bFYtRHlwVXhRTFN3M3MwMkp5dmhWZk1PcEhfeDVBR2l6di1Xc3lORXN0WExwaDVyZVkyQ2pmN1E1MUdrQm96RVRtZ0x2dG5URUNRZE1vb3c1Yy1abVpIRnVVamZ5ajY1cDlwbXJDX1ViblNKUVNnRmI1cGRIdWswU0xqTFlGM0NhTmQ3U19aZkhLNUo3N1BVdklHdXQtQk5n?oc=5",
+   "venue": "BioSpace",
+   "date": "2026-11-10",
+   "rel": 0,
+   "note": "",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa3prb05pNkxhYTZ1aXZGd2U5MWNtMGd5bHd6bWllT2JaQlc1Z0dOa3hHT1ZUYU4xZHRLeEYxbjQyLTBtSWZMbHYzSEhoV1A1VHRRajhQcHJId1JXeWgyMnh2dGpGaUNSRDV6MkkyOTBJWWNEZjRpVkkwNVlsMjlqT0NGb3ZCX2hWd0p2VDR2Qk1mQkhxaWpKT0hHVnA3T1JoTC1aVFdaa095OTh1X1N5QTlMZzRKUElI?oc=5": {
+   "mid": "M246",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S246"
+    }
+   ],
+   "title": "Arcotatug Tavatecan Improves Survival in CLDN18.2+ Advanced Gastric or GEJ Adenocarcinoma - OncLive",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa3prb05pNkxhYTZ1aXZGd2U5MWNtMGd5bHd6bWllT2JaQlc1Z0dOa3hHT1ZUYU4xZHRLeEYxbjQyLTBtSWZMbHYzSEhoV1A1VHRRajhQcHJId1JXeWgyMnh2dGpGaUNSRDV6MkkyOTBJWWNEZjRpVkkwNVlsMjlqT0NGb3ZCX2hWd0p2VDR2Qk1mQkhxaWpKT0hHVnA3T1JoTC1aVFdaa095OTh1X1N5QTlMZzRKUElI?oc=5",
+   "venue": "OncLive",
+   "date": "2026-10-23",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMi1wFBVV95cUxPMW16TG9tMmVka1hoU1JoLVVDNndRcVhxY21idlI2akxYemNqNE9oR08tdlFYTmx6c3NOS3p3dkUzYXIxeFZBQUlSZXl3MmtoLThxZmluN1NQNjVaU3ExNFh2Mmx3SURlWHd5bEdYWUh4aDVaZ3BXdmpZZFRucTQtWUUxWnI4eWJMb1V1VV9yUk9rcjc4V2JiRmJmdlZER25ORDRMeUJrMkNEd0x5NmVZeWVISWdsWjlJZ0g3RFZIYjNLdWQxMUhkTFFxX2dUdk5nSWVpSk41SQ?oc=5": {
+   "mid": "M247",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S247"
+    }
+   ],
+   "title": "Arcotatug Tavatecan Significantly Improves PFS in CLDN18.2-Positive Advanced Gastric or Gastroesophageal Junction Adenocarcinoma - HMP Global Learning Network",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPMW16TG9tMmVka1hoU1JoLVVDNndRcVhxY21idlI2akxYemNqNE9oR08tdlFYTmx6c3NOS3p3dkUzYXIxeFZBQUlSZXl3MmtoLThxZmluN1NQNjVaU3ExNFh2Mmx3SURlWHd5bEdYWUh4aDVaZ3BXdmpZZFRucTQtWUUxWnI4eWJMb1V1VV9yUk9rcjc4V2JiRmJmdlZER25ORDRMeUJrMkNEd0x5NmVZeWVISWdsWjlJZ0g3RFZIYjNLdWQxMUhkTFFxX2dUdk5nSWVpSk41SQ?oc=5",
+   "venue": "HMP Global Learning Network",
+   "date": "2026-11-05",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd2JvLThEMWstYklVVjJBZ1MyTm1zLXIyU1BJVkE5aTZINGQ4MkhLOGVLQUt0dzBKNzloMGZkU19sQmtwVmpCS2pFVXUtMlRKWWxobk9JT1RVZEhoUDZoTmNORUtKMFRRQld5VG1JWjF5YnYxazRrNTJGaFRLV1p5Ry1OZmVZN2F5?oc=5": {
+   "mid": "M248",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S248"
+    }
+   ],
+   "title": "AstraZeneca's CLDN18.2 ADC cuts death risk by 53% in Phase III gastric cancer trial - AllSci",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd2JvLThEMWstYklVVjJBZ1MyTm1zLXIyU1BJVkE5aTZINGQ4MkhLOGVLQUt0dzBKNzloMGZkU19sQmtwVmpCS2pFVXUtMlRKWWxobk9JT1RVZEhoUDZoTmNORUtKMFRRQld5VG1JWjF5YnYxazRrNTJGaFRLV1p5Ry1OZmVZN2F5?oc=5",
+   "venue": "AllSci",
+   "date": "2026-10-26",
+   "rel": 3,
+   "note": "Headline cites 53% death-risk cut for AZ's CLDN18.2 ADC",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMigwFBVV95cUxQUG8wTGJnWmdmQVFLRFBVR2lGMHRVeDFFQXE4dEpZMEkwVUpNa1pWRVlRS1BxY0xWczdHR3FqYm5wUmRpTzYzN3QyNG5Uek5pM2trQVc3anJEaEtjYUc5ZkxXUTdCcUVTQkFWQzh5YnRzd2hEUC1SLUprSmNZc1hDU3hYNA?oc=5": {
+   "mid": "M249",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S249"
+    }
+   ],
+   "title": "AstraZeneca's sonesitatug vedotin gets FDA priority review for 2nd-line CLDN18.2 gastric cancer - AllSci",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUG8wTGJnWmdmQVFLRFBVR2lGMHRVeDFFQXE4dEpZMEkwVUpNa1pWRVlRS1BxY0xWczdHR3FqYm5wUmRpTzYzN3QyNG5Uek5pM2trQVc3anJEaEtjYUc5ZkxXUTdCcUVTQkFWQzh5YnRzd2hEUC1SLUprSmNZc1hDU3hYNA?oc=5",
+   "venue": "AllSci",
+   "date": "2026-11-20",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMi2gFBVV95cUxOVHo5TmlwLWtDRWR4aEY0NG5WX1Q3NmY4VEs3MkIwVzVnSU9saWZhTWhtOTlCWG5WZEZyVmUyMzhpMGJ1Yy1mdDMwcnZIQ2NwajRTNENxVzNlMUJtMVp2ZktON0Npc1pkT0RYQWRORzVhTjRlRHYxTmp1SE54Q0lCN0diUV9peElOX0stQkwtVlVQQndKMTFQWVJ1TzJKSHR4a3A3d0hjMy1XSGhHVDRWVmdTbE9zUnV6eXI4TFUweVAtbk5yNThjRXVHVVZWU3lXMzJoNTJaOWl3QQ?oc=5": {
+   "mid": "M250",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S250"
+    }
+   ],
+   "title": "CLARITY-Gastric 01 Sonesitatug Vedotin in CLDN18.2-Positive Gastroesophageal Cancer - The ASCO Post",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOVHo5TmlwLWtDRWR4aEY0NG5WX1Q3NmY4VEs3MkIwVzVnSU9saWZhTWhtOTlCWG5WZEZyVmUyMzhpMGJ1Yy1mdDMwcnZIQ2NwajRTNENxVzNlMUJtMVp2ZktON0Npc1pkT0RYQWRORzVhTjRlRHYxTmp1SE54Q0lCN0diUV9peElOX0stQkwtVlVQQndKMTFQWVJ1TzJKSHR4a3A3d0hjMy1XSGhHVDRWVmdTbE9zUnV6eXI4TFUweVAtbk5yNThjRXVHVVZWU3lXMzJoNTJaOWl3QQ?oc=5",
+   "venue": "The ASCO Post",
+   "date": "2026-11-02",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMidEFVX3lxTFBfTER0Y2xMd3pZLTYzOWEyMTNGcl9sZk01VU1VMlMzMFNRSlNvdTJ6eU9oMGVJbE05UXlBdVBrTDRpVmphUFRLMzc5XzlSdFY5eVFQUlJjSkctU2JjcWRhVzlPd3Y4YU13WnJERklZWFFOaEJt?oc=5": {
+   "mid": "M251",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S251"
+    }
+   ],
+   "title": "CLARITY-Gastric 01 at ESMO 2026: Sonesitatug Vedotin in CLDN18.2-Positive Gastroesophageal Cancer - Oncodaily",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBfTER0Y2xMd3pZLTYzOWEyMTNGcl9sZk01VU1VMlMzMFNRSlNvdTJ6eU9oMGVJbE05UXlBdVBrTDRpVmphUFRLMzc5XzlSdFY5eVFQUlJjSkctU2JjcWRhVzlPd3Y4YU13WnJERklZWFFOaEJt?oc=5",
+   "venue": "Oncodaily",
+   "date": "2026-10-25",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcFFMQW9jdE5OdGZ1eUk0QXl1blNUNjExRDBIcUJaWjg4ZHZNbjRCWEk2d2dtcFVJSjNRRDA3RUV2bmt2dFhrYjVXQnVkOUUyV2htNi1XU2EzNVFPUVdDMTNlSm12MWR2a2R0SVRQMUtzNU9qaUdnanl0cS1xODBGMG0tRWh3TFAyN1lrdl9wRGpKUzNnRm5waThITXQ5SXVqLVFzaEZYTWI4VmVRbW0tUmRZOTB1U3JvSE83dDh6bzJZc2wtWFBwdC1zdHNiWVBzNmdtaQ?oc=5": {
+   "mid": "M252",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S252"
+    }
+   ],
+   "title": "CLARITY-Gastric01 Shows OS Benefit With Sonesitatug Vedotin in Pretreated CLDN18.2+ Gastroesophageal Carcinoma - OncLive",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcFFMQW9jdE5OdGZ1eUk0QXl1blNUNjExRDBIcUJaWjg4ZHZNbjRCWEk2d2dtcFVJSjNRRDA3RUV2bmt2dFhrYjVXQnVkOUUyV2htNi1XU2EzNVFPUVdDMTNlSm12MWR2a2R0SVRQMUtzNU9qaUdnanl0cS1xODBGMG0tRWh3TFAyN1lrdl9wRGpKUzNnRm5waThITXQ5SXVqLVFzaEZYTWI4VmVRbW0tUmRZOTB1U3JvSE83dDh6bzJZc2wtWFBwdC1zdHNiWVBzNmdtaQ?oc=5",
+   "venue": "OncLive",
+   "date": "2026-10-25",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMilAFBVV95cUxOODA2V0s0REhKdFJDbWhadGIwaFl5TWk3RjZKNFA5TkhBVGc2X1MycjBDdHR3YnZ2UFlYcERsUmIxbElUWVVpVUQ4bDBEQUdLZGlaTVk5U2VtU09WTGpKYVQwVS1ySWwtZ2NMeGZLZnVwcmpUQjhubEltMzZOR25IaWVROVAzVXhTMHhHUFdleW9EdUlj?oc=5": {
+   "mid": "M253",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S253"
+    }
+   ],
+   "title": "CLDN18.2 in colorectal mucinous adenocarcinoma: a lineage-associated biomarker and emerging translational target - Frontiers",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOODA2V0s0REhKdFJDbWhadGIwaFl5TWk3RjZKNFA5TkhBVGc2X1MycjBDdHR3YnZ2UFlYcERsUmIxbElUWVVpVUQ4bDBEQUdLZGlaTVk5U2VtU09WTGpKYVQwVS1ySWwtZ2NMeGZLZnVwcmpUQjhubEltMzZOR25IaWVROVAzVXhTMHhHUFdleW9EdUlj?oc=5",
+   "venue": "Frontiers",
+   "date": "2026-10-10",
+   "rel": 2,
+   "note": "Adjacent news",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa21QQWJvYXBNQlFKVktvR0RQTXJ3NGM2SHNjMm1fZnBWYVlYWklTOXVzdkYxV0t2U29yb0szOGxONFNnRDRBQUFYQnBKVnRnazNLSzc2a25SbGt3X3otRnd0SUl4WGlXTGlCSkQ1dE1xTFJCSjQ5OFh5RjZjNGV5cnNnd3hTSjAzM1dSSHJWZHRZQjNudjhfS3oweEFWMGlBRU1xRk1KcXM?oc=5": {
+   "mid": "M254",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S254"
+    }
+   ],
+   "title": "Circulating Vesicle Proteins Interfere With CLDN18.2 Cell and Antibody Therapies - Bioengineer.org",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa21QQWJvYXBNQlFKVktvR0RQTXJ3NGM2SHNjMm1fZnBWYVlYWklTOXVzdkYxV0t2U29yb0szOGxONFNnRDRBQUFYQnBKVnRnazNLSzc2a25SbGt3X3otRnd0SUl4WGlXTGlCSkQ1dE1xTFJCSjQ5OFh5RjZjNGV5cnNnd3hTSjAzM1dSSHJWZHRZQjNudjhfS3oweEFWMGlBRU1xRk1KcXM?oc=5",
+   "venue": "Bioengineer.org",
+   "date": "2026-11-22",
+   "rel": 2,
+   "note": "Adjacent news",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMijgFBVV95cUxPRHFiTnZxaWNHUXpMWm0yV0xPT2V3Xy1DcHpjcTVFNTNZQVlWQ05GbDVQcWtLaGJ0SjlscnBiV2dPRnRJVjdUNlRhbWdKMVo5dENOVmMtRG03ZlZlajEtZGE3VDVyNUtxTnNMYlFKeTZ4cDdhNXM5OE55ZVAwYjZEZmVTQmNKamtEaUE4NFBB?oc=5": {
+   "mid": "M255",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S255"
+    }
+   ],
+   "title": "ESMO26: Takeda preps filings on CLDN18.2 gastric cancer data - pharmaphorum",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRHFiTnZxaWNHUXpMWm0yV0xPT2V3Xy1DcHpjcTVFNTNZQVlWQ05GbDVQcWtLaGJ0SjlscnBiV2dPRnRJVjdUNlRhbWdKMVo5dENOVmMtRG03ZlZlajEtZGE3VDVyNUtxTnNMYlFKeTZ4cDdhNXM5OE55ZVAwYjZEZmVTQmNKamtEaUE4NFBB?oc=5",
+   "venue": "pharmaphorum",
+   "date": "2026-10-23",
+   "rel": 3,
+   "note": "Takeda preparing CLDN18.2 gastric filings",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcDdtYTZ1Uk9mNkZsOFYybFlqMTNGQTk0SjNfOWl6S0dNU3dKLS1kUXlNZlUxSFVXeVgxR000UndKeWpPZVNzUGxnRDVQc21hVEFrUEdibXo5QnhCenRsMjdJcG9SNzBqVXJadl9VaGgyMVFBU0ZJTGJpMGVCWWZQaHVZNm1CbjRyWkF2OU54U0ViUkRwaW9rMTNNeGUtbG04Q2JOVEppbGQ?oc=5": {
+   "mid": "M256",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S256"
+    }
+   ],
+   "title": "Elizabeth Smyth, MD, on Gastric/GEJ Cancer: Novel CLDN18.2-Targeting ADC - The ASCO Post",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcDdtYTZ1Uk9mNkZsOFYybFlqMTNGQTk0SjNfOWl6S0dNU3dKLS1kUXlNZlUxSFVXeVgxR000UndKeWpPZVNzUGxnRDVQc21hVEFrUEdibXo5QnhCenRsMjdJcG9SNzBqVXJadl9VaGgyMVFBU0ZJTGJpMGVCWWZQaHVZNm1CbjRyWkF2OU54U0ViUkRwaW9rMTNNeGUtbG04Q2JOVEppbGQ?oc=5",
+   "venue": "The ASCO Post",
+   "date": "2026-11-02",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMilwFBVV95cUxQbm1QZk1UUTNkRU5lbHcwbzV6N1FYTHhfUVVsSXY2YzZsNEFEdm5ZazJGNFhPaVU1OXFRdk9OcGJ2Tjl4blE2MlNWTXdlMEIyclBLY1R5TkRuQzJEV2pFVjdmUC1GbWx1U2xCY3NFdy0xcmI1OUI0enN2M0JrQ2dEWnY1ZVlSZC02TC1lTHN6a3NwTmZBaEtv?oc=5": {
+   "mid": "M257",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S257"
+    }
+   ],
+   "title": "FDA Grants Priority Review to Sonesitatug Vedotin in CLDN18.2+ Gastric Cancer - Targeted Onc",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbm1QZk1UUTNkRU5lbHcwbzV6N1FYTHhfUVVsSXY2YzZsNEFEdm5ZazJGNFhPaVU1OXFRdk9OcGJ2Tjl4blE2MlNWTXdlMEIyclBLY1R5TkRuQzJEV2pFVjdmUC1GbWx1U2xCY3NFdy0xcmI1OUI0enN2M0JrQ2dEWnY1ZVlSZC02TC1lTHN6a3NwTmZBaEtv?oc=5",
+   "venue": "Targeted Onc",
+   "date": "2026-11-21",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMitAFBVV95cUxObnFHUHUzNTBOSzhuLVlmbDR6ajJqQ252X2lzbHdJMzh1b2hMOTBwWEFtX3hnbFgyU0QtNVBid1BtLWJRNE94SWxqYVp1ai0wcjFSZENOeFFsd3RFckNNWlVNRE9fazZOcUpPOHFscUxfMWRfN1FLV2dRSmFmMDk2X2VCRG83WUk2bUQ1aEx2Z2h6OGVUY2lBTDdHSFZvRkZOOWFUYjFUU1FjZFFKTEF3M2VCZkg?oc=5": {
+   "mid": "M258",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S258"
+    }
+   ],
+   "title": "FDA Grants Priority Review to Sonesitatug Vedotin in CLDN18.2+ Gastroesophageal Cancer - OncLive",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObnFHUHUzNTBOSzhuLVlmbDR6ajJqQ252X2lzbHdJMzh1b2hMOTBwWEFtX3hnbFgyU0QtNVBid1BtLWJRNE94SWxqYVp1ai0wcjFSZENOeFFsd3RFckNNWlVNRE9fazZOcUpPOHFscUxfMWRfN1FLV2dRSmFmMDk2X2VCRG83WUk2bUQ1aEx2Z2h6OGVUY2lBTDdHSFZvRkZOOWFUYjFUU1FjZFFKTEF3M2VCZkg?oc=5",
+   "venue": "OncLive",
+   "date": "2026-11-19",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMixgFBVV95cUxQa3phUW9hLV81WVNzWkFXREsxWEJwbVhIcUt4M0ZPdDRMR1lPOWxwUC1BMnhKRmRjT09ESjNYREFqSm9nZDlsUWtRSEFmY3VMdlg3aEE4aC1RREpFN3ZjUkgtQnRUa3hCbUI5Mks2azhQYWtBWWpxRWJFanVYNEx6WXB6SFdZTXQ5aHVlMlR1RFpDblZOZHpmMjZVcTBNYVFCbmVYc2NORk5GNGZzb2kyRVN1Ynh3a0VQbF9fVWllNzE1Q2hZUEE?oc=5": {
+   "mid": "M259",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S259"
+    }
+   ],
+   "title": "FDA Grants Priority Review to Sonesitatug Vedotin in Pretreated CLDN18.2+ Gastric/GEJ Cancers - CancerNetwork",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa3phUW9hLV81WVNzWkFXREsxWEJwbVhIcUt4M0ZPdDRMR1lPOWxwUC1BMnhKRmRjT09ESjNYREFqSm9nZDlsUWtRSEFmY3VMdlg3aEE4aC1RREpFN3ZjUkgtQnRUa3hCbUI5Mks2azhQYWtBWWpxRWJFanVYNEx6WXB6SFdZTXQ5aHVlMlR1RFpDblZOZHpmMjZVcTBNYVFCbmVYc2NORk5GNGZzb2kyRVN1Ynh3a0VQbF9fVWllNzE1Q2hZUEE?oc=5",
+   "venue": "CancerNetwork",
+   "date": "2026-11-19",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMic0FVX3lxTFB4YkNGdFM5VVhfYTU2djctRW1yTll2S2pnRllpZmdTei11T3ktei00N01kcF9WUG5Fd2piVlExRFVRRHU5MTV4SjlyQnJPajBxNXlXclFTUklMSW5KZUF0R3FUeWNjbzRrd3pPOFNWLUFzd1k?oc=5": {
+   "mid": "M260",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S260"
+    }
+   ],
+   "title": "Mohit Manrao: FDA Grants Priority Review for CLDN18.2-Positive Gastric Cancer Treatment Investigation - Oncodaily",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB4YkNGdFM5VVhfYTU2djctRW1yTll2S2pnRllpZmdTei11T3ktei00N01kcF9WUG5Fd2piVlExRFVRRHU5MTV4SjlyQnJPajBxNXlXclFTUklMSW5KZUF0R3FUeWNjbzRrd3pPOFNWLUFzd1k?oc=5",
+   "venue": "Oncodaily",
+   "date": "2026-11-21",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiigFBVV95cUxPdTNVRjJ3bnAzcXlBVmNvR09KYlZRR010VUV1NWNMM2xkaTYyMk50N0gxWHJmekZjUUdPV2NncEtmUDFPZlN6NnltTWVQeUc4RmxPUzkyN0VzZHhTNnlvbDZINldEeGJfMEpfLUlaaWhFWmpZV1h6N2w2S05iWVd1c0pSbno2eXBLV0E?oc=5": {
+   "mid": "M261",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S261"
+    }
+   ],
+   "title": "New Canadian Real-World Evidence at ESMO 2026 Highlights Integration of CLDN18.2 Testing and Targeted Treatment in Clinical Practice - Yahoo! Finance Canada",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdTNVRjJ3bnAzcXlBVmNvR09KYlZRR010VUV1NWNMM2xkaTYyMk50N0gxWHJmekZjUUdPV2NncEtmUDFPZlN6NnltTWVQeUc4RmxPUzkyN0VzZHhTNnlvbDZINldEeGJfMEpfLUlaaWhFWmpZV1h6N2w2S05iWVd1c0pSbno2eXBLV0E?oc=5",
+   "venue": "Yahoo! Finance Canada",
+   "date": "2026-10-26",
+   "rel": 3,
+   "note": "Canadian real-world evidence on CLDN18.2 testing in practice",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiswFBVV95cUxON2U5Z0dWZUoxY1R3MDVhR0pEYTFrQXVQSUIxVUhjRnBtNXhwVFd2X0IyamVZWDhtV3g2WldOek55Smd4Y2E1c1NxZ2QxTG5QZ0lPQjF4bF9na3EzaEFUMUQzRFBjUzlMeDlqUWRoOXZNekdLdjd0N1JJYXpUSEYyclFkUlYwSWczbEJsT3UzZVcxcURFMFgtdW5XSGxHSnFSMy12eGlNUHlTdWFUWlZaQnlMQQ?oc=5": {
+   "mid": "M262",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S262"
+    }
+   ],
+   "title": "Sonesitatug Vedotin Improves OS in Pretreated CLDN18.2+ Gastroesophageal Cancer - CancerNetwork",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxON2U5Z0dWZUoxY1R3MDVhR0pEYTFrQXVQSUIxVUhjRnBtNXhwVFd2X0IyamVZWDhtV3g2WldOek55Smd4Y2E1c1NxZ2QxTG5QZ0lPQjF4bF9na3EzaEFUMUQzRFBjUzlMeDlqUWRoOXZNekdLdjd0N1JJYXpUSEYyclFkUlYwSWczbEJsT3UzZVcxcURFMFgtdW5XSGxHSnFSMy12eGlNUHlTdWFUWlZaQnlMQQ?oc=5",
+   "venue": "CancerNetwork",
+   "date": "2026-10-25",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMi3AFBVV95cUxOeTdZZzFNTjNnTW9keklseDVBOG0wMXZQZVVvUl9rZUFJZk93bXBnOW9PMGlqZndCQW1xOXh5aGE1VU1fUnpSdVpkODAyU08wVzBQM0NpeEJfU3BBUVl0MEJ4QWdzR3BPZ3RKUEFOVUxRMGNxeG14ZzJmNjlKUUNhVWhLTFRZbktLWVBKUGNJWllROHRyY1RHbWk5dWU5OUJ5X2hZNUo3VUE0YXppcWpDQXNJdUtyOEJDVTl2WjZxd25aZnJrT2dSSGVHQ3Ewdlp5ZzBTT2VZUXZZN2Ey?oc=5": {
+   "mid": "M263",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S263"
+    }
+   ],
+   "title": "Sonesitatug Vedotin in CLDN18.2-Positive Gastroesophageal Cancer Expert Point of View - The ASCO Post",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOeTdZZzFNTjNnTW9keklseDVBOG0wMXZQZVVvUl9rZUFJZk93bXBnOW9PMGlqZndCQW1xOXh5aGE1VU1fUnpSdVpkODAyU08wVzBQM0NpeEJfU3BBUVl0MEJ4QWdzR3BPZ3RKUEFOVUxRMGNxeG14ZzJmNjlKUUNhVWhLTFRZbktLWVBKUGNJWllROHRyY1RHbWk5dWU5OUJ5X2hZNUo3VUE0YXppcWpDQXNJdUtyOEJDVTl2WjZxd25aZnJrT2dSSGVHQ3Ewdlp5ZzBTT2VZUXZZN2Ey?oc=5",
+   "venue": "The ASCO Post",
+   "date": "2026-11-10",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGRhUGVUYVdJUlBuM3ZEX0N5QWJpRTZtY3I2T3Y3a1ZaRDlRTVlGUjRyVmhvY3pvaXJnWGsyMmppOWVkRU1waFIwYTRVd3VQM2lYSl9ZWXpub3RIZ2Y3cWVmaHYwR3VyQVBzRVk3c3FjcmFLd3pKaUx1dXhqZkdmX19sRG0ydWE3QVp3dzd4OGZtVXNuSjNJN2xvTVpYNUVYeXItZW5FQlRfaEU2dzg1N3dR?oc=5": {
+   "mid": "M264",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S264"
+    }
+   ],
+   "title": "Zanidatamab, CLDN18.2-Directed ADCs, Ivonescimab, and KRAS Inhibitor Data Headline Key GI Cancer Findings From ESMO 2026 - OncLive",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGRhUGVUYVdJUlBuM3ZEX0N5QWJpRTZtY3I2T3Y3a1ZaRDlRTVlGUjRyVmhvY3pvaXJnWGsyMmppOWVkRU1waFIwYTRVd3VQM2lYSl9ZWXpub3RIZ2Y3cWVmaHYwR3VyQVBzRVk3c3FjcmFLd3pKaUx1dXhqZkdmX19sRG0ydWE3QVp3dzd4OGZtVXNuSjNJN2xvTVpYNUVYeXItZW5FQlRfaEU2dzg1N3dR?oc=5",
+   "venue": "OncLive",
+   "date": "2026-11-06",
+   "rel": 2,
+   "note": "Adjacent news",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiakFVX3lxTFBuYkpHX2hYalJOTGUwM1AwbEtXV1RMZTVtZC1FWmkxeWtvUnV1QjhMaHVwVC1XQXE5MTg2U0JyOW8tU2o4S0VsSVBJQkNzZm9jLV80cU9CZl9jRngwcG5SQ0ROY2dEVUtqM2c?oc=5": {
+   "mid": "M265",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S265"
+    }
+   ],
+   "title": "Arturo Loaiza-Bonilla: Yelena Janjigian\u2019s Phase III Claudin 18.2 ADC Data Mark a Milestone at ESMO 2026 - Oncodaily",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBuYkpHX2hYalJOTGUwM1AwbEtXV1RMZTVtZC1FWmkxeWtvUnV1QjhMaHVwVC1XQXE5MTg2U0JyOW8tU2o4S0VsSVBJQkNzZm9jLV80cU9CZl9jRngwcG5SQ0ROY2dEVUtqM2c?oc=5",
+   "venue": "Oncodaily",
+   "date": "2026-10-28",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMirAFBVV95cUxQNUZfb2tPc01qQjhHTTdWZXNvUHhCM2dlel9XVURKSDFiZS01WVpPbTRNeDFqdWpDcmFFVGtQR3ZsUHpwUm4tQ21PdHFocHdoZi1ZMkNmYlBlQ1lOUlNhS1ZlSDVLTHJYdEh4ZEVJb1RGQU1zcXZ6c3ZiWDZkaTNKTUx2S05fYmtYNnRSbE54WjdnRVQ4OWVGa1J0SmxWMDV4ZE5ERWdYeDNwWDFo?oc=5": {
+   "mid": "M266",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S266"
+    }
+   ],
+   "title": "Claudin 18.2 CAR T Therapy Shows Peritoneal Control in Phase I Gastric Cancer Cases - Bioengineer.org",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNUZfb2tPc01qQjhHTTdWZXNvUHhCM2dlel9XVURKSDFiZS01WVpPbTRNeDFqdWpDcmFFVGtQR3ZsUHpwUm4tQ21PdHFocHdoZi1ZMkNmYlBlQ1lOUlNhS1ZlSDVLTHJYdEh4ZEVJb1RGQU1zcXZ6c3ZiWDZkaTNKTUx2S05fYmtYNnRSbE54WjdnRVQ4OWVGa1J0SmxWMDV4ZE5ERWdYeDNwWDFo?oc=5",
+   "venue": "Bioengineer.org",
+   "date": "2026-11-21",
+   "rel": 3,
+   "note": "CLDN18.2 CAR-T peritoneal control in Phase 1 cases",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaUpnQWFyQkp1cEJxUGpWT2pISTVyRVhIMVdGZmgwdXlscmZ2cE92ZzBFbGxhSjZfOWJrT2xKaFhNa0VDNDlxNVRyRlRBYy11bzlabkJCazVrczlXdzhhcUdpajlhSGJhaHlHRF9OeUN3aDFQT2xuNl9WeVBvemtENzBNZjVuQ29LbEN2Y1ZXNjdUMm1ONk5CMDZqaFRYUUZjSEZqUS1DSE4zOHRCdDZKX3p0UVJrZHNGc0ZXNnJORXlfU09oS3AycXFJT0FJcXFOTmZyc3RiRnhsbTBnRXF6ZFV2WkZkcWtC?oc=5": {
+   "mid": "M267",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S267"
+    }
+   ],
+   "title": "ESMO 2026: AstraZeneca Raises The Claudin18.2 ADC Stakes In Gastric Cancer - Scrip",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaUpnQWFyQkp1cEJxUGpWT2pISTVyRVhIMVdGZmgwdXlscmZ2cE92ZzBFbGxhSjZfOWJrT2xKaFhNa0VDNDlxNVRyRlRBYy11bzlabkJCazVrczlXdzhhcUdpajlhSGJhaHlHRF9OeUN3aDFQT2xuNl9WeVBvemtENzBNZjVuQ29LbEN2Y1ZXNjdUMm1ONk5CMDZqaFRYUUZjSEZqUS1DSE4zOHRCdDZKX3p0UVJrZHNGc0ZXNnJORXlfU09oS3AycXFJT0FJcXFOTmZyc3RiRnhsbTBnRXF6ZFV2WkZkcWtC?oc=5",
+   "venue": "Scrip",
+   "date": "2026-10-26",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiU0FVX3lxTE53YldHTUIySk1PUVJLQXpQRThyNWNfQnFNcVZLR21MalRKRGhNc3B6MTJiOXZyUlk1b3ktQlRBY3c5bG1jdFVTN0VxUW9oZ2VLNGgw?oc=5": {
+   "mid": "M268",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S268"
+    }
+   ],
+   "title": "ESMO26: AstraZeneca's Claudin 18.2-targeting ADC doubles OS in gastric cancer - FirstWord Pharma",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE53YldHTUIySk1PUVJLQXpQRThyNWNfQnFNcVZLR21MalRKRGhNc3B6MTJiOXZyUlk1b3ktQlRBY3c5bG1jdFVTN0VxUW9oZ2VLNGgw?oc=5",
+   "venue": "FirstWord Pharma",
+   "date": "2026-10-25",
+   "rel": 3,
+   "note": "Headline: AZ's CLDN18.2 ADC doubles OS",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiU0FVX3lxTE1VY0dnRndKUnhIdXd6dHZhcXJpZWRJRnl1Wld6bEFINDkzaHBUZWwxcHpZRHZSbDk3WHVxV0dtQ0xYYzQ1NWVBR3RvaDdTSURfbU9j?oc=5": {
+   "mid": "M269",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S269"
+    }
+   ],
+   "title": "Gastric cancer filing for AstraZeneca's Claudin 18.2-targeting ADC gets speedy FDA review - FirstWord Pharma",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1VY0dnRndKUnhIdXd6dHZhcXJpZWRJRnl1Wld6bEFINDkzaHBUZWwxcHpZRHZSbDk3WHVxV0dtQ0xYYzQ1NWVBR3RvaDdTSURfbU9j?oc=5",
+   "venue": "FirstWord Pharma",
+   "date": "2026-11-19",
+   "rel": 3,
+   "note": "Trade news on CLDN18.2 data or regulation",
+   "link": "",
+   "last_seen": "2026-11-24"
+  },
+  "news:https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RWS1VMk80VEZCUTJ5TFBkTW5wYXZISnowRDE4QUhOOVZJdmZuYWVOLTdFMUNsNGpLWjJPNTAxTHV0ZHZ5MEpqY1BIdHZJY04zU1M2VWZ3V3JqSlJ1U3JV?oc=5": {
+   "mid": "M270",
+   "kind": "news",
+   "first_seen": "2026-11-24",
+   "runs": [
+    {
+     "run": "2026-11-24",
+     "sid": "S270"
+    }
+   ],
+   "title": "Prediction of Claudin18.2 expression in gastric adenocarcinoma by habitat radiomics based on spectral CT - Nature",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1RWS1VMk80VEZCUTJ5TFBkTW5wYXZISnowRDE4QUhOOVZJdmZuYWVOLTdFMUNsNGpLWjJPNTAxTHV0ZHZ5MEpqY1BIdHZJY04zU1M2VWZ3V3JqSlJ1U3JV?oc=5",
+   "venue": "Nature",
+   "date": "2026-10-02",
+   "rel": 2,
+   "note": "Habitat radiomics predicts CLDN18.2 expression",
+   "link": "",
+   "last_seen": "2026-11-24"
+  }
+ }
+}

@@ -10,19 +10,26 @@ Combinations and new formats are building behind the ADCs. AstraZeneca invested 
 Testing is a recurring theme. CLDN18.2 status can change after systemic therapy in both gastric and pancreatic cancer [S139, S140]. Scoring agreement for zolbetuximab eligibility is substantial but weakest at low staining intensities [S159].
 
 ## Key assets & companies
-| Asset | Company | Mechanism | Stage | What happened | Last mention |
-|---|---|---|---|---|---|
-| Sonesitatug vedotin | AstraZeneca | CLDN18.2 ADC (MMAE) | Phase 3; US Priority Review | OS benefit in 2L+ gastric (CLARITY-Gastric01); combination with ivonescimab planned [S21, S129, S208, S230, S231, S250] | 2026-11-19 [S230] |
-| AZD0901 | AstraZeneca | CLDN18.2-directed | Phase 3 | 2L+ gastric Phase 3 vs investigator's choice, active not recruiting [S10, S126] | 2026-11-16 [S126] |
-| Arcotatug tavatecan (TAK-921) | Innovent / Takeda | CLDN18.2 ADC | Phase 3 | Statistically significant Phase 3 result at ESMO; filings in preparation [S227, S238, S244, S255] | 2026-10-23 [S227] |
-| IBI343 | Innovent | CLDN18.2-directed | Phase 1 to 2 | Neoadjuvant and advanced pancreatic studies, perioperative gastric combination [S45, S46, S48, S49] | 2026-06-03 [S48] |
-| Zolbetuximab (VYLOY) | Astellas | Anti-CLDN18.2 antibody | Marketed; Phase 3 combinations | Pembrolizumab combination and pancreatic studies ongoing; AE management papers [S7, S8, S131, S167, S195] | 2026-10-14 [S8] |
-| ASP2138 | Astellas (Xencor format) | CLDN18.2×CD3 bispecific | Phase 1 | Perioperative and combination studies; XmAb 2+1 format [S3, S4, S5, S210] | 2026-11-13 [S3] |
-| Givastomig | NovaBridge | CLDN18.2×4-1BB bispecific | Phase 2 | Mature first-line data at ESMO; positioned for registrational development [S18, S209, S218, S241] | 2026-10-28 [S209] |
-| Satri-cel (CT041) | CARsgen | CLDN18.2 CAR-T | Phase 1/2 and adjuvant studies | Added to China's commercial health insurance innovative drug list [S75, S102, S117, S121, S236] | 2026-11-15 [S236] |
-| BDC-4182 | Bolt Biotherapeutics | CLDN18.2 ISAC | Phase 1/2 | Trial expected to complete by end of 2026 [S97, S215] | 2026-11-13 [S215] |
-| ATG-022 | Antengene | CLDN18.2-directed | Phase 3 | New clinical results at ESMO [S6, S232] | 2026-10-29 [S6] |
-| SHR-A1904 | Hengrui | CLDN18.2-directed | Phase 3 | Head-to-head vs investigator's choice [S20, S58, S100] | 2026-05-15 [S20] |
+| Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
+|---|---|---|---|---|---|---|
+| Zolbetuximab (VYLOY) | Astellas | Anti-CLDN18.2 antibody [S7] | Marketed [S167] | Not stated | Practice papers on managing nausea, vomiting and hypoalbuminemia [S167, S195] | 2026-10 [S195] |
+| Sonesitatug vedotin (AZD0901) | AstraZeneca | CLDN18.2 ADC [S129] | Phase 3; US Priority Review [S230] | CLARITY-Gastric01, 2L+ gastric/GEJ [S231]; registry lists a 2L+ phase 3 vs investigator's choice, NCT06346392, n=594 [S10] | Reduced risk of death by 42% in 2L+ CLDN18.2-positive gastric/GEJ cancer; US Priority Review granted [S231, S230] | 2026-11-19 [S230] |
+| Sonesitatug vedotin (AZD0901) | AstraZeneca | CLDN18.2 ADC [S129] | Phase 3 [S21] | NCT07431281: + capecitabine ± rilvegostomig, first line, n=2,130, recruiting [S21, S129] | No results reported yet; GI trials with ivonescimab planned [S208] | 2026-10-16 [S21] |
+| Arcotatug tavatecan (TAK-921) | Innovent / Takeda | CLDN18.2 ADC [S227] | Phase 3 [S244] | International phase 3 in advanced gastric cancer, ESMO 2026 late-breaker [S227] | Met dual primary endpoints of PFS and OS (figures not in this pack); Takeda preparing filings [S227, S244, S255] | 2026-10-23 [S227] |
+| ASP2138 | Astellas | CLDN18.2×CD3 bispecific, XmAb 2+1 format [S210] | Phase 3 [S5] | NCT07673887: + chemotherapy and pembrolizumab, gastric, n=570, recruiting [S5] | No results reported yet [S5] | 2026-11-09 [S5] |
+| ATG-022 | Antengene | CLDN18.2-directed [S6] | Phase 3 [S6] | NCT07795346: vs investigator's choice, gastric/GEJ, n=380, recruiting [S6] | Clinical results presented at ESMO 2026 (headline only in this pack) [S232] | 2026-10-29 [S6] |
+| SHR-A1904 | Hengrui | CLDN18.2-directed [S20] | Phase 3 [S20] | NCT06649292: vs investigator's choice, 2L gastric/GEJ, n=524, recruiting [S20] | No results reported yet [S20] | 2026-05-15 [S20] |
+| Zolbetuximab | Astellas | Anti-CLDN18.2 antibody [S131] | Phase 3 [S131] | EU phase 3: + pembrolizumab and CAPOX or mFOLFOX6, first line [S131] | No results reported yet [S131] | 2026-10-14 [S131] |
+| Givastomig | NovaBridge | CLDN18.2×4-1BB bispecific [S18] | Phase 2 [S18] | GIVA-2, NCT07432295: + nivolumab and chemotherapy, 1L gastric, n=180, recruiting [S18] | No results reported yet [S18] | 2026-05-14 [S18] |
+| IBI343 | Innovent | CLDN18.2-directed [S48] | Phase 2 [S46, S48, S49] | NCT07483554 combinations, n=389; perioperative gastric NCT07483567; advanced pancreatic NCT06770439 [S46, S48, S49] | No results reported yet; neoadjuvant pancreatic study not yet recruiting [S45] | 2026-06-03 [S48] |
+| SHR-A1904 | Hengrui | CLDN18.2-directed [S100] | Phase 2 [S100] | NCT07450976: pretreated biliary tract cancer, n=151, recruiting [S100] | No results reported yet [S100] | 2026-03-31 [S100] |
+| Zolbetuximab | Astellas | Anti-CLDN18.2 antibody [S8] | Phase 2 [S8] | NCT03816163: pancreatic cancer, n=393, active not recruiting [S8] | No results reported in this pack [S8] | 2026-10-14 [S8] |
+| Satri-cel (CT041) | CARsgen | CLDN18.2 CAR-T [S75] | Phase 1/2 [S75, S121] | NCT04581473 (n=192) and NCT04404595 (n=110), active not recruiting [S121, S75] | Added to China's commercial health insurance innovative drug list [S236] | 2026-11-15 [S236] |
+| BDC-4182 | Bolt Biotherapeutics | CLDN18.2 ISAC [S97] | Phase 1/2 [S97] | First-in-human, NCT06921837, gastric/GEJ, n=122 [S97] | Company expects the trial to complete by end of 2026 [S215] | 2026-11-13 [S215] |
+| Givastomig | NovaBridge | CLDN18.2×4-1BB bispecific [S241] | Phase 1b [S241] | Phase 1b (name not stated) [S241] | Mature phase 1b data at ESMO 2026; company positions it for registrational development (figures not in this pack) [S218, S241] | 2026-10-26 [S218] |
+| ASP2138 | Astellas | CLDN18.2×CD3 bispecific [S4] | Phase 1 [S4] | NCT05365581: alone or in combination, gastric/GEJ/pancreatic, n=398; perioperative pancreatic NCT07024615 [S4, S3] | No results reported yet [S4] | 2026-11-13 [S3] |
+| SHR-A1904 | Hengrui | CLDN18.2-directed [S58] | Phase 1 [S58] | NCT06350006: combinations in CLDN18.2-positive solid tumours, n=924 [S58] | No results reported yet [S58] | 2025-12-31 [S58] |
+| Satri-cel (CT041) | CARsgen | CLDN18.2 CAR-T [S102] | Phase 1 [S102, S117] | Adjuvant studies: pancreatic NCT05911217, gastric/GEJ NCT06857786 [S102, S117] | No results reported yet [S102, S117] | 2026-10-21 [S102] |
 
 ## Biology & biomarker signals
 - CLDN18.2 status is dynamic: in 155 paired gastric/EGJ samples, 21.78% of negatives converted to positive after therapy and 27.78% of positives converted to negative [S139]. In pancreatic cancer, positivity fell from 41.9% to 24.3% after chemotherapy [S140]. Both support re-testing before targeted therapy.
