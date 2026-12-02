@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.2 (2026-12-02)
+
+Profile homepage:
+- A "What's new since the last scan" AI briefing leads the page: 3-6 cited bullets, most important first (approvals, filings and pivotal readouts; then new competitors, trials and data; then deals and conferences). Sources that are new to the scan but older are labelled as such. The list of new sources and trial changes sits in a dropdown below it.
+- Source mix and Recent runs sit above What changed. Recent runs labels Claude-session runs correctly.
+- Key assets uses the report's columns (Asset, Company, Mechanism, Stage, Lead trial, Latest result, Last mention), with citations as chips that open the source.
+- New by-asset table below it, laid out for slides: one row per asset with its company, code names and most advanced stage, mechanism, every trial and every reported result, each labelled by stage. Copy table pastes a formatted table into PowerPoint, Word, Google Slides or Docs (cells into Excel or Sheets); CSV and Markdown downloads.
+- The New tag marks only assets that are new to the table and not already approved. New programs or news for tracked assets, and newly listed approved drugs, are still recorded and cited but not tagged.
+
+Reports:
+- The key assets table has fixed column widths with the most room for the latest result, a dark header and row shading, and a Full width button that hides the side menu.
+- Briefings open with "What's new since the last scan" when changes are tracked, ahead of the detailed changes table.
+
+Claude skill: the briefing step writes the What's new section when changes are tracked.
+
 ## 1.4.1 (2026-12-02)
 
 - With a trial condition set, trials found only by naming a keyword as their intervention are kept when their conditions are a basket (advanced solid tumours, PIK3CA-mutated cancers) or include the profile's condition, and dropped when they name another disease (prostate cancer, vascular malformations, healthy volunteers).
