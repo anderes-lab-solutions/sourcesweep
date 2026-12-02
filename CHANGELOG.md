@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 (unreleased)
+## 1.4.0 (2026-12-02)
 
 For following a target area over time:
 - Key assets: one row per asset per development stage, so an asset with a phase 1/2 and a phase 3 trial is tracked as two programs, each with its lead trial and latest reported result (with n, endpoint, cohort and data cutoff). The profile overview shows the top 10 ranked from the most to the least advanced stage. Briefings made before 1.4 still show, with their "What happened" column as the latest update.
