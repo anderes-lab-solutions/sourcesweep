@@ -16,6 +16,7 @@ Copyright (C) 2026 Tegan Anderes / Anderes Lab Solutions. AGPL-3.0-only; see LIC
 Under AGPL section 13, a hosted copy must offer its users the source: keep the sidebar link.
 """
 import base64
+import csv
 import hmac
 import html
 import io
@@ -57,6 +58,7 @@ CSS = """
 .ss-head h1{font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.3;font-weight:600;margin:0;padding:0;color:#0F172A}
 .ss-sub{color:#4B5563;font-size:.9rem;margin:0 0 4px}
 .ss-crumb{color:#4B5563;font-size:.85rem;margin:0}
+.ss-sid{display:inline-block;padding:1px 7px;border-radius:9px;background:#E0E7FF;color:#1E3A8A!important;text-decoration:none!important;font-weight:600;font-size:.8rem}
 .ss-h1{font-family:'Space Grotesk',sans-serif!important;font-size:1.9rem!important;line-height:1.3!important;font-weight:600!important;letter-spacing:-.01em;margin:2px 0 4px!important;padding:0!important;color:#111827}
 .ss-h3{font-family:'Space Grotesk',sans-serif!important;font-size:1.05rem!important;font-weight:600!important;margin:0 0 6px!important;padding:0!important}
 .ss-label{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:#4B5563;margin:0 0 4px}
@@ -409,6 +411,8 @@ def _overview(p, can_save, use_ai):
                     "most advanced stage first; an asset in two stages has a row for each</span></h3>", unsafe_allow_html=True)
         if assets:
             by_sid = {i["sid"]: i for i in items}
+            mast = master.load(p["folder"] / "history")["sources"]
+            mid = lambda i: (mast.get(overview._key(i)) or {}).get("mid", "")
             show_trial = any(r["trial"] for r in assets)  # briefings made before 1.4 have no trial column
             trs = ""
             for r in assets:
@@ -418,14 +422,26 @@ def _overview(p, can_save, use_ai):
                 src = by_sid.get(r["last_sid"])
                 last = e(r["last"])
                 if src:
-                    last = (f"<span class='ss-nw'>{e(r['last'])} · {e(src['sid'])}</span><div class='ss-note'>"
-                            f"<a href='{e(src['url'])}' target='_blank'>{e(src['title'][:90])}{'…' if len(src['title']) > 90 else ''}</a></div>")
+                    tip = " · ".join(x for x in (mid(src), src["title"]) if x)
+                    last = (f"<span class='ss-nw'>{e(r['last'])} · <a href='{e(src['url'])}' target='_blank' title='{e(tip)}' "
+                            f"class='ss-sid'>{e(src['sid'])}</a></span>")
                 trs += (f"<tr><td><b>{e(r['asset'])}</b>{co}</td><td>{stage}</td>{trial}"
-                        f"<td>{e(r['result'])}</td><td style='min-width:180px'>{last}</td></tr>")
+                        f"<td>{e(r['result'])}</td><td>{last}</td></tr>")
             ths = "".join(f"<th>{h_}</th>" for h_ in ("Asset", "Stage") + (("Lead trial",) if show_trial else ())
                           + ("Latest result" if show_trial else "Latest update", "Most recent source"))
             st.markdown(f"<div class='ss-scroll'><table class='ss-table'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
                         unsafe_allow_html=True)
+            buf = io.StringIO()
+            w = csv.writer(buf)
+            w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Most recent source date",
+                        "Source ID", "Master ID", "Source title", "Source link"])
+            for r in assets:
+                src = by_sid.get(r["last_sid"]) or {}
+                w.writerow([r["asset"], r["company"], r["mechanism"], r["stage"], r["trial"], r["result"], r["last"],
+                            src.get("sid", ""), mid(src) if src else "", src.get("title", ""), src.get("url", "")])
+            st.download_button("Download table (CSV)", buf.getvalue(), f"{slug}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
+                               icon=":material/download:", help="Every row with its most recent source's title, link and master list ID.")
+            st.caption("Hover a source ID for its title and master list ID (M#); click it to open the source.")
         else:
             st.markdown("<p class='ss-muted'>No key assets table in the latest briefing (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
 

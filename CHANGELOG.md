@@ -2,7 +2,8 @@
 
 ## 1.4.1 (unreleased)
 
-- Profile overview lists every asset in the briefing, not just the top 10, still most advanced stage first. Each row shows its latest result and its most recent source, with the source's title linked.
+- Profile overview lists every asset in the briefing, not just the top 10, still most advanced stage first. Each row shows its latest result and its most recent source as a source ID (S#) that opens the source; hover shows the title and master list ID.
+- Key assets table downloads as CSV with each row's most recent source title, link and master list ID.
 - Briefings include a row for every asset the relevant sources name in scope (up to 40, previously 20).
 
 ## 1.4.0 (2026-12-02)
