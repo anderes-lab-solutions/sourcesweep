@@ -382,6 +382,31 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
     ]
     st.markdown("<div class='ss-tiles'>" + "".join(tiles) + "</div>", unsafe_allow_html=True)
 
+    a, b = st.columns([1, 1], gap="medium")
+    with a, st.container(border=True):
+        st.markdown("<h3 class='ss-h3'>Source mix</h3>", unsafe_allow_html=True)
+        m = overview.mix(items, scr)
+        top = max([x["total"] for x in m] or [1])
+        bars = ""
+        for x in m:
+            segs = "".join(f"<i style='flex-grow:{x['by'][n]};background:{c}'></i>" for n, c in ((3, "#1F4FD8"), (2, "#93C5FD"), (1, "#CBD5E1"), (0, "#E5E7EB")) if x["by"][n])
+            bars += (f"<div class='ss-mix'><span>{e(x['label'])}</span><div class='ss-bar' style='width:{x['total'] / top * 100:.0f}%'>{segs}</div>"
+                     f"<span class='ss-num'>{x['total']}</span></div>")
+        st.markdown(bars + "<p class='ss-key'><i style='background:#1F4FD8'></i>Direct <i style='background:#93C5FD'></i>Context "
+                    "<i style='background:#CBD5E1'></i>Tangential</p>", unsafe_allow_html=True)
+    with b, st.container(border=True):
+        st.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
+        for n, r in enumerate(rs[:5]):
+            used = (r["run"] or {}).get("profile") or {}
+            eng = str((r["run"] or {}).get("engine", ""))
+            how = r["kind"] or ("Claude session" if (not r["run"] or "Claude session" in eng) else "scheduled")
+            label = f"{fmt(r['date'])} · {how.split(',')[0]}"
+            if used.get("days"):
+                label += f" · {used['days']} days"
+            if st.button(label, key=f"rr_{slug}_{n}", type="tertiary", width="stretch", icon=":material/description:"):
+                _open(r, cfg, slug)
+
+
     with st.container(border=True):
         h, link = st.columns([4, 1], vertical_alignment="center")
         h.markdown(f"<h3 class='ss-h3'>What changed{' since ' + e(fmt(prev['date'])) if prev else ''}</h3>", unsafe_allow_html=True)
@@ -418,30 +443,6 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
                 else:
                     st.markdown(f"<p class='ss-muted'>No new relevant sources or trial changes since {e(fmt(prev['date']))}.</p>", unsafe_allow_html=True)
 
-    a, b = st.columns([1, 1], gap="medium")
-    with a, st.container(border=True):
-        st.markdown("<h3 class='ss-h3'>Source mix</h3>", unsafe_allow_html=True)
-        m = overview.mix(items, scr)
-        top = max([x["total"] for x in m] or [1])
-        bars = ""
-        for x in m:
-            segs = "".join(f"<i style='flex-grow:{x['by'][n]};background:{c}'></i>" for n, c in ((3, "#1F4FD8"), (2, "#93C5FD"), (1, "#CBD5E1"), (0, "#E5E7EB")) if x["by"][n])
-            bars += (f"<div class='ss-mix'><span>{e(x['label'])}</span><div class='ss-bar' style='width:{x['total'] / top * 100:.0f}%'>{segs}</div>"
-                     f"<span class='ss-num'>{x['total']}</span></div>")
-        st.markdown(bars + "<p class='ss-key'><i style='background:#1F4FD8'></i>Direct <i style='background:#93C5FD'></i>Context "
-                    "<i style='background:#CBD5E1'></i>Tangential</p>", unsafe_allow_html=True)
-    with b, st.container(border=True):
-        st.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
-        for n, r in enumerate(rs[:5]):
-            used = (r["run"] or {}).get("profile") or {}
-            eng = str((r["run"] or {}).get("engine", ""))
-            how = r["kind"] or ("Claude session" if (not r["run"] or "Claude session" in eng) else "scheduled")
-            label = f"{fmt(r['date'])} · {how.split(',')[0]}"
-            if used.get("days"):
-                label += f" · {used['days']} days"
-            if st.button(label, key=f"rr_{slug}_{n}", type="tertiary", width="stretch", icon=":material/description:"):
-                _open(r, cfg, slug)
-
     with st.container(border=True):
         _assets_card(p, slug, latest, items, brief)
 
@@ -455,8 +456,8 @@ def _assets_card(p, slug, latest, items, brief):
     by_mid = {x["mid"]: x for x in master.load(hist)["sources"].values()}
     if am["rows"]:
         lookup = by_mid
-        rows = [dict(r, src=master.latest_source(r, by_mid), new=r.get("new_in") == latest["name"] and len(am["runs"]) > 1)
-                for r in master.ranked(am)]
+        fresh = master.new_assets(am, latest["name"])
+        rows = [dict(r, src=master.latest_source(r, by_mid), new=r["id"] in fresh) for r in master.ranked(am)]
     else:
         lookup = {i["sid"]: i for i in items}
         head, raw = overview.assets_table(brief, keep_cites=True)
@@ -512,7 +513,8 @@ def _deck_table(slug, rows, lookup):
     st.markdown(f"<h3 class='ss-h3' style='margin-top:18px'>By asset ({len(groups)}) <span class='ss-muted' "
                 "style='font-size:.8rem;font-weight:400'>one row per asset with all its trials, for slides</span></h3>",
                 unsafe_allow_html=True)
-    trs, md = "", ["| Mechanism | Agent | Company | Stage | Trials | Key results |", "|---|---|---|---|---|---|"]
+    trs, md = "", ["| Agent | Company | Stage | Mechanism | Trials | Key results |", "|---|---|---|---|---|---|"]
+    flat = [["Agent", "Company", "Stage", "Mechanism", "Trials", "Key results"]]
     for g in groups:
         ps = g["programs"]
         top = ps[0]
@@ -523,18 +525,50 @@ def _deck_table(slug, rows, lookup):
         trials = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['trial'], lookup)}</li>" for r in ps if plain(r["trial"]))
         found = [r for r in ps if plain(r["result"]) and not plain(r["result"]).lower().startswith(("no results", "no new results"))]
         res = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['result'], lookup)}</li>" for r in found) or "<li class='ss-muted'>No results reported yet</li>"
-        trs += (f"<tr><td>{_cited(g['mechanism'], lookup) or '<span class=ss-muted>Not stated</span>'}</td><td>{agent}</td>"
+        trs += (f"<tr><td>{agent}</td><td>{_cited(g['mechanism'], lookup) or '<span class=ss-muted>Not stated</span>'}</td>"
                 f"<td><ul class='ss-ul'>{trials}</ul></td><td><ul class='ss-ul'>{res}</ul></td></tr>")
-        md.append("| " + " | ".join(x.replace("|", "/") for x in (
-            plain(g["mechanism"]) or "Not stated", g["asset"] + (f" ({g['aliases']})" if g["aliases"] else ""), plain(g["company"]),
-            plain(top["stage"]), "<br>".join(f"{short(r['stage'])}: {plain(r['trial'])}" for r in ps if plain(r["trial"])),
-            "<br>".join(f"{short(r['stage'])}: {plain(r['result'])}" for r in found) or "No results reported yet")) + " |")
-    ths = "".join(f"<th>{h}</th>" for h in ("Mechanism", "Agent", "Trials", "Key results"))
+        cells = [g["asset"] + (f" ({g['aliases']})" if g["aliases"] else ""), plain(g["company"]), plain(top["stage"]),
+                 plain(g["mechanism"]) or "Not stated",
+                 "\n".join(f"{short(r['stage'])}: {plain(r['trial'])}" for r in ps if plain(r["trial"])),
+                 "\n".join(f"{short(r['stage'])}: {plain(r['result'])}" for r in found) or "No results reported yet"]
+        flat.append(cells)
+        md.append("| " + " | ".join(c.replace("|", "/").replace("\n", "<br>") for c in cells) + " |")
+    ths = "".join(f"<th>{h}</th>" for h in ("Agent", "Mechanism", "Trials", "Key results"))
     st.markdown(f"<div class='ss-scroll'><table class='ss-table ss-deck'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
                 unsafe_allow_html=True)
-    st.download_button("Download by-asset table (Markdown)", "\n".join(md) + "\n", f"{slug}_assets_by_asset.md", "text/markdown",
-                       key=f"amd_{slug}", icon=":material/download:",
-                       help="Pastes into PowerPoint, Word or Google Docs as a table via a Markdown converter, or edit as text.")
+    c1, c2, c3 = st.columns([1.1, 1, 1.2], gap="small")
+    with c1:
+        _copy_button(flat, key=f"acopy_{slug}")
+    buf = io.StringIO()
+    csv.writer(buf).writerows(flat)
+    c2.download_button("Download (CSV)", buf.getvalue(), f"{slug}_assets_by_asset.csv", "text/csv", key=f"abcsv_{slug}",
+                       icon=":material/download:", width="stretch")
+    c3.download_button("Download (Markdown)", "\n".join(md) + "\n", f"{slug}_assets_by_asset.md", "text/markdown",
+                       key=f"amd_{slug}", icon=":material/download:", width="stretch")
+    st.caption("Copy table pastes as a formatted table into PowerPoint, Word, Google Slides or Docs, and as cells into Excel or Sheets.")
+
+
+def _copy_button(rows, key):
+    """A button that copies a table to the clipboard as HTML (keeps the table when pasted into slides or docs) and
+    as tab-separated text (cells in a spreadsheet)."""
+    import streamlit.components.v1 as components
+    cell = lambda c: html.escape(str(c)).replace("\n", "<br>")
+    table = ("<table border='1' style='border-collapse:collapse;font-family:Arial;font-size:11pt'><thead><tr>"
+             + "".join(f"<th style='background:#1E3A4C;color:#fff;text-align:left;padding:4px'>{cell(h)}</th>" for h in rows[0])
+             + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td style='vertical-align:top;padding:4px'>{cell(c)}</td>" for c in r) + "</tr>"
+                                                for r in rows[1:]) + "</tbody></table>")
+    tsv = "\n".join("\t".join('"' + str(c).replace('"', '""') + '"' if ("\n" in str(c) or "\t" in str(c)) else str(c) for c in r) for r in rows)
+    components.html(f"""<button id="b" style="font:500 14px 'Source Sans Pro',sans-serif;width:100%;min-height:40px;border:1px solid #D1D5DB;
+border-radius:8px;background:#fff;color:#111827;cursor:pointer">⧉ Copy table</button>
+<script>
+const H = {json.dumps(table)}, T = {json.dumps(tsv)}, b = document.getElementById("b");
+b.onclick = async () => {{
+  try {{ await navigator.clipboard.write([new ClipboardItem({{"text/html": new Blob([H], {{type: "text/html"}}),
+                                                          "text/plain": new Blob([T], {{type: "text/plain"}})}})]); b.textContent = "✓ Copied"; }}
+  catch (e) {{ try {{ await navigator.clipboard.writeText(T); b.textContent = "✓ Copied as text"; }} catch (e2) {{ b.textContent = "Copy blocked: use Download"; }} }}
+  setTimeout(() => b.textContent = "⧉ Copy table", 2500);
+}};
+</script>""", height=44)
 
 
 def _source_list(p):

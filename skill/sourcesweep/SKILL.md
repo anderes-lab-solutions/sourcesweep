@@ -794,6 +794,20 @@ def _nw(head, n):
     return ' class="nw"' if n < len(head) and head[n].strip().lower() in _NOWRAP else ""
 
 
+_ASSET_W = {"asset": 11, "company": 10, "mechanism": 13, "stage": 10, "lead trial": 18, "latest result": 29,
+            "what happened": 29, "last mention": 9}
+
+
+def _is_assets(head):
+    h = [x.strip().lower() for x in head]
+    return bool(h) and h[0] == "asset" and ("stage" in h)
+
+
+def _ASSET_COLS(head):
+    """Fixed column widths for the key assets table, so the result column gets the room and nothing is squeezed."""
+    return "<colgroup>" + "".join(f'<col style="width:{_ASSET_W.get(h.strip().lower(), 10)}%">' for h in head) + "</colgroup>"
+
+
 def md_to_html(md, urls=None, tables=None):
     """Small Markdown subset for briefings: headings, paragraphs, bullet and numbered lists, bold, [S#] citations.
     Stops at '## Screened sources', which the report shows as its interactive source list instead."""
@@ -807,8 +821,11 @@ def md_to_html(md, urls=None, tables=None):
                 tables.append(table_csv_rows(head, body, urls or {}))
                 n = len(tables) - 1
                 html.append(f'<div class="tbar"><button type="button" class="tbtn" data-csv="{n}">Download table (CSV)</button>'
-                            f'<button type="button" class="tbtn" data-copycsv="{n}">Copy table</button></div>')
-            html.append('<div class="scroll"><table class="stack"><thead><tr>' + "".join(f"<th>{md_inline(h)}</th>" for h in head) +
+                            f'<button type="button" class="tbtn" data-copycsv="{n}">Copy table</button>'
+                            + ('<button type="button" class="tbtn" data-wide aria-pressed="false">Full width</button>' if _is_assets(head) else "")
+                            + '</div>')
+            cls, cols = ("stack assets", _ASSET_COLS(head)) if _is_assets(head) else ("stack", "")
+            html.append(f'<div class="scroll"><table class="{cls}">{cols}<thead><tr>' + "".join(f"<th>{md_inline(h)}</th>" for h in head) +
                         "</tr></thead><tbody>" + "".join("<tr>" + "".join(
                             f'<td data-l="{md_inline(head[n]) if n < len(head) else ""}"{_nw(head, n)}>{md_inline(c)}</td>' for n, c in enumerate(r)) + "</tr>" for r in body) +
                         "</tbody></table></div>")
@@ -1063,6 +1080,13 @@ h4{font:600 17px/1.3 Inter,sans-serif;margin:20px 0 6px}
 .brief td{border-top:1px solid var(--faint);padding:11px 10px;vertical-align:top}
 .brief td:first-child{font-weight:600}
 .brief td.nw{white-space:nowrap;color:var(--mute)}
+.brief table.assets{table-layout:fixed;min-width:980px;font-size:13.5px;line-height:1.45}
+.brief table.assets th{background:#1E3A4C;color:#fff;font-size:12.5px;font-weight:600;padding:10px}
+.brief table.assets td{padding:10px;overflow-wrap:anywhere}
+.brief table.assets tbody tr:nth-child(even){background:#F8FAFC}
+.brief table.assets tbody tr:hover{background:#EFF6FF}
+.brief table.assets td:nth-child(2),.brief table.assets td:nth-child(3){color:#374151}
+body.wide .toc{display:none}body.wide .wrap{max-width:none}body.wide .brief p,body.wide .brief li{max-width:72ch}
 .brief td.nw .cites{display:block;margin-top:2px}.brief td.nw .cite{margin-left:0}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:4px 0 10px}
 .hrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:28px 0 12px}
@@ -1276,6 +1300,12 @@ async function save(name, text, type) {
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); return true;
   } catch (err) { return false; }
 }
+document.addEventListener("click", e => {
+  const w = e.target.closest("[data-wide]"); if (!w) return;
+  const on = document.body.classList.toggle("wide");
+  document.querySelectorAll("[data-wide]").forEach(x => { x.setAttribute("aria-pressed", on); x.textContent = on ? "Standard width" : "Full width"; });
+  w.scrollIntoView({block: "start"});
+});
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-csv],[data-copycsv]"); if (!b) return;
   const n = +(b.dataset.csv ?? b.dataset.copycsv), csv = toCSV(D.tables[n] || []);

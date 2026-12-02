@@ -224,6 +224,17 @@ def ranked(m):
     return [r for _, r in sorted(enumerate(m["rows"]), key=lambda x: (stage_rank(_plain(x[1]["stage"])), x[0]))]
 
 
+def new_assets(m, run_name):
+    """IDs of rows to flag as new assets from a run: the asset itself first appears in that run (not a new program
+    or new news for an asset already tracked) and is not already approved. Their sources are still tracked."""
+    from .overview import stage_rank
+    if len(m.get("runs", [])) < 2:
+        return set()
+    earlier = {_base(r["asset"]) for r in m["rows"] if r.get("new_in") != run_name}
+    return {r["id"] for r in m["rows"] if r.get("new_in") == run_name and _base(r["asset"]) not in earlier
+            and stage_rank(_plain(r["stage"])) > 0}
+
+
 def cites(row):
     out = []
     for f in FIELDS:

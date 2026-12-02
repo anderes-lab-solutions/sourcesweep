@@ -349,10 +349,16 @@ def briefing(cfg, items, scr, status, window, story="", changes_md=""):
     if not by_ai:
         L += ["*No AI screening on this run: relevance is a keyword match (2 = keyword in the title, 1 = keyword in the text). "
               "Add an Anthropic API key, or run the scan as a Claude skill, for screened scores and a written briefing.*", ""]
-    if changes_md:  # updates lead with what changed since the last scan
+    head, rest = "", story or ""
+    if rest.startswith("## " + NEW_HEAD) and "## State of the field" in rest:  # the short briefing leads
+        cut = rest.index("## State of the field")
+        head, rest = rest[:cut].strip(), rest[cut:]
+    if head:
+        L += [head, ""]
+    if changes_md:  # then the detail of what changed since the last scan
         L += [changes_md, ""]
-    if story:
-        L += [story, ""]
+    if rest:
+        L += [rest, ""]
     L += ["## Screened sources", "| ID | Type | Rel. | Matched | Title | Note |", "|---|---|---|---|---|---|"]
     num = lambda s: int(s[1:])
     by_sid = {i["sid"]: i for i in items}

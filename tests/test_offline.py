@@ -449,3 +449,14 @@ def test_whats_new_section_and_by_asset():
     g = overview.by_asset(rows)
     assert [x["asset"] for x in g] == ["Tgt", "Other"]
     assert g[0]["aliases"] == "ABC-1" and g[0]["mechanism"] == "Kinase inhibitor [M2]" and len(g[0]["programs"]) == 2
+
+
+def test_new_assets_skips_known_and_approved():
+    from sourcesweep import master
+    m = {"runs": ["r1", "r2"], "rows": [
+        {"id": "A1", "asset": "Old drug", "stage": "Phase 3", "new_in": "r1"},
+        {"id": "A2", "asset": "Old drug", "stage": "Phase 1", "new_in": "r2"},       # new program, known asset
+        {"id": "A3", "asset": "Fresh (FR-1)", "stage": "Phase 1 [M3]", "new_in": "r2"},  # new asset
+        {"id": "A4", "asset": "Marketed", "stage": "Approved [M4]", "new_in": "r2"}]}    # approved: tracked, not flagged
+    assert master.new_assets(m, "r2") == {"A3"}
+    assert master.new_assets({"runs": ["r1"], "rows": m["rows"]}, "r1") == set()
