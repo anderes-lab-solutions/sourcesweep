@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.1 (unreleased)
+## 1.4.1 (2026-12-02)
 
 - With a trial condition set, trials found only by naming a keyword as their intervention are kept when their conditions are a basket (advanced solid tumours, PIK3CA-mutated cancers) or include the profile's condition, and dropped when they name another disease (prostate cancer, vascular malformations, healthy volunteers).
 
