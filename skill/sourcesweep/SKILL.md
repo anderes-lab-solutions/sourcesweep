@@ -5,7 +5,7 @@ description: "Run a SourceSweep competitive landscape scan (also called a landsc
 
 # SourceSweep™: competitive landscape scan
 
-<!-- Built from https://github.com/anderes-lab-solutions/sourcesweep (v1.3.1). Copyright 2026 Tegan Anderes / Anderes Lab Solutions. GNU AGPL-3.0-only; keep this attribution (see NOTICE). Edit skill/SKILL.template.md and sourcesweep/scanner.py, then run tools/build_skill.py. -->
+<!-- Built from https://github.com/anderes-lab-solutions/sourcesweep (v1.4.0). Copyright 2026 Tegan Anderes / Anderes Lab Solutions. GNU AGPL-3.0-only; keep this attribution (see NOTICE). Edit skill/SKILL.template.md and sourcesweep/scanner.py, then run tools/build_skill.py. -->
 
 Targeted pre-scrape for any set of search keywords. A bundled script searches seven public sources
 over a lookback window (default 60 days). You then screen every source for relevance, write a
@@ -135,6 +135,18 @@ Use only facts in the source. Write every score to `$OUT/screening.json`, coveri
 {"S1": {"rel": 3, "note": "ASPENOVA confirmatory trial", "type": "registry record", "limits": ""}, "S2": {"rel": 1, "note": ""}}
 ```
 
+### Step 5b: Fetch congress and poster figures
+News and trade-press items have titles only, so congress results (ASCO, ESMO, SABCS and others) arrive as headlines.
+For each such item scored 3, and for SEC exhibits whose excerpt cuts off a data slide, look up the figures if you have
+web search or fetch:
+- Read the company's press release or poster PDF first (company sites, newswire copies), then the meeting abstract.
+- Record only the figures the page states, with the data cutoff, cohort, dose and n, in that source's `note` and
+  `limits`, and add the page's URL to the note (`... (figures: <url>)`).
+- When two sources give different figures for the same drug, check whether the cohort, dose or cutoff differs before
+  calling it a conflict, and say which is which.
+- Never fill in a number the page doesn't give, and don't copy abstract text. If the page won't load, leave the item
+  title-only and say so in the briefing.
+
 ## Step 6: Write the briefing
 
 Report what the sources say and attribute it ("the registry lists...", "the company reported..."). Don't add your own
@@ -164,9 +176,9 @@ Source status: <any failures>
 ## State of the field
 2–3 short paragraphs, max 250 words, every claim cited [S#]. Lead with what changed, if tracked.
 ## Key assets & companies
-| Asset | Company | Mechanism | Stage | What happened | Last mention |
-|---|---|---|---|---|---|
-| <asset> | <company> | <mechanism> | <stage> | <what happened in the window> [S#, S#] | |
+| Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
+|---|---|---|---|---|---|---|
+| <asset> | <company> | <mechanism> [S#] | <stage> [S#] | <trial name / registry ID> [S#] | <latest result with n, endpoint, cutoff> [S#] | |
 ## Biology & biomarker signals
 3–5 bullets [S#]
 
@@ -175,7 +187,12 @@ Source status: <any failures>
 (all 3s, then 2s; then one line: "<k> tangential/off-topic sources: S.., S..")
 ```
 
-Key assets & companies is a table, one row per asset (or tightly linked pair), with every source for that asset cited in its row. Leave **Last mention** empty: `render` fills it with the date and ID of the newest source the row cites. Write "Not stated" where the sources don't give a mechanism or stage. Don't add a follow-up questions section.
+Key assets & companies is a table, at most 20 rows, with every source for that row cited in it:
+- One row per asset per development stage: an asset with a phase 1/2 trial and a phase 3 trial gets two rows, each with its own stage and trial. Order rows from the most to the least advanced stage (the app shows the top 10).
+- **Stage**, as the sources state it: Approved, Filed, Phase 3, Phase 2/3, Phase 2, Phase 1/2, Phase 1, Preclinical or Not stated.
+- **Lead trial**: the trial's name and/or registry ID for that stage, or "Not stated".
+- **Latest result**: the most recent reported result for that trial, with its qualifiers (n, endpoint, cohort, data cutoff, interim or final). If none is reported, the latest development for the program (start, approval, filing, deal) and "no results reported yet".
+- Leave **Last mention** empty: `render` fills it with the date and ID of the newest source the row cites. Write "Not stated" where the sources don't give a mechanism or stage. Don't add a follow-up questions section.
 
 Cite as `[S1]` or `[S1, S36]`; ranges like `[S40–S48]` also work. Rules: cite only sources in the pack.
 Never add results, numbers or drug facts that aren't in them. If the evidence on a point is thin, say so.
@@ -224,7 +241,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.3.1"
+__version__ = "1.4.0"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -333,6 +350,35 @@ def normalize_keywords(cfg):
     return out
 
 
+_CODE = re.compile(r"^([A-Za-z]{1,8})-?(\d{2,6}[A-Za-z]?)$")
+
+
+def variants(term):
+    """Drug-code spellings with and without the hyphen: SNV-4818 <-> SNV4818. Other terms are left alone."""
+    m = _CODE.match(term.strip())
+    if not m:
+        return [term]
+    a, b = m.groups()
+    return [term] + [v for v in (f"{a}-{b}", f"{a}{b}") if v.lower() != term.strip().lower()]
+
+
+def search_terms(keywords):
+    """The profile's keywords plus the other spelling of any drug code, for the database queries."""
+    out = []
+    for k in keywords:
+        for v in variants(k):
+            if v.lower() not in {x.lower() for x in out}:
+                out.append(v)
+    return out
+
+
+def kw_pattern(term):
+    """Regex for a keyword that ignores a hyphen or space between a code's letters and digits."""
+    m = _CODE.match(term.strip())
+    body = re.escape(m.group(1)) + r"[-\s]?" + re.escape(m.group(2)) if m else re.escape(term)
+    return r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])"
+
+
 def q(t):
     return f'"{t}"' if re.search(r"[\s\-/+]", t) else t
 
@@ -352,8 +398,13 @@ def trials(cfg, start):
     kw = cfg["keywords"]
     queries = [{"query.term": " OR ".join(q(x) for x in kw[i:i + 5]), **({"query.cond": cond} if cond else {})}
                for i in range(0, len(kw), 5)]
+    if cond:
+        # A trial that names a keyword as its intervention is kept whatever its condition field says: early programs
+        # often register as solid-tumour basket trials, and the condition filter would drop them.
+        queries += [{"query.intr": " OR ".join(q(x) for x in kw[i:i + 5]), "_intr": True} for i in range(0, len(kw), 5)]
     out = {}
     for params in queries:
+        intr_only = params.pop("_intr", False)
         token = None
         while True:
             p = {**params, "pageSize": 100, "format": "json", **({"pageToken": token} if token else {})}
@@ -363,6 +414,9 @@ def trials(cfg, start):
                 st, ident, des = ps.get("statusModule", {}), ps.get("identificationModule", {}), ps.get("designModule", {})
                 nct, updated = ident.get("nctId"), st.get("lastUpdatePostDateStruct", {}).get("date", "")
                 if not nct or not (st.get("overallStatus") in ACTIVE or updated >= start):
+                    continue
+                names = [i.get("name", "") for i in ps.get("armsInterventionsModule", {}).get("interventions", []) or []]
+                if intr_only and (nct in out or not any(re.search(kw_pattern(k), n, re.I) for k in kw for n in names)):
                     continue
                 out[nct] = {
                     "kind": "trial", "id": nct, "url": f"https://clinicaltrials.gov/study/{nct}",
@@ -593,7 +647,7 @@ def news_key(title):
 
 def matched(cfg, item):
     text = " ".join([item["title"], item.get("abstract", "")] + item.get("conditions", []) + item.get("interventions", []))
-    hit = lambda t: re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", text, re.I)
+    hit = lambda t: re.search(kw_pattern(t), text, re.I)
     return [t for t in cfg["keywords"] if hit(t)]
 
 
@@ -1242,10 +1296,11 @@ def scan(cfg, days, out, log=None):
         raise ValueError("config has no keywords")
     end = date.today().isoformat(); start = (date.today() - timedelta(days=days)).isoformat()
     items, status = [], {}
-    sources = {"trials": lambda: trials(cfg, start), "eu_trials": lambda: eu_trials(cfg, start),
-               "pubmed": lambda: pubmed(cfg, days), "preprints": lambda: preprints(cfg, start, end),
-               "sec": lambda: sec_filings(cfg, start, end), "press": lambda: trade_press(cfg, days),
-               "news": lambda: news(cfg, days)}
+    qcfg = dict(cfg, keywords=search_terms(cfg["keywords"]))  # queries also try the other spelling of drug codes
+    sources = {"trials": lambda: trials(qcfg, start), "eu_trials": lambda: eu_trials(qcfg, start),
+               "pubmed": lambda: pubmed(qcfg, days), "preprints": lambda: preprints(qcfg, start, end),
+               "sec": lambda: sec_filings(qcfg, start, end), "press": lambda: trade_press(qcfg, days),
+               "news": lambda: news(qcfg, days)}
     skip = set(cfg.get("skip_sources") or [])
     for name, fn in sources.items():
         if name in skip:

@@ -135,6 +135,18 @@ Use only facts in the source. Write every score to `$OUT/screening.json`, coveri
 {"S1": {"rel": 3, "note": "ASPENOVA confirmatory trial", "type": "registry record", "limits": ""}, "S2": {"rel": 1, "note": ""}}
 ```
 
+### Step 5b: Fetch congress and poster figures
+News and trade-press items have titles only, so congress results (ASCO, ESMO, SABCS and others) arrive as headlines.
+For each such item scored 3, and for SEC exhibits whose excerpt cuts off a data slide, look up the figures if you have
+web search or fetch:
+- Read the company's press release or poster PDF first (company sites, newswire copies), then the meeting abstract.
+- Record only the figures the page states, with the data cutoff, cohort, dose and n, in that source's `note` and
+  `limits`, and add the page's URL to the note (`... (figures: <url>)`).
+- When two sources give different figures for the same drug, check whether the cohort, dose or cutoff differs before
+  calling it a conflict, and say which is which.
+- Never fill in a number the page doesn't give, and don't copy abstract text. If the page won't load, leave the item
+  title-only and say so in the briefing.
+
 ## Step 6: Write the briefing
 
 Report what the sources say and attribute it ("the registry lists...", "the company reported..."). Don't add your own
@@ -164,9 +176,9 @@ Source status: <any failures>
 ## State of the field
 2–3 short paragraphs, max 250 words, every claim cited [S#]. Lead with what changed, if tracked.
 ## Key assets & companies
-| Asset | Company | Mechanism | Stage | What happened | Last mention |
-|---|---|---|---|---|---|
-| <asset> | <company> | <mechanism> | <stage> | <what happened in the window> [S#, S#] | |
+| Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
+|---|---|---|---|---|---|---|
+| <asset> | <company> | <mechanism> [S#] | <stage> [S#] | <trial name / registry ID> [S#] | <latest result with n, endpoint, cutoff> [S#] | |
 ## Biology & biomarker signals
 3–5 bullets [S#]
 
@@ -175,7 +187,12 @@ Source status: <any failures>
 (all 3s, then 2s; then one line: "<k> tangential/off-topic sources: S.., S..")
 ```
 
-Key assets & companies is a table, one row per asset (or tightly linked pair), with every source for that asset cited in its row. Leave **Last mention** empty: `render` fills it with the date and ID of the newest source the row cites. Write "Not stated" where the sources don't give a mechanism or stage. Don't add a follow-up questions section.
+Key assets & companies is a table, at most 20 rows, with every source for that row cited in it:
+- One row per asset per development stage: an asset with a phase 1/2 trial and a phase 3 trial gets two rows, each with its own stage and trial. Order rows from the most to the least advanced stage (the app shows the top 10).
+- **Stage**, as the sources state it: Approved, Filed, Phase 3, Phase 2/3, Phase 2, Phase 1/2, Phase 1, Preclinical or Not stated.
+- **Lead trial**: the trial's name and/or registry ID for that stage, or "Not stated".
+- **Latest result**: the most recent reported result for that trial, with its qualifiers (n, endpoint, cohort, data cutoff, interim or final). If none is reported, the latest development for the program (start, approval, filing, deal) and "no results reported yet".
+- Leave **Last mention** empty: `render` fills it with the date and ID of the newest source the row cites. Write "Not stated" where the sources don't give a mechanism or stage. Don't add a follow-up questions section.
 
 Cite as `[S1]` or `[S1, S36]`; ranges like `[S40–S48]` also work. Rules: cite only sources in the pack.
 Never add results, numbers or drug facts that aren't in them. If the evidence on a point is thin, say so.

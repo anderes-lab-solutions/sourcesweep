@@ -28,7 +28,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from . import __version__, overview, pipeline, screen
+from . import __version__, master, overview, pipeline, screen
 from .scanner import REPO_URL
 
 MAX_RUNS_PER_SESSION = 10
@@ -312,18 +312,14 @@ def _overview(p, can_save, use_ai):
         st.markdown(_chips(cfg.get("keywords", []), tail=" · ".join(facts)), unsafe_allow_html=True)
     with right:
         b1, b2 = st.columns(2)
-        with b1.popover("Edit profile", width="stretch"):
-            st.caption("Profiles live in your repo as profile.json. Change the file there, or download it, edit and commit it.")
-            if cfg.get("context"):
-                st.markdown(f"**Scope**  \n{cfg['context']}")
-            st.download_button("profile.json", json.dumps(cfg, indent=2), f"{slug}.json", "application/json", width="stretch")
-        run = b2.button("Run now", type="primary", width="stretch", key=f"run_{slug}",
-                        disabled=st.session_state.runs >= MAX_RUNS_PER_SESSION,
-                        help="Runs a fresh scan with this profile." + ("" if can_save else " The result is shown here but not saved."))
+        with b1.popover("Profile", width="stretch", icon=":material/tune:"):
+            _profile_form(p, can_save)
+        with b2.popover("Run now", width="stretch", icon=":material/play_arrow:"):
+            run = _run_form(p, can_save, use_ai)
     if run:
         folder = p["folder"]
         out = folder / "reports" / date.today().isoformat() if can_save else Path(tempfile.mkdtemp(prefix="scan_"))
-        _run(dict(cfg, slug=slug), out, cfg.get("days"), use_ai, history_dir=folder / "history" if can_save else None)
+        _run(run["cfg"], out, run["days"], run["ai"], history_dir=folder / "history" if can_save else None)
         st.session_state.view = {"path": out, "title": f"{cfg['name']} · {date.today().isoformat()}", "stem": f"{slug}_{date.today().isoformat()}"}
         st.rerun()
 
@@ -379,51 +375,117 @@ def _overview(p, can_save, use_ai):
             else:
                 st.markdown(f"<p class='ss-muted'>No new relevant sources or trial changes since {e(fmt(prev['date']))}.</p>", unsafe_allow_html=True)
 
-    a, b = st.columns([2, 1], gap="medium")
+    a, b = st.columns([1, 1], gap="medium")
     with a, st.container(border=True):
-        st.markdown("<h3 class='ss-h3'>Key assets</h3>", unsafe_allow_html=True)
-        head, body = overview.assets_table(brief)
-        if body:
-            want = [n for n, h_ in enumerate(head) if h_.lower() in ("asset", "company", "mechanism", "stage", "last mention")]
-            ths = "".join(f"<th>{e(head[n])}</th>" for n in want)
+        st.markdown("<h3 class='ss-h3'>Source mix</h3>", unsafe_allow_html=True)
+        m = overview.mix(items, scr)
+        top = max([x["total"] for x in m] or [1])
+        bars = ""
+        for x in m:
+            segs = "".join(f"<i style='flex-grow:{x['by'][n]};background:{c}'></i>" for n, c in ((3, "#1F4FD8"), (2, "#93C5FD"), (1, "#CBD5E1"), (0, "#E5E7EB")) if x["by"][n])
+            bars += (f"<div class='ss-mix'><span>{e(x['label'])}</span><div class='ss-bar' style='width:{x['total'] / top * 100:.0f}%'>{segs}</div>"
+                     f"<span class='ss-num'>{x['total']}</span></div>")
+        st.markdown(bars + "<p class='ss-key'><i style='background:#1F4FD8'></i>Direct <i style='background:#93C5FD'></i>Context "
+                    "<i style='background:#CBD5E1'></i>Tangential</p>", unsafe_allow_html=True)
+    with b, st.container(border=True):
+        h, dl = st.columns([3, 2], vertical_alignment="center")
+        h.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
+        mfile = p["folder"] / "history" / master.MD_FILE
+        if mfile.exists():
+            dl.download_button("Master source list", mfile.read_bytes(), f"{slug}_sources_master.md", "text/markdown",
+                               key=f"master_{slug}", width="stretch", icon=":material/download:",
+                               help="Every source found since the first saved run, with stable M# IDs and when each was first and last seen.")
+        for n, r in enumerate(rs[:5]):
+            used = (r["run"] or {}).get("profile") or {}
+            label = f"{fmt(r['date'])} · {(r['kind'] or ('scheduled' if r['run'] else 'Claude session')).split(',')[0]}"
+            if used.get("days"):
+                label += f" · {used['days']} days"
+            if st.button(label, key=f"rr_{slug}_{n}", type="tertiary", width="stretch", icon=":material/description:"):
+                _open(r, cfg, slug)
+
+    with st.container(border=True):
+        assets, n_assets = overview.ranked_assets(brief, top=10)
+        st.markdown("<h3 class='ss-h3'>Key assets <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
+                    "most advanced stage first; an asset in two stages has a row for each</span></h3>", unsafe_allow_html=True)
+        if assets:
+            show_trial = any(r["trial"] for r in assets)  # briefings made before 1.4 have no trial column
             trs = ""
-            for r in body[:12]:
-                cells = []
-                for n in want:
-                    v = r[n] if n < len(r) else ""
-                    name = head[n].lower()
-                    if name == "stage" and v:
-                        cells.append(f"<td>{_pill(v, _stage_colors(v))}</td>")
-                    elif name == "last mention":
-                        cells.append(f"<td class='ss-nw'>{e(v)}</td>")
-                    elif name == "asset":
-                        cells.append(f"<td><b>{e(v)}</b></td>")
-                    else:
-                        cells.append(f"<td>{e(v)}</td>")
-                trs += "<tr>" + "".join(cells) + "</tr>"
-            st.markdown(f"<div class='ss-scroll'><table class='ss-table'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>", unsafe_allow_html=True)
-            if len(body) > 12:
-                st.markdown(f"<p class='ss-muted'>{len(body) - 12} more in the full report.</p>", unsafe_allow_html=True)
+            for r in assets:
+                co = f"<div class='ss-note'>{e(r['company'])}</div>" if r["company"] else ""
+                stage = _pill(r["stage"], _stage_colors(r["stage"])) if r["stage"] else ""
+                trial = f"<td>{e(r['trial'])}</td>" if show_trial else ""
+                trs += (f"<tr><td><b>{e(r['asset'])}</b>{co}</td><td>{stage}</td>{trial}"
+                        f"<td>{e(r['result'])}</td><td class='ss-nw'>{e(r['last'])}</td></tr>")
+            ths = "".join(f"<th>{h_}</th>" for h_ in ("Asset", "Stage") + (("Lead trial",) if show_trial else ())
+                          + ("Latest result" if show_trial else "Latest update", "Last mention"))
+            st.markdown(f"<div class='ss-scroll'><table class='ss-table'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
+                        unsafe_allow_html=True)
+            if n_assets > len(assets):
+                st.markdown(f"<p class='ss-muted'>Top {len(assets)} of {n_assets} by stage; all of them are in the full report.</p>", unsafe_allow_html=True)
         else:
             st.markdown("<p class='ss-muted'>No key assets table in the latest briefing (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
-    with b:
-        with st.container(border=True):
-            st.markdown("<h3 class='ss-h3'>Source mix</h3>", unsafe_allow_html=True)
-            m = overview.mix(items, scr)
-            top = max([x["total"] for x in m] or [1])
-            bars = ""
-            for x in m:
-                segs = "".join(f"<i style='flex-grow:{x['by'][n]};background:{c}'></i>" for n, c in ((3, "#1F4FD8"), (2, "#93C5FD"), (1, "#CBD5E1"), (0, "#E5E7EB")) if x["by"][n])
-                bars += (f"<div class='ss-mix'><span>{e(x['label'])}</span><div class='ss-bar' style='width:{x['total'] / top * 100:.0f}%'>{segs}</div>"
-                         f"<span class='ss-num'>{x['total']}</span></div>")
-            st.markdown(bars + "<p class='ss-key'><i style='background:#1F4FD8'></i>Direct <i style='background:#93C5FD'></i>Context "
-                        "<i style='background:#CBD5E1'></i>Tangential</p>", unsafe_allow_html=True)
-        with st.container(border=True):
-            st.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
-            for n, r in enumerate(rs[:6]):
-                label = f"{fmt(r['date'])} · {(r['kind'] or ('scheduled' if r['run'] else 'Claude session')).split(',')[0]}"
-                if st.button(label, key=f"rr_{slug}_{n}", type="tertiary", width="stretch", icon=":material/description:"):
-                    _open(r, cfg, slug)
+
+
+SOURCE_KEYS = ("trials", "eu_trials", "pubmed", "preprints", "sec", "press", "news")
+
+
+def _profile_form(p, can_save):
+    """Edit the profile's settings in place; saved to profile.json (and offered as a download)."""
+    cfg, slug = p["cfg"], p["slug"]
+    with st.form(f"prof_{slug}", border=False):
+        name = st.text_input("Name", cfg.get("name", ""))
+        kws = st.text_area("Search keywords (one per line)", "\n".join(cfg.get("keywords", [])), height=160,
+                           help="Only your own keywords. Gene symbols, protein names, mechanisms, drug code names.")
+        context = st.text_area("Reader and scope", cfg.get("context", ""), height=110, placeholder=EX["context"])
+        c1, c2 = st.columns(2)
+        days = c1.number_input("Lookback (days)", 7, 400, int(cfg.get("days") or 60))
+        cadence = c2.number_input("Schedule every (days, 0 = off)", 0, 120, int(cfg.get("cadence_days") or 0))
+        c3, c4 = st.columns(2)
+        rtext = c3.text_input("Papers must mention", cfg.get("restrict", {}).get("text", ""), placeholder=EX["text"])
+        rcond = c4.text_input("Trials limited to", cfg.get("restrict", {}).get("condition", ""), placeholder=EX["condition"],
+                              help="Trials that name one of your keywords as their intervention are kept whatever their condition.")
+        srcs = st.multiselect("Databases", SOURCE_KEYS, [k for k in SOURCE_KEYS if k not in (cfg.get("skip_sources") or [])],
+                              format_func=lambda k: SRC_HOME[k][0])
+        saved = st.form_submit_button("Save profile", type="primary", width="stretch", disabled=not can_save)
+    new = dict(cfg, name=name.strip() or cfg.get("name", slug), keywords=split(kws), context=context.strip(), days=int(days),
+               restrict={k: v.strip() for k, v in (("text", rtext), ("condition", rcond)) if v.strip()})
+    new.pop("cadence_days", None)
+    new.pop("skip_sources", None)
+    if cadence:
+        new["cadence_days"] = int(cadence)
+    if len(srcs) < len(SOURCE_KEYS):
+        new["skip_sources"] = [k for k in SOURCE_KEYS if k not in srcs]
+    new.pop("slug", None)
+    text = json.dumps(new, indent=2, ensure_ascii=False)
+    if saved:
+        if not new["keywords"]:
+            st.error("Add at least one keyword.")
+        else:
+            (p["folder"] / "profile.json").write_text(text + "\n")
+            st.success("Saved. On a hosted app this copy is temporary: download profile.json and commit it to keep it.")
+            st.rerun()
+    if not can_save:
+        st.caption("This app can't save files. Download the edited profile and commit it to your repo.")
+    st.download_button("Download profile.json", text, f"{slug}.json", "application/json", width="stretch", key=f"pdl_{slug}")
+
+
+def _run_form(p, can_save, use_ai):
+    """Settings for one run; they don't change the profile. Each run saves the settings it used in run.json."""
+    cfg, slug = p["cfg"], p["slug"]
+    with st.form(f"run_{slug}", border=False):
+        days = st.number_input("Lookback (days)", 7, 400, int(cfg.get("days") or 60), key=f"rd_{slug}")
+        srcs = st.multiselect("Databases", SOURCE_KEYS, [k for k in SOURCE_KEYS if k not in (cfg.get("skip_sources") or [])],
+                              format_func=lambda k: SRC_HOME[k][0], key=f"rs_{slug}")
+        ai = st.toggle("AI screening and briefing", value=use_ai, disabled=not use_ai, key=f"ra_{slug}",
+                       help=None if use_ai else "Add an Anthropic API key in the sidebar to turn this on.")
+        go = st.form_submit_button("Run scan", type="primary", width="stretch",
+                                   disabled=st.session_state.runs >= MAX_RUNS_PER_SESSION or not srcs)
+    st.caption("These settings apply to this run only and are saved with its report."
+               + ("" if can_save else " The result is shown here but not saved."))
+    if not go:
+        return None
+    run_cfg = dict(cfg, slug=slug, days=int(days), skip_sources=[k for k in SOURCE_KEYS if k not in srcs])
+    return {"cfg": run_cfg, "days": int(days), "ai": ai}
 
 
 def _new_profile(root, can_save):

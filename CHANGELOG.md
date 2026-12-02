@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.4.0 (unreleased)
+
+For following a target area over time:
+- Key assets: one row per asset per development stage, so an asset with a phase 1/2 and a phase 3 trial is tracked as two programs, each with its lead trial and latest reported result (with n, endpoint, cohort and data cutoff). The profile overview shows the top 10 ranked from the most to the least advanced stage. Briefings made before 1.4 still show, with their "What happened" column as the latest update.
+- Master source list: every run adds its sources to `history/sources_master.md` (and `.json`), building one list from the baseline onwards. Each source keeps a stable M# ID, when it was first and last seen, and its latest score. `sourcesweep master <profile>` rebuilds it from saved reports; the overview has a download button.
+- Each run saves the profile and run settings it used (keywords, scope, lookback, databases, AI screening, engine version) in run.json.
+
+Web app:
+- Profile opens a form to edit the profile (name, keywords, scope, lookback, schedule, restrictions, databases) and save it.
+- Run now opens the settings for one run (lookback, databases, AI screening); they don't change the profile and are saved with the run.
+- Source mix and Recent runs sit above Key assets, which now spans the page.
+
+Search:
+- Drug codes match with or without a hyphen (SNV-4818 and SNV4818), and the databases are queried with both spellings.
+- With a trial condition set (e.g. "breast cancer"), trials that name one of your keywords as their intervention are kept whatever condition they list. Early programs often register as solid-tumour basket trials and were dropped before.
+
+Claude skill:
+- New step: for directly relevant congress headlines, fetch the press release or poster and record the figures with cohort, dose, cutoff and link.
+- Asset table follows the new per-program layout.
+
 ## 1.3.1 (2026-11-25)
 
 - Link check: DOI links (most preprints) are checked at doi.org without following the redirect, since preprint and publisher sites often block automated visits; SEC links use the "name email" User-Agent the SEC asks for. On the KLA year review this verified all 94 links that 1.3.0 could not check.

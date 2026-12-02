@@ -2,6 +2,7 @@
 
   sourcesweep run profiles/claudin-18-2 [--days 60] [--no-ai] [--no-track]
   sourcesweep due [--profiles profiles]      # run every profile whose cadence is up
+  sourcesweep master profiles/claudin-18-2   # rebuild history/sources_master.md from every saved report
   sourcesweep check | scan | show | render   # the low-level steps the Claude skill uses
 """
 import argparse
@@ -9,7 +10,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from . import pipeline, scanner
+from . import master, pipeline, scanner
 
 
 def _run_profile(path, days, use_ai, track, abstracts):
@@ -23,13 +24,15 @@ def _run_profile(path, days, use_ai, track, abstracts):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] not in ("run", "due"):
+    if not argv or argv[0] not in ("run", "due", "master"):
         return scanner.main(argv)
     ap = argparse.ArgumentParser(prog="sourcesweep")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="scan, screen, track changes and render one profile")
     r.add_argument("profile", help="profile folder (with profile.json) or a profile JSON file")
     r.add_argument("--days", type=int)
+    m = sub.add_parser("master", help="rebuild a profile's master source list from its saved reports")
+    m.add_argument("profile", help="profile folder")
     d = sub.add_parser("due", help="run every profile whose cadence_days have passed")
     d.add_argument("--profiles", default="profiles")
     for p in (r, d):
@@ -37,6 +40,10 @@ def main(argv=None):
         p.add_argument("--no-track", action="store_true", help="don't compare with or update the profile's history")
         p.add_argument("--no-abstracts", action="store_true", help="leave publisher abstracts out of report.html")
     a = ap.parse_args(argv)
+    if a.cmd == "master":
+        s = master.rebuild(a.profile)
+        print(f"{s['total']} sources in {Path(a.profile) / 'history' / master.MD_FILE}")
+        return
     if a.cmd == "run":
         _run_profile(a.profile, a.days, not a.no_ai, not a.no_track, not a.no_abstracts)
         return

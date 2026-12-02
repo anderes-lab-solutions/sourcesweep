@@ -111,6 +111,61 @@ def test_pipeline_run_offline(tmp_path, monkeypatch):
     assert s["total"] == 4 and s["ai"] is None
     for f in ("report.html", "briefing.md", "screening.json", "run.json"):
         assert (tmp_path / "out" / f).exists()
+    run = json.loads((tmp_path / "out" / "run.json").read_text())
+    assert run["profile"]["keywords"] == CFG["keywords"] and run["profile"]["days"] == 60
+    assert run["profile"]["ai_screening"] is False and run["master"] == {"added": 4, "total": 4}
+    assert "| M1 |" in (tmp_path / "hist" / "sources_master.md").read_text()
+
+
+def test_master_source_list_grows_across_runs(tmp_path):
+    from sourcesweep import master
+    first = write_pack(tmp_path / "r1")
+    scr = {i["sid"]: {"rel": 2, "note": "n"} for i in first}
+    assert master.update(tmp_path / "h", first, scr, "2026-11-01-baseline", "Test") == {"added": 4, "total": 4}
+    later = items()[:2] + [{"kind": "paper", "id": "222", "url": "https://pubmed.ncbi.nlm.nih.gov/222/", "title": "New TGT1 paper",
+                            "date": "2026 Nov", "venue": "J Test", "abstract": "TGT1."}]
+    later = write_pack(tmp_path / "r2", later)
+    assert master.update(tmp_path / "h", later, {i["sid"]: {"rel": 3} for i in later}, "2026-11-15", "Test") == {"added": 1, "total": 5}
+    assert master.update(tmp_path / "h", later, {i["sid"]: {"rel": 3} for i in later}, "2026-11-15", "Test")["added"] == 0
+    m = master.load(tmp_path / "h")
+    assert m["runs"] == ["2026-11-01-baseline", "2026-11-15"]
+    new = next(e for e in m["sources"].values() if e["title"] == "New TGT1 paper")
+    assert new["mid"] == "M5" and new["first_seen"] == "2026-11-15" and len(new["runs"]) == 1
+    md = (tmp_path / "h" / "sources_master.md").read_text()
+    assert md.index("New TGT1 paper") < md.index("Unrelated market news")  # newest additions first
+    # rebuilding from saved report folders gives the same list
+    prof = tmp_path / "prof"
+    for name, its, rel in (("2026-11-01-baseline", first, 2), ("2026-11-15", later, 3)):
+        d = prof / "reports" / name
+        d.mkdir(parents=True)
+        (d / "sources.json").write_text(json.dumps({"items": its, "generated_at": name}))
+        (d / "screening.json").write_text(json.dumps({i["sid"]: {"rel": rel} for i in its}))
+    assert master.rebuild(prof) == {"added": 1, "total": 5}
+
+
+def test_assets_ranked_by_stage_with_programs_apart():
+    from sourcesweep import overview
+    brief = """## Key assets & companies
+| Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
+|---|---|---|---|---|---|---|
+| ACM-1 | Acme | TGT1 inhibitor | Phase 1/2 | ACM-101 [S1] | ORR 30% (n=40) [S1] | 2026-11-01 · S1 |
+| ACM-1 | Acme | TGT1 inhibitor | Phase 3 | ACM-301 [S2] | No results reported yet [S2] | |
+| BX-9 | Bex | TGT1 degrader | Preclinical | Not stated | Tumour regression in mice [S3] | |
+| Oldmab | Big Pharma | TGT1 antibody | Approved | Not stated | Label expanded [S4] | |
+## Biology & biomarker signals
+"""
+    rows, n = overview.ranked_assets(brief, top=3)
+    assert n == 4 and [(r["asset"], r["stage"]) for r in rows] == [("Oldmab", "Approved"), ("ACM-1", "Phase 3"), ("ACM-1", "Phase 1/2")]
+    assert rows[1]["trial"] == "ACM-301" and rows[2]["result"] == "ORR 30% (n=40)"
+    old = "## Key assets & companies\n| Asset | Company | Mechanism | Stage | What happened | Last mention |\n|---|---|---|---|---|---|\n| Z | Co | x | Phase 2 | Started [S1] | |\n"
+    rows, _ = overview.ranked_assets(old)
+    assert rows[0]["result"] == "Started" and rows[0]["trial"] == ""
+    assert [overview.stage_rank(s) for s in ("Phase 1/2a", "Phase 2b", "sNDA accepted", "Phase III", "Not stated")] == [4, 3, 1, 2, 7]
+
+
+def test_skill_has_congress_figures_step():
+    text = (ROOT / "skill" / "sourcesweep" / "SKILL.md").read_text()
+    assert "Fetch congress and poster figures" in text and "Latest result" in text
 
 
 def test_due_profiles(tmp_path):
@@ -246,11 +301,22 @@ def test_link_check(tmp_path, monkeypatch):
 
 
 def test_excerpt_keeps_keyword_sentences_and_conclusions():
-    abstract = ("BACKGROUND: Ovarian cancer outcomes vary. " + "Filler sentence about methods. " * 60 +
-                "\nRESULTS: KELIM was prognostic. CCNE1 amplifications, seen in 20% of patients, were linked to moderate chemo sensitivity."
-                "\nCONCLUSION: HRD status and KELIM are independent biomarkers.")
-    ex = screen.excerpt(abstract, ["CCNE1"], chars=600)
-    assert "CCNE1 amplifications" in ex and "CONCLUSION" in ex and "Filler" not in ex
+    abstract = ("BACKGROUND: Outcomes in solid tumours vary. " + "Filler sentence about methods. " * 60 +
+                "\nRESULTS: Marker A was prognostic. TGT1 amplifications, seen in 20% of patients, were linked to treatment response."
+                "\nCONCLUSION: Marker A and marker B are independent biomarkers.")
+    ex = screen.excerpt(abstract, ["TGT1"], chars=600)
+    assert "TGT1 amplifications" in ex and "CONCLUSION" in ex and "Filler" not in ex
+
+
+def test_drug_code_spellings():
+    assert scanner.variants("SNV-4818") == ["SNV-4818", "SNV4818"]
+    assert scanner.variants("SNV4818") == ["SNV4818", "SNV-4818"]
+    assert scanner.variants("PIK3CA mutation") == ["PIK3CA mutation"]
+    assert scanner.search_terms(["GDC-0077", "gdc0077", "KRAS"]) == ["GDC-0077", "GDC0077", "KRAS"]
+    cfg = dict(CFG, keywords=["SNV4818", "TGT1"])
+    it = {"kind": "sec", "title": "Update on SNV-4818", "abstract": "", "url": "u"}
+    assert scanner.matched(cfg, it) == ["SNV4818"]
+    assert not scanner.matched(dict(CFG, keywords=["SNV4818"]), {"kind": "news", "title": "SNV48180 note", "url": "u"})
 
 
 def test_commentary_linked_to_primary(tmp_path):

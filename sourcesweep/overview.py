@@ -139,3 +139,42 @@ def mix(items, scr):
             by = {n: sum(1 for i in rs if scr.get(i["sid"], {}).get("rel", 0) == n) for n in (3, 2, 1, 0)}
             out.append({"kind": k, "label": label, "total": len(rs), "by": by})
     return out
+
+
+_STAGES = [  # (rank, pattern), checked in order; lower rank = more advanced
+    (0, r"approv|marketed|launched|commerciali[sz]ed"),
+    (1, r"\bfiled\b|\bfiling\b|\bs?nda\b|\bs?bla\b|\bmaa\b|submitted|under review|priority review"),
+    (2.5, r"(phase|ph\.?)\s*(2\s*/\s*3|ii\s*/\s*iii)\b"),
+    (2, r"(phase|ph\.?)\s*(3|iii)\b|pivotal|registrational"),
+    (4, r"(phase|ph\.?)\s*(1[ab]?\s*/\s*2[ab]?|i\s*/\s*ii)\b"),
+    (3, r"(phase|ph\.?)\s*(2[ab]?|ii)\b"),
+    (5, r"(phase|ph\.?)\s*(1[ab]?|i)\b|first[- ]in[- ]human"),
+    (6, r"preclinical|ind[- ]enabling|discovery"),
+]
+
+
+def stage_rank(stage):
+    """Where a stage text sits from most advanced (0, approved) to least (7, not stated)."""
+    s = (stage or "").lower()
+    for rank, pat in _STAGES:
+        if re.search(pat, s):
+            return rank
+    return 7
+
+
+def ranked_assets(brief, top=10):
+    """Key assets rows as dicts, most advanced stage first (ties keep the briefing's order), and the total count.
+
+    Works with both table layouts: Lead trial / Latest result (1.4+) and the older What happened column.
+    """
+    head, body = assets_table(brief)
+    if not body:
+        return [], 0
+    col = {h.lower(): n for n, h in enumerate(head)}
+    get = lambda r, *names: next((r[col[n]] for n in names if n in col and col[n] < len(r) and r[col[n]]), "")
+    rows = [{"asset": get(r, "asset"), "company": get(r, "company"), "mechanism": get(r, "mechanism"),
+             "stage": get(r, "stage"), "trial": get(r, "lead trial", "trial"),
+             "result": get(r, "latest result", "what happened"), "last": get(r, "last mention")} for r in body]
+    rows = [r for r in rows if r["asset"]]
+    ordered = sorted(enumerate(rows), key=lambda x: (stage_rank(x[1]["stage"]), x[0]))
+    return [r for _, r in ordered][:top], len(rows)

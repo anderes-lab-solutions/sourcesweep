@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.3.1"
+__version__ = "1.4.0"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -127,6 +127,35 @@ def normalize_keywords(cfg):
     return out
 
 
+_CODE = re.compile(r"^([A-Za-z]{1,8})-?(\d{2,6}[A-Za-z]?)$")
+
+
+def variants(term):
+    """Drug-code spellings with and without the hyphen: SNV-4818 <-> SNV4818. Other terms are left alone."""
+    m = _CODE.match(term.strip())
+    if not m:
+        return [term]
+    a, b = m.groups()
+    return [term] + [v for v in (f"{a}-{b}", f"{a}{b}") if v.lower() != term.strip().lower()]
+
+
+def search_terms(keywords):
+    """The profile's keywords plus the other spelling of any drug code, for the database queries."""
+    out = []
+    for k in keywords:
+        for v in variants(k):
+            if v.lower() not in {x.lower() for x in out}:
+                out.append(v)
+    return out
+
+
+def kw_pattern(term):
+    """Regex for a keyword that ignores a hyphen or space between a code's letters and digits."""
+    m = _CODE.match(term.strip())
+    body = re.escape(m.group(1)) + r"[-\s]?" + re.escape(m.group(2)) if m else re.escape(term)
+    return r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])"
+
+
 def q(t):
     return f'"{t}"' if re.search(r"[\s\-/+]", t) else t
 
@@ -146,8 +175,13 @@ def trials(cfg, start):
     kw = cfg["keywords"]
     queries = [{"query.term": " OR ".join(q(x) for x in kw[i:i + 5]), **({"query.cond": cond} if cond else {})}
                for i in range(0, len(kw), 5)]
+    if cond:
+        # A trial that names a keyword as its intervention is kept whatever its condition field says: early programs
+        # often register as solid-tumour basket trials, and the condition filter would drop them.
+        queries += [{"query.intr": " OR ".join(q(x) for x in kw[i:i + 5]), "_intr": True} for i in range(0, len(kw), 5)]
     out = {}
     for params in queries:
+        intr_only = params.pop("_intr", False)
         token = None
         while True:
             p = {**params, "pageSize": 100, "format": "json", **({"pageToken": token} if token else {})}
@@ -157,6 +191,9 @@ def trials(cfg, start):
                 st, ident, des = ps.get("statusModule", {}), ps.get("identificationModule", {}), ps.get("designModule", {})
                 nct, updated = ident.get("nctId"), st.get("lastUpdatePostDateStruct", {}).get("date", "")
                 if not nct or not (st.get("overallStatus") in ACTIVE or updated >= start):
+                    continue
+                names = [i.get("name", "") for i in ps.get("armsInterventionsModule", {}).get("interventions", []) or []]
+                if intr_only and (nct in out or not any(re.search(kw_pattern(k), n, re.I) for k in kw for n in names)):
                     continue
                 out[nct] = {
                     "kind": "trial", "id": nct, "url": f"https://clinicaltrials.gov/study/{nct}",
@@ -387,7 +424,7 @@ def news_key(title):
 
 def matched(cfg, item):
     text = " ".join([item["title"], item.get("abstract", "")] + item.get("conditions", []) + item.get("interventions", []))
-    hit = lambda t: re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", text, re.I)
+    hit = lambda t: re.search(kw_pattern(t), text, re.I)
     return [t for t in cfg["keywords"] if hit(t)]
 
 
@@ -1036,10 +1073,11 @@ def scan(cfg, days, out, log=None):
         raise ValueError("config has no keywords")
     end = date.today().isoformat(); start = (date.today() - timedelta(days=days)).isoformat()
     items, status = [], {}
-    sources = {"trials": lambda: trials(cfg, start), "eu_trials": lambda: eu_trials(cfg, start),
-               "pubmed": lambda: pubmed(cfg, days), "preprints": lambda: preprints(cfg, start, end),
-               "sec": lambda: sec_filings(cfg, start, end), "press": lambda: trade_press(cfg, days),
-               "news": lambda: news(cfg, days)}
+    qcfg = dict(cfg, keywords=search_terms(cfg["keywords"]))  # queries also try the other spelling of drug codes
+    sources = {"trials": lambda: trials(qcfg, start), "eu_trials": lambda: eu_trials(qcfg, start),
+               "pubmed": lambda: pubmed(qcfg, days), "preprints": lambda: preprints(qcfg, start, end),
+               "sec": lambda: sec_filings(qcfg, start, end), "press": lambda: trade_press(qcfg, days),
+               "news": lambda: news(qcfg, days)}
     skip = set(cfg.get("skip_sources") or [])
     for name, fn in sources.items():
         if name in skip:

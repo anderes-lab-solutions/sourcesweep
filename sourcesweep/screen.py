@@ -192,6 +192,19 @@ def _strip_unknown_cites(text, known):
     return re.sub(r"\[((?:S\d+\s*,?\s*)+)\]", fix, text)
 
 
+ASSET_TABLE = """A table with this header, at most 20 rows. Leave "Last mention" empty: it is filled in automatically.
+| Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
+|---|---|---|---|---|---|---|
+- One row per asset per development stage: an asset with a phase 1/2 trial and a phase 3 trial gets two rows, each
+  with its own stage and trial. Order rows from the most to the least advanced stage.
+- Stage, as the sources state it: Approved, Filed, Phase 3, Phase 2/3, Phase 2, Phase 1/2, Phase 1, Preclinical, or
+  Not stated.
+- Lead trial: the trial's name and/or registry ID for that stage, or "Not stated".
+- Latest result: the most recent reported result for that trial, with its qualifiers (n, endpoint, cohort, data
+  cutoff, interim or final). If none is reported, the latest development for that program (start, approval, filing,
+  deal) and "no results reported yet"."""
+
+
 WRITING_RULES = """Rules, all of them:
 - Use ONLY the sources below. Cite every claim with source IDs like [S3] or [S3, S8]. Never add facts, numbers,
   dates or names that are not in the sources. If the evidence on a point is thin, say so.
@@ -237,9 +250,7 @@ Reply in markdown with exactly these three sections and nothing else:
 2-3 short paragraphs, at most 300 words in total.
 
 ## Key assets & companies
-A table with this header, one row per asset or company, at most 20 rows. Leave "Last mention" empty: it is filled in automatically.
-| Asset | Company | Mechanism | Stage | What happened | Last mention |
-|---|---|---|---|---|---|
+{ASSET_TABLE}
 
 ## Biology & biomarker signals
 3-6 bullets on the science in the sources (mechanism, patient selection, resistance, safety), each with its qualifiers.

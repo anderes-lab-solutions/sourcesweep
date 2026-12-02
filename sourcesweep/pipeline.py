@@ -4,7 +4,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from . import scanner, screen, track
+from . import __version__, master, scanner, screen, track
 
 
 def load_profile(path):
@@ -42,9 +42,10 @@ def run(cfg, out, days=None, use_ai=True, history_dir=None, progress=print, hub=
     if history_dir and ai:
         save_cache(cfg, history_dir, items, scr)
 
-    changes_md, change_summary = "", None
+    changes_md, change_summary, added = "", None, None
     if history_dir:
         changes_md, change_summary = track.compare(items, history_dir, date.today().isoformat())
+        added = master.update(history_dir, items, scr, out.name, cfg.get("name", ""))
 
     story, skipped = "", False
     if ai:
@@ -67,9 +68,19 @@ def run(cfg, out, days=None, use_ai=True, history_dir=None, progress=print, hub=
                    context=sum(1 for v in scr.values() if v["rel"] == 2),
                    ai=usage.as_dict() if usage.calls else None, changes=change_summary,
                    screening_reused=len(hits), briefing_skipped=skipped, citation_check=usage.check,
-                   ran_at=data.get("generated_at"))
+                   ran_at=data.get("generated_at"), master=added, profile=settings(cfg, days, ai))
     (out / "run.json").write_text(json.dumps(summary, indent=1))
     return summary
+
+
+PROFILE_FIELDS = ("name", "keywords", "context", "restrict", "days", "cadence_days", "skip_sources")
+
+
+def settings(cfg, days, ai):
+    """The profile and run settings a run used, saved in its run.json so every report says how it was made."""
+    p = {k: cfg[k] for k in PROFILE_FIELDS if cfg.get(k) not in (None, "", [], {})}
+    p["days"] = days
+    return dict(p, ai_screening=bool(ai), engine=__version__)
 
 
 # ------------------------------------------------------------------ screening cache
