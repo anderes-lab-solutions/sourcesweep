@@ -2,6 +2,8 @@
 
 ## 1.4.1 (unreleased)
 
+- With a trial condition set, trials found only by naming a keyword as their intervention are kept when their conditions are a basket (advanced solid tumours, PIK3CA-mutated cancers) or include the profile's condition, and dropped when they name another disease (prostate cancer, vascular malformations, healthy volunteers).
+
 - Profile overview lists every asset in the briefing, not just the top 10, still most advanced stage first. Each row shows its latest result and its most recent source as a source ID (S#) that opens the source; hover shows the title and master list ID.
 - Key assets table downloads as CSV with each row's most recent source title, link and master list ID.
 - Briefings include a row for every asset the relevant sources name in scope (up to 40, previously 20).

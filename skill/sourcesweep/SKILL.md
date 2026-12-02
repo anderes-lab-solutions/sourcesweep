@@ -379,6 +379,29 @@ def kw_pattern(term):
     return r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])"
 
 
+_GENERIC = re.compile(r"\b(advanced|metastatic|locally|recurrent|refractory|relapsed|unresectable|solid|tumou?rs?|cancers?|neoplasms?|"
+                      r"neoplasias?|malignan\w*|carcinomas?|adult|participants?|patients?|with|or|and|in|other|selected|unspecified|"
+                      r"mutated|mutant|mutations?|altered|alterations?|positive|harbou?ring|genetic|changes?|precision|medicine)\b", re.I)
+
+
+def basket_or_in_scope(conditions, cond, keywords):
+    """For a trial found by its intervention alone: keep it if a condition names the profile's condition (its first
+    word, e.g. "breast") or every condition is generic (advanced solid tumours, PIK3CA-mutated cancers), not another
+    disease such as prostate cancer or vascular malformations."""
+    first = (cond or "").split()[0].lower() if cond else ""
+    if first and any(first in c.lower() for c in conditions):
+        return True
+    if not conditions:
+        return False
+    for c in conditions:
+        rest = _GENERIC.sub(" ", c)
+        for k in keywords:
+            rest = re.sub(kw_pattern(k), " ", rest, flags=re.I)
+        if re.sub(r"[\W_]+", "", rest):
+            return False
+    return True
+
+
 def q(t):
     return f'"{t}"' if re.search(r"[\s\-/+]", t) else t
 
@@ -416,7 +439,9 @@ def trials(cfg, start):
                 if not nct or not (st.get("overallStatus") in ACTIVE or updated >= start):
                     continue
                 names = [i.get("name", "") for i in ps.get("armsInterventionsModule", {}).get("interventions", []) or []]
-                if intr_only and (nct in out or not any(re.search(kw_pattern(k), n, re.I) for k in kw for n in names)):
+                conds = ps.get("conditionsModule", {}).get("conditions", []) or []
+                if intr_only and (nct in out or not any(re.search(kw_pattern(k), n, re.I) for k in kw for n in names)
+                                  or not basket_or_in_scope(conds, cond, kw)):
                     continue
                 out[nct] = {
                     "kind": "trial", "id": nct, "url": f"https://clinicaltrials.gov/study/{nct}",

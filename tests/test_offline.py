@@ -309,6 +309,16 @@ def test_excerpt_keeps_keyword_sentences_and_conclusions():
     assert "TGT1 amplifications" in ex and "CONCLUSION" in ex and "Filler" not in ex
 
 
+def test_intervention_trials_kept_only_for_baskets_or_scope():
+    kw = ["SNV4818", "PIK3CA"]
+    assert scanner.basket_or_in_scope(["Advanced Solid Tumors"], "breast cancer", kw)
+    assert scanner.basket_or_in_scope(["Locally Advanced or Metastatic Solid Tumors With PIK3CA-mutated"], "breast cancer", kw)
+    assert scanner.basket_or_in_scope(["HR+ Breast Cancer", "Solid tumor"], "breast cancer", kw)
+    assert not scanner.basket_or_in_scope(["Metastatic Castration-resistant Prostate Cancer"], "breast cancer", kw)
+    assert not scanner.basket_or_in_scope(["PIK3CA-Related Overgrowth Spectrum (PROS)"], "breast cancer", kw)
+    assert not scanner.basket_or_in_scope(["Healthy Participants"], "breast cancer", kw)
+
+
 def test_drug_code_spellings():
     assert scanner.variants("SNV-4818") == ["SNV-4818", "SNV4818"]
     assert scanner.variants("SNV4818") == ["SNV4818", "SNV-4818"]
