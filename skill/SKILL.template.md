@@ -187,8 +187,8 @@ Source status: <any failures>
 (all 3s, then 2s; then one line: "<k> tangential/off-topic sources: S.., S..")
 ```
 
-Key assets & companies is a table, at most 20 rows, with every source for that row cited in it:
-- One row per asset per development stage: an asset with a phase 1/2 trial and a phase 3 trial gets two rows, each with its own stage and trial. Order rows from the most to the least advanced stage (the app shows the top 10).
+Key assets & companies is a table with a row for every asset the relevant sources name in scope (at most 40 rows), with every source for that row cited in it:
+- One row per asset per development stage: an asset with a phase 1/2 trial and a phase 3 trial gets two rows, each with its own stage and trial. Order rows from the most to the least advanced stage.
 - **Stage**, as the sources state it: Approved, Filed, Phase 3, Phase 2/3, Phase 2, Phase 1/2, Phase 1, Preclinical or Not stated.
 - **Lead trial**: the trial's name and/or registry ID for that stage, or "Not stated".
 - **Latest result**: the most recent reported result for that trial, with its qualifiers (n, endpoint, cohort, data cutoff, interim or final). If none is reported, the latest development for the program (start, approval, filing, deal) and "no results reported yet".

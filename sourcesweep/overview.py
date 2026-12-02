@@ -108,8 +108,8 @@ def _fmt(v):
     return s.replace("_", " ").lower() if s.isupper() else s
 
 
-def assets_table(brief):
-    """The Key assets & companies table from a briefing: (header, rows), citations stripped."""
+def assets_table(brief, keep_cites=False):
+    """The Key assets & companies table from a briefing: (header, rows), citations stripped unless keep_cites."""
     lines = brief.splitlines()
     try:
         start = next(n for n, l in enumerate(lines) if re.match(r"^#{2,3}\s+key assets", l.strip(), re.I))
@@ -126,7 +126,7 @@ def assets_table(brief):
                 rows.append(cells)
     if not rows:
         return [], []
-    clean = lambda c: re.sub(r"\s*\[(?:S\d+\s*,?\s*)+\]", "", c).strip()
+    clean = (lambda c: c.strip()) if keep_cites else (lambda c: re.sub(r"\s*\[(?:S\d+\s*,?\s*)+\]", "", c).strip())
     return [clean(c) for c in rows[0]], [[clean(c) for c in r] for r in rows[1:]]
 
 
@@ -162,19 +162,25 @@ def stage_rank(stage):
     return 7
 
 
-def ranked_assets(brief, top=10):
+def ranked_assets(brief, top=None):
     """Key assets rows as dicts, most advanced stage first (ties keep the briefing's order), and the total count.
 
     Works with both table layouts: Lead trial / Latest result (1.4+) and the older What happened column.
+    "last_sid" is the source ID in the Last mention cell: the newest source the row cites.
     """
     head, body = assets_table(brief)
     if not body:
         return [], 0
+    _, raw = assets_table(brief, keep_cites=True)
+    lm = next((n for n, h in enumerate(head) if h.lower() == "last mention"), None)
+    sids = [(re.findall(r"S\d+", r[lm]) or [""])[0] if lm is not None and lm < len(r) else "" for r in raw]
     col = {h.lower(): n for n, h in enumerate(head)}
     get = lambda r, *names: next((r[col[n]] for n in names if n in col and col[n] < len(r) and r[col[n]]), "")
     rows = [{"asset": get(r, "asset"), "company": get(r, "company"), "mechanism": get(r, "mechanism"),
              "stage": get(r, "stage"), "trial": get(r, "lead trial", "trial"),
-             "result": get(r, "latest result", "what happened"), "last": get(r, "last mention")} for r in body]
+             "result": get(r, "latest result", "what happened"), "last": get(r, "last mention"), "last_sid": sid}
+            for r, sid in zip(body, sids)]
     rows = [r for r in rows if r["asset"]]
     ordered = sorted(enumerate(rows), key=lambda x: (stage_rank(x[1]["stage"]), x[0]))
-    return [r for _, r in ordered][:top], len(rows)
+    rows = [r for _, r in ordered]
+    return (rows[:top] if top else rows), len(rows)

@@ -7,7 +7,7 @@ authors:
   - family-names: "Anderes"
     given-names: "Tegan"
     affiliation: "Anderes Lab Solutions"
-version: "1.4.0"
+version: "1.4.1"
 date-released: "2026-12-02"
 license: AGPL-3.0-only
 repository-code: "https://github.com/anderes-lab-solutions/sourcesweep"

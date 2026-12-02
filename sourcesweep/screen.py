@@ -192,7 +192,8 @@ def _strip_unknown_cites(text, known):
     return re.sub(r"\[((?:S\d+\s*,?\s*)+)\]", fix, text)
 
 
-ASSET_TABLE = """A table with this header, at most 20 rows. Leave "Last mention" empty: it is filled in automatically.
+ASSET_TABLE = """A table with this header: a row for every asset the relevant sources name in scope, at most 40 rows.
+Leave "Last mention" empty: it is filled in automatically.
 | Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
 |---|---|---|---|---|---|---|
 - One row per asset per development stage: an asset with a phase 1/2 trial and a phase 3 trial gets two rows, each

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (unreleased)
+
+- Profile overview lists every asset in the briefing, not just the top 10, still most advanced stage first. Each row shows its latest result and its most recent source, with the source's title linked.
+- Briefings include a row for every asset the relevant sources name in scope (up to 40, previously 20).
+
 ## 1.4.0 (2026-12-02)
 
 For following a target area over time:

@@ -156,7 +156,8 @@ def test_assets_ranked_by_stage_with_programs_apart():
 """
     rows, n = overview.ranked_assets(brief, top=3)
     assert n == 4 and [(r["asset"], r["stage"]) for r in rows] == [("Oldmab", "Approved"), ("ACM-1", "Phase 3"), ("ACM-1", "Phase 1/2")]
-    assert rows[1]["trial"] == "ACM-301" and rows[2]["result"] == "ORR 30% (n=40)"
+    assert rows[1]["trial"] == "ACM-301" and rows[2]["result"] == "ORR 30% (n=40)" and rows[2]["last_sid"] == "S1"
+    assert len(overview.ranked_assets(brief)[0]) == 4
     old = "## Key assets & companies\n| Asset | Company | Mechanism | Stage | What happened | Last mention |\n|---|---|---|---|---|---|\n| Z | Co | x | Phase 2 | Started [S1] | |\n"
     rows, _ = overview.ranked_assets(old)
     assert rows[0]["result"] == "Started" and rows[0]["trial"] == ""

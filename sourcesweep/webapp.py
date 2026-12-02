@@ -404,24 +404,28 @@ def _overview(p, can_save, use_ai):
                 _open(r, cfg, slug)
 
     with st.container(border=True):
-        assets, n_assets = overview.ranked_assets(brief, top=10)
-        st.markdown("<h3 class='ss-h3'>Key assets <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
+        assets, n_assets = overview.ranked_assets(brief)
+        st.markdown(f"<h3 class='ss-h3'>Key assets{f' ({n_assets})' if n_assets else ''} <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
                     "most advanced stage first; an asset in two stages has a row for each</span></h3>", unsafe_allow_html=True)
         if assets:
+            by_sid = {i["sid"]: i for i in items}
             show_trial = any(r["trial"] for r in assets)  # briefings made before 1.4 have no trial column
             trs = ""
             for r in assets:
                 co = f"<div class='ss-note'>{e(r['company'])}</div>" if r["company"] else ""
                 stage = _pill(r["stage"], _stage_colors(r["stage"])) if r["stage"] else ""
                 trial = f"<td>{e(r['trial'])}</td>" if show_trial else ""
+                src = by_sid.get(r["last_sid"])
+                last = e(r["last"])
+                if src:
+                    last = (f"<span class='ss-nw'>{e(r['last'])} · {e(src['sid'])}</span><div class='ss-note'>"
+                            f"<a href='{e(src['url'])}' target='_blank'>{e(src['title'][:90])}{'…' if len(src['title']) > 90 else ''}</a></div>")
                 trs += (f"<tr><td><b>{e(r['asset'])}</b>{co}</td><td>{stage}</td>{trial}"
-                        f"<td>{e(r['result'])}</td><td class='ss-nw'>{e(r['last'])}</td></tr>")
+                        f"<td>{e(r['result'])}</td><td style='min-width:180px'>{last}</td></tr>")
             ths = "".join(f"<th>{h_}</th>" for h_ in ("Asset", "Stage") + (("Lead trial",) if show_trial else ())
-                          + ("Latest result" if show_trial else "Latest update", "Last mention"))
+                          + ("Latest result" if show_trial else "Latest update", "Most recent source"))
             st.markdown(f"<div class='ss-scroll'><table class='ss-table'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
                         unsafe_allow_html=True)
-            if n_assets > len(assets):
-                st.markdown(f"<p class='ss-muted'>Top {len(assets)} of {n_assets} by stage; all of them are in the full report.</p>", unsafe_allow_html=True)
         else:
             st.markdown("<p class='ss-muted'>No key assets table in the latest briefing (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
 
