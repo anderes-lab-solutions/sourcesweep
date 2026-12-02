@@ -164,6 +164,40 @@ def test_assets_ranked_by_stage_with_programs_apart():
     assert [overview.stage_rank(s) for s in ("Phase 1/2a", "Phase 2b", "sNDA accepted", "Phase III", "Not stated")] == [4, 3, 1, 2, 7]
 
 
+def test_master_asset_table_carries_forward(tmp_path):
+    from sourcesweep import master
+    h = tmp_path / "h"
+    first = write_pack(tmp_path / "r1")
+    master.update(h, first, {i["sid"]: {"rel": 2} for i in first}, "base", "Test")
+    b1 = """## Key assets & companies
+| Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
+|---|---|---|---|---|---|---|
+| ACM-1 | Acme | TGT1 inhibitor [S1] | Phase 1 [S1] | NCT00000001 [S1] | ORR 30% (n=40) [S3] | |
+| Oldmab | Big Pharma | TGT1 antibody [S3] | Approved [S3] | Not stated | Label expanded [S3] | |
+## Biology
+"""
+    assert master.update_assets(h, b1, first, "base") == {"added": 2, "updated": 0, "total": 2}
+    later = items()[:2] + [{"kind": "paper", "id": "333", "url": "https://pubmed.ncbi.nlm.nih.gov/333/", "title": "BX-9 preclinical",
+                            "date": "2026 Dec", "venue": "J Test", "abstract": "TGT1 degrader BX-9."}]
+    later = write_pack(tmp_path / "r2", later)
+    master.update(h, later, {i["sid"]: {"rel": 2} for i in later}, "scan2", "Test")
+    b2 = """## Key assets & companies
+| Asset | Company | Mechanism | Stage | Lead trial | Latest result | Last mention |
+|---|---|---|---|---|---|---|
+| ACM-1 | Acme | TGT1 inhibitor [S1] | Phase 1 [S1] | NCT00000001 [S1] | No new results in this window [S1] | |
+| BX-9 | Bex | TGT1 degrader [S3] | Preclinical [S3] | Not stated | Tumour regression in mice [S3] | |
+## Biology
+"""
+    assert master.update_assets(h, b2, later, "scan2") == {"added": 1, "updated": 1, "total": 3}
+    m = master.load_assets(h)
+    rows = {r["asset"]: r for r in m["rows"]}
+    assert rows["ACM-1"]["result"].startswith("ORR 30% (n=40)") and rows["ACM-1"]["last_updated"] == "scan2"  # carried forward
+    assert rows["Oldmab"]["last_updated"] == "base" and rows["BX-9"]["new_in"] == "scan2"
+    assert "[M" in rows["BX-9"]["result"] and "[S" not in rows["BX-9"]["result"]
+    assert [r["asset"] for r in master.ranked(m)] == ["Oldmab", "ACM-1", "BX-9"]
+    assert "| A3 | BX-9 |" in (h / "assets_master.md").read_text()
+
+
 def test_skill_has_congress_figures_step():
     text = (ROOT / "skill" / "sourcesweep" / "SKILL.md").read_text()
     assert "Fetch congress and poster figures" in text and "Latest result" in text

@@ -8,6 +8,16 @@
 - Key assets table downloads as CSV with each row's most recent source title, link and master list ID.
 - Briefings include a row for every asset the relevant sources name in scope (up to 40, previously 20).
 
+Master asset table:
+- Each profile keeps one asset table across runs in `history/assets_master.md` (and `.json`): one row per asset per stage, ranked from the most to the least advanced, with stable A# IDs that cite the master source list (M#).
+- Each run adds its new programs and updates the ones it reports on. A row keeps its latest result and source from earlier runs when a routine scan has nothing new on it, and a stage never moves backwards because a run didn't mention it.
+- The overview shows the master table with a "New assets from this scan" note and a New tag on rows first seen in the latest run. Most recent source shows as date and M# chip.
+- The briefing step is given the current master table, so it reuses the same asset and trial names.
+- `sourcesweep master <profile>` rebuilds both master lists from saved reports.
+
+Web app:
+- The master source list moved off the overview into its own Source list tab, with type, relevance and text filters and a download.
+
 ## 1.4.0 (2026-12-02)
 
 For following a target area over time:

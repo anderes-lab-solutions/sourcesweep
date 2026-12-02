@@ -6,13 +6,23 @@ stable master ID (M1, M2, ...) and the run folders and run IDs (S#) it appeared 
 
     history/sources_master.json   machine-readable
     history/sources_master.md     the same list as a table, newest additions first
+
+The master asset table works the same way for the briefing's Key assets rows (one per asset per program):
+
+    history/assets_master.json / .md   every program any run has reported, ranked by stage, citing M# IDs
+
+A routine scan updates the programs it reports and adds new ones (marked as new in that run). A program it doesn't
+mention keeps its last row, so facts from earlier runs (an approval, a final result) are carried forward with their
+original sources. A row whose latest result only says there is nothing new keeps its earlier result.
 """
 import json
+import re
 from pathlib import Path
 
 from .track import _key
 
 JSON_FILE, MD_FILE = "sources_master.json", "sources_master.md"
+ASSETS_JSON, ASSETS_MD = "assets_master.json", "assets_master.md"
 KIND = {"trial": "US trial", "eu_trial": "EU trial", "paper": "Paper", "preprint": "Preprint", "sec": "SEC filing",
         "press": "Trade press", "news": "News"}
 REL = {3: "direct", 2: "context", 1: "tangential", 0: "off-topic"}
@@ -56,7 +66,7 @@ def rebuild(profile_folder):
     """Start the master list again from every saved report of a profile, oldest first."""
     folder = Path(profile_folder)
     hist = folder / "history"
-    for f in (JSON_FILE, MD_FILE):
+    for f in (JSON_FILE, MD_FILE, ASSETS_JSON, ASSETS_MD):
         (hist / f).unlink(missing_ok=True)
     name = ""
     try:
@@ -79,6 +89,8 @@ def rebuild(profile_folder):
         except (OSError, ValueError):
             scr = {}
         out = update(hist, src.get("items", []), scr, d.name, name)
+        if (d / "briefing.md").exists():
+            update_assets(hist, (d / "briefing.md").read_text(), src.get("items", []), d.name)
     return out
 
 
@@ -99,4 +111,146 @@ def markdown(m):
         title = f"[{cell(e['title'])[:160]}]({e['url']})" if e.get("url") else cell(e["title"])[:160]
         lines.append(f"| {e['mid']} | {KIND.get(e['kind'], e['kind'])} | {cell(e.get('date'))} | {REL.get(e.get('rel'), '')} | "
                      f"{title}{' (link broken)' if e.get('link') == 'broken' else ''} | {cell(e.get('note'))} | {e['first_seen']} | {e['last_seen']} |")
+    return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ master asset table
+
+_NOTHING_NEW = re.compile(r"^\s*no (new )?(results?|data)( reported)?( yet)?( in this (window|pack|scan))?\s*\.?\s*$", re.I)
+_TRIAL_ID = re.compile(r"\bNCT\d{8}\b|\b[A-Z][A-Za-z]{2,}[A-Za-z0-9]*-\d{1,3}\b")
+_CITE = re.compile(r"\s*\[(?:[SM]\d+\s*,?\s*)+\]")
+FIELDS = ("asset", "company", "mechanism", "stage", "trial", "result")
+
+
+def load_assets(history_dir):
+    try:
+        return json.loads((Path(history_dir) / ASSETS_JSON).read_text())
+    except (OSError, ValueError):
+        return {"next": 1, "runs": [], "rows": []}
+
+
+def _plain(t):
+    return _CITE.sub("", t or "").strip()
+
+
+def _base(asset):
+    return re.sub(r"\s*\(.*?\)", "", asset or "").strip().lower()
+
+
+def _ids(trial):
+    return set(_TRIAL_ID.findall(_plain(trial)))
+
+
+def _match(rows, new, run_rows=()):
+    """The master row for the same program: same asset and trial text, else same asset and a shared trial ID with
+    the same stage, else same asset and stage when neither names a trial, else the asset's only row when the run
+    also has only one row for it (the same program, reworded or moved to a later stage)."""
+    from .overview import stage_rank
+    same = [r for r in rows if _base(r["asset"]) == _base(new["asset"])]
+    for r in same:
+        if _plain(r["trial"]).lower() == _plain(new["trial"]).lower() and _plain(new["trial"]):
+            return r
+    ids = _ids(new["trial"])
+    for r in same:
+        if ids and ids & _ids(r["trial"]) and stage_rank(_plain(r["stage"])) == stage_rank(_plain(new["stage"])):
+            return r
+    for r in same:
+        if ids and ids & _ids(r["trial"]) and len([x for x in same if ids & _ids(x["trial"])]) == 1:
+            return r
+    for r in same:
+        if not ids and not _ids(r["trial"]) and stage_rank(_plain(r["stage"])) == stage_rank(_plain(new["stage"])):
+            return r
+    rank = stage_rank(_plain(new["stage"]))
+    same_rank = [r for r in same if stage_rank(_plain(r["stage"])) == rank]
+    in_run = [x for x in run_rows if _base(x["asset"]) == _base(new["asset"])]
+    if len(same_rank) == 1 and len([x for x in in_run if stage_rank(_plain(x["stage"])) == rank]) == 1:
+        return same_rank[0]
+    if len(same) == 1 and len(in_run) == 1:
+        return same[0]
+    return None
+
+
+def update_assets(history_dir, brief, items, run_name):
+    """Merge one run's Key assets table into the master asset table. Citations are rewritten from the run's S# to
+    master M# (the run's sources must already be in the master source list). Returns {"added", "updated", "total"}."""
+    from .overview import assets_table
+    history_dir = Path(history_dir)
+    head, raw = assets_table(brief, keep_cites=True)
+    m = load_assets(history_dir)
+    if not raw:
+        return {"added": 0, "updated": 0, "total": len(m["rows"])}
+    src = load(history_dir)["sources"]
+    mid = {i["sid"]: (src.get(_key(i)) or {}).get("mid") for i in items}
+    to_m = lambda t: re.sub(r"\[((?:S\d+\s*,?\s*)+)\]",
+                            lambda g: "[" + ", ".join(x for x in (mid.get(s) for s in re.findall(r"S\d+", g.group(1))) if x) + "]"
+                            if any(mid.get(s) for s in re.findall(r"S\d+", g.group(1))) else "", t)
+    col = {h.lower(): n for n, h in enumerate(head)}
+    pick = lambda r, *names: next((r[col[n]] for n in names if n in col and col[n] < len(r) and r[col[n]].strip()), "")
+    if run_name not in m["runs"]:
+        m["runs"].append(run_name)
+    from .overview import stage_rank
+    added = updated = 0
+    run_rows = [{"asset": to_m(pick(r, "asset")), "company": to_m(pick(r, "company")), "mechanism": to_m(pick(r, "mechanism")),
+                 "stage": to_m(pick(r, "stage")), "trial": to_m(pick(r, "lead trial", "trial")),
+                 "result": to_m(pick(r, "latest result", "what happened"))} for r in raw]
+    run_rows = [x for x in run_rows if _plain(x["asset"])]
+    existing = list(m["rows"])
+    for new in run_rows:
+        old = _match(existing, new, run_rows)
+        if old is None:
+            m["rows"].append(dict(new, id=f"A{m['next']}", first_seen=run_name, last_updated=run_name, new_in=run_name))
+            m["next"] += 1
+            added += 1
+            continue
+        for f in FIELDS:
+            v = new[f]
+            if not _plain(v) or _plain(v).lower().startswith("not stated"):
+                continue
+            if f == "result" and _NOTHING_NEW.match(_plain(v)) and _plain(old.get("result")) and not _NOTHING_NEW.match(_plain(old["result"])):
+                continue  # keep the earlier result, with its sources
+            if f == "stage" and stage_rank(_plain(v)) > stage_rank(_plain(old.get("stage"))):
+                continue  # a stage never moves backwards (e.g. an approved drug's newer phase 3 row)
+            old[f] = v
+        old["last_updated"] = run_name
+        updated += 1
+    history_dir.mkdir(parents=True, exist_ok=True)
+    (history_dir / ASSETS_JSON).write_text(json.dumps(m, indent=1))
+    (history_dir / ASSETS_MD).write_text(assets_markdown(m, src))
+    return {"added": added, "updated": updated, "total": len(m["rows"])}
+
+
+def ranked(m):
+    from .overview import stage_rank
+    return [r for _, r in sorted(enumerate(m["rows"]), key=lambda x: (stage_rank(_plain(x[1]["stage"])), x[0]))]
+
+
+def cites(row):
+    out = []
+    for f in FIELDS:
+        for x in re.findall(r"M\d+", row.get(f, "")):
+            if x not in out:
+                out.append(x)
+    return out
+
+
+def latest_source(row, sources_by_mid):
+    """The newest source a row cites, as a master source entry (or None)."""
+    from .scanner import norm_date
+    got = [sources_by_mid[c] for c in cites(row) if c in sources_by_mid]
+    return max(got, key=lambda e: norm_date(e.get("date", "")) or "") if got else None
+
+
+def assets_markdown(m, src):
+    by_mid = {e["mid"]: e for e in src.values()}
+    cell = lambda t: str(t or "").replace("|", "/").replace("\n", " ")
+    lines = ["# Master asset table",
+             f"{len(m['rows'])} programs from {len(m['runs'])} run{'s' if len(m['runs']) != 1 else ''}, most advanced stage first. "
+             "Citations are master source IDs (M#, see sources_master.md). Rows not reported by the latest scan keep their last entry.", "",
+             "| ID | Asset | Company | Mechanism | Stage | Lead trial | Latest result | Most recent source | First seen | Last updated |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in ranked(m):
+        e = latest_source(r, by_mid)
+        last = f"{e.get('date', '')} {e['mid']}" if e else ""
+        lines.append("| " + " | ".join(cell(x) for x in (r["id"], r["asset"], r["company"], r["mechanism"], r["stage"], r["trial"],
+                                                          r["result"], last, r["first_seen"], r["last_updated"])) + " |")
     return "\n".join(lines) + "\n"

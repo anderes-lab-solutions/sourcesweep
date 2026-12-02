@@ -60,15 +60,17 @@ def run(cfg, out, days=None, use_ai=True, history_dir=None, progress=print, hub=
                      "the sources below are re-checked and current.")
         else:
             progress("Writing the briefing")
-            story = screen.narrative(cfg, items, scr, usage, data["window"], changes_md)
+            known = master.assets_markdown(master.load_assets(history_dir), master.load(history_dir)["sources"]) if history_dir else ""
+            story = screen.narrative(cfg, items, scr, usage, data["window"], changes_md, known_assets=known)
     (out / "briefing.md").write_text(screen.briefing(cfg, items, scr, data["status"], data["window"], story, changes_md))
     scanner.render(out, hub=hub, title=f"{cfg.get('name')} scan {date.today().isoformat()}", abstracts=abstracts)
+    assets = master.update_assets(history_dir, (out / "briefing.md").read_text(), items, out.name) if history_dir else None
 
     summary.update(direct=sum(1 for v in scr.values() if v["rel"] == 3),
                    context=sum(1 for v in scr.values() if v["rel"] == 2),
                    ai=usage.as_dict() if usage.calls else None, changes=change_summary,
                    screening_reused=len(hits), briefing_skipped=skipped, citation_check=usage.check,
-                   ran_at=data.get("generated_at"), master=added, profile=settings(cfg, days, ai))
+                   ran_at=data.get("generated_at"), master=added, assets=assets, profile=settings(cfg, days, ai))
     (out / "run.json").write_text(json.dumps(summary, indent=1))
     return summary
 

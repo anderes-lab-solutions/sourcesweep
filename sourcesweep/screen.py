@@ -224,7 +224,7 @@ WRITING_RULES = """Rules, all of them:
 - A source may be cited in more than one section."""
 
 
-def narrative(cfg, items, scr, usage, window, changes_md=""):
+def narrative(cfg, items, scr, usage, window, changes_md="", known_assets=""):
     """State of the field, key assets table and biology/science bullets, citing [S#], then a citation check."""
     if not available():
         return ""
@@ -237,6 +237,9 @@ def narrative(cfg, items, scr, usage, window, changes_md=""):
         return describe(i, 500, cfg["keywords"]) + extra
     listing = "\n".join(line(i) for i in top)
     changes = ("Changes since the previous scan:\n" + changes_md) if changes_md else ""
+    if known_assets and "| A" in known_assets:
+        changes += ("\n\nPrograms already in the master asset table (for reference only; cite nothing from it). For a program "
+                    "already listed, reuse its Asset and Lead trial wording exactly, so the rows can be matched:\n" + known_assets)
     prompt = f"""Write a landscape briefing for this reader:
 {cfg.get('context') or 'A biotech analyst following: ' + ', '.join(cfg['keywords'])}
 

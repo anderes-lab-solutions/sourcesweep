@@ -325,6 +325,14 @@ def _overview(p, can_save, use_ai):
         st.session_state.view = {"path": out, "title": f"{cfg['name']} · {date.today().isoformat()}", "stem": f"{slug}_{date.today().isoformat()}"}
         st.rerun()
 
+    t1, t2 = st.tabs(["Overview", "Source list"])
+    with t2:
+        _source_list(p)
+    with t1:
+        _overview_main(p, cfg, slug, rs, latest, prev)
+
+
+def _overview_main(p, cfg, slug, rs, latest, prev):
     if not latest:
         st.info("Not scanned yet. Press Run now, or let the scheduled GitHub run make the first report.")
         return
@@ -390,13 +398,7 @@ def _overview(p, can_save, use_ai):
         st.markdown(bars + "<p class='ss-key'><i style='background:#1F4FD8'></i>Direct <i style='background:#93C5FD'></i>Context "
                     "<i style='background:#CBD5E1'></i>Tangential</p>", unsafe_allow_html=True)
     with b, st.container(border=True):
-        h, dl = st.columns([3, 2], vertical_alignment="center")
-        h.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
-        mfile = p["folder"] / "history" / master.MD_FILE
-        if mfile.exists():
-            dl.download_button("Master source list", mfile.read_bytes(), f"{slug}_sources_master.md", "text/markdown",
-                               key=f"master_{slug}", width="stretch", icon=":material/download:",
-                               help="Every source found since the first saved run, with stable M# IDs and when each was first and last seen.")
+        st.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
         for n, r in enumerate(rs[:5]):
             used = (r["run"] or {}).get("profile") or {}
             label = f"{fmt(r['date'])} · {(r['kind'] or ('scheduled' if r['run'] else 'Claude session')).split(',')[0]}"
@@ -406,44 +408,103 @@ def _overview(p, can_save, use_ai):
                 _open(r, cfg, slug)
 
     with st.container(border=True):
-        assets, n_assets = overview.ranked_assets(brief)
-        st.markdown(f"<h3 class='ss-h3'>Key assets{f' ({n_assets})' if n_assets else ''} <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
-                    "most advanced stage first; an asset in two stages has a row for each</span></h3>", unsafe_allow_html=True)
-        if assets:
-            by_sid = {i["sid"]: i for i in items}
-            mast = master.load(p["folder"] / "history")["sources"]
-            mid = lambda i: (mast.get(overview._key(i)) or {}).get("mid", "")
-            show_trial = any(r["trial"] for r in assets)  # briefings made before 1.4 have no trial column
-            trs = ""
-            for r in assets:
-                co = f"<div class='ss-note'>{e(r['company'])}</div>" if r["company"] else ""
-                stage = _pill(r["stage"], _stage_colors(r["stage"])) if r["stage"] else ""
-                trial = f"<td>{e(r['trial'])}</td>" if show_trial else ""
-                src = by_sid.get(r["last_sid"])
-                last = e(r["last"])
-                if src:
-                    tip = " · ".join(x for x in (mid(src), src["title"]) if x)
-                    last = (f"<span class='ss-nw'>{e(r['last'])} · <a href='{e(src['url'])}' target='_blank' title='{e(tip)}' "
-                            f"class='ss-sid'>{e(src['sid'])}</a></span>")
-                trs += (f"<tr><td><b>{e(r['asset'])}</b>{co}</td><td>{stage}</td>{trial}"
-                        f"<td>{e(r['result'])}</td><td>{last}</td></tr>")
-            ths = "".join(f"<th>{h_}</th>" for h_ in ("Asset", "Stage") + (("Lead trial",) if show_trial else ())
-                          + ("Latest result" if show_trial else "Latest update", "Most recent source"))
-            st.markdown(f"<div class='ss-scroll'><table class='ss-table'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
-                        unsafe_allow_html=True)
-            buf = io.StringIO()
-            w = csv.writer(buf)
-            w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Most recent source date",
-                        "Source ID", "Master ID", "Source title", "Source link"])
-            for r in assets:
-                src = by_sid.get(r["last_sid"]) or {}
-                w.writerow([r["asset"], r["company"], r["mechanism"], r["stage"], r["trial"], r["result"], r["last"],
-                            src.get("sid", ""), mid(src) if src else "", src.get("title", ""), src.get("url", "")])
-            st.download_button("Download table (CSV)", buf.getvalue(), f"{slug}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
-                               icon=":material/download:", help="Every row with its most recent source's title, link and master list ID.")
-            st.caption("Hover a source ID for its title and master list ID (M#); click it to open the source.")
-        else:
-            st.markdown("<p class='ss-muted'>No key assets table in the latest briefing (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
+        _assets_card(p, slug, latest, items, brief)
+
+
+def _assets_card(p, slug, latest, items, brief):
+    """Key assets: the profile's master asset table (every program any run reported, ranked by stage), with the
+    programs that are new in the latest scan called out. Profiles without one show the latest briefing's table."""
+    hist = p["folder"] / "history"
+    am = master.load_assets(hist)
+    src = master.load(hist)["sources"]
+    by_mid = {e["mid"]: e for e in src.values()}
+    plain = master._plain
+    if am["rows"]:
+        rows = [{"id": r["id"], "asset": plain(r["asset"]), "company": plain(r["company"]), "mechanism": plain(r["mechanism"]),
+                 "stage": plain(r["stage"]), "trial": plain(r["trial"]), "result": plain(r["result"]),
+                 "src": master.latest_source(r, by_mid), "new": r.get("new_in") == latest["name"] and len(am["runs"]) > 1,
+                 "updated": r.get("last_updated")} for r in master.ranked(am)]
+    else:
+        by_sid = {i["sid"]: i for i in items}
+        rows = []
+        for r in overview.ranked_assets(brief)[0]:
+            s_ = by_sid.get(r["last_sid"])
+            rows.append(dict(r, id="", src=({"mid": s_["sid"], "url": s_["url"], "title": s_["title"], "date": r["last"]} if s_ else None),
+                             new=False, updated=""))
+    st.markdown(f"<h3 class='ss-h3'>Key assets{f' ({len(rows)})' if rows else ''} <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
+                "every program reported so far, most advanced stage first</span></h3>", unsafe_allow_html=True)
+    if not rows:
+        st.markdown("<p class='ss-muted'>No key assets table yet (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
+        return
+    new = [r for r in rows if r["new"]]
+    if new:
+        st.markdown("<p style='margin:4px 0 2px;font-weight:600'>New assets from this scan</p><p class='ss-muted' style='margin:0 0 8px'>"
+                    + ", ".join(e(f"{r['asset']} ({r['stage']})") for r in new) + "; added to the table below.</p>", unsafe_allow_html=True)
+    show_trial = any(r["trial"] for r in rows)
+
+    def last_cell(r):
+        x = r["src"]
+        if not x:
+            return ""
+        tip = " · ".join(t for t in (x.get("mid"), x.get("title")) if t)
+        return (f"<span class='ss-nw'>{e(str(x.get('date', '')))} · <a href='{e(x.get('url', ''))}' target='_blank' title='{e(tip)}' "
+                f"class='ss-sid'>{e(x.get('mid', ''))}</a></span>")
+    trs = ""
+    for r in rows:
+        co = f"<div class='ss-note'>{e(r['company'])}</div>" if r["company"] else ""
+        badge = " " + _pill("New", ("#DBEAFE", "#1E40AF")) if r["new"] else ""
+        stage = _pill(r["stage"], _stage_colors(r["stage"])) if r["stage"] else ""
+        trial = f"<td>{e(r['trial'])}</td>" if show_trial else ""
+        trs += f"<tr><td><b>{e(r['asset'])}</b>{badge}{co}</td><td>{stage}</td>{trial}<td>{e(r['result'])}</td><td>{last_cell(r)}</td></tr>"
+    ths = "".join(f"<th>{h_}</th>" for h_ in ("Asset", "Stage") + (("Lead trial",) if show_trial else ())
+                  + ("Latest result" if show_trial else "Latest update", "Most recent source"))
+    st.markdown(f"<div class='ss-scroll'><table class='ss-table'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
+                unsafe_allow_html=True)
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Most recent source date",
+                "Source ID", "Source title", "Source link", "Last updated"])
+    for r in rows:
+        x = r["src"] or {}
+        w.writerow([r["asset"], r["company"], r["mechanism"], r["stage"], r["trial"], r["result"], x.get("date", ""),
+                    x.get("mid", ""), x.get("title", ""), x.get("url", ""), r["updated"]])
+    st.download_button("Download table (CSV)", buf.getvalue(), f"{slug}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
+                       icon=":material/download:", help="Every row with its most recent source's title, link and ID.")
+    st.caption("Programs a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
+               "click it to open the source. All sources are in the Source list tab.")
+
+
+def _source_list(p):
+    """The profile's master source list: every source any run found, with stable M# IDs."""
+    m = master.load(p["folder"] / "history")
+    srcs = sorted(m["sources"].values(), key=lambda x: int(x["mid"][1:]), reverse=True)
+    if not srcs:
+        st.info("No master source list yet. It builds from the first saved run.")
+        return
+    c1, c2, c3 = st.columns([2, 2, 3])
+    kinds = sorted({x["kind"] for x in srcs})
+    pick = c1.multiselect("Type", kinds, kinds, format_func=lambda k: master.KIND.get(k, k), key=f"sl_k_{p['slug']}")
+    rel = c2.selectbox("Relevance", ["Direct and context", "Direct only", "All"], key=f"sl_r_{p['slug']}")
+    q = c3.text_input("Search titles and notes", key=f"sl_q_{p['slug']}")
+    keep = {"Direct and context": (2, 3), "Direct only": (3,), "All": (0, 1, 2, 3, None)}[rel]
+    rows = [x for x in srcs if x["kind"] in pick and x.get("rel") in keep
+            and (not q or q.lower() in (x.get("title", "") + " " + (x.get("note") or "")).lower())]
+    st.markdown(f"<p class='ss-muted'>{len(rows)} of {len(srcs)} sources from {len(m['runs'])} run{'s' if len(m['runs']) != 1 else ''}. "
+                "M# IDs stay the same across runs; the Key assets table cites them.</p>", unsafe_allow_html=True)
+    trs = "".join(
+        f"<tr id='{e(x['mid'])}'><td class='ss-nw'><b>{e(x['mid'])}</b></td><td>{e(master.KIND.get(x['kind'], x['kind']))}</td>"
+        f"<td class='ss-nw'>{e(str(x.get('date', '')))}</td><td>{e(master.REL.get(x.get('rel'), ''))}</td>"
+        f"<td><a href='{e(x.get('url', ''))}' target='_blank'>{e(x.get('title', '')[:160])}</a>"
+        + (f"<div class='ss-note'>{e(x['note'])}</div>" if x.get("note") else "")
+        + f"</td><td class='ss-nw'>{e(x.get('first_seen', ''))}</td></tr>" for x in rows[:500])
+    st.markdown("<div class='ss-scroll'><table class='ss-table'><thead><tr><th>ID</th><th>Type</th><th>Date</th><th>Relevance</th>"
+                f"<th>Source</th><th>First seen</th></tr></thead><tbody>{trs}</tbody></table></div>", unsafe_allow_html=True)
+    if len(rows) > 500:
+        st.caption(f"Showing the newest 500; narrow the filters or download the full list.")
+    f = p["folder"] / "history" / master.MD_FILE
+    if f.exists():
+        st.download_button("Download source list (.md)", f.read_bytes(), f"{p['slug']}_sources_master.md", "text/markdown",
+                           key=f"sl_dl_{p['slug']}", icon=":material/download:")
 
 
 SOURCE_KEYS = ("trials", "eu_trials", "pubmed", "preprints", "sec", "press", "news")
