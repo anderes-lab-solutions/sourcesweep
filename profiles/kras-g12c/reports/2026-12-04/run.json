@@ -1,0 +1,22 @@
+{
+ "out": "profiles/kras-g12c/reports/2026-12-04",
+ "window": [
+  "2026-08-06",
+  "2026-12-04"
+ ],
+ "status": {
+  "trials": "ok (91)",
+  "eu_trials": "ok (36)",
+  "pubmed": "ok (94)",
+  "preprints": "ok (4)",
+  "sec": "ok (22)",
+  "press": "ok (24)",
+  "news": "ok (48)"
+ },
+ "total": 317,
+ "direct": 50,
+ "context": 163,
+ "ran_at": "2026-12-05T04:48:11+00:00",
+ "ai": null,
+ "changes": null
+}
