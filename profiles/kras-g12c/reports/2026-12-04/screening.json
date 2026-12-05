@@ -1,0 +1,1904 @@
+{
+ "S1": {
+  "rel": 3,
+  "note": "Krascendo 1 registry: divarasib vs sotorasib/adagrasib, previously treated NSCLC, PFS primary",
+  "type": "registry record",
+  "limits": "n=338"
+ },
+ "S2": {
+  "rel": 3,
+  "note": "Phase 3 HRS-7058 vs fulzerasib/garsorasib/glecirasib in previously treated KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": "not yet recruiting; n=450; BICR PFS"
+ },
+ "S3": {
+  "rel": 3,
+  "note": "Phase 2 CIMAvax-EGF + sotorasib or adagrasib in advanced NSCLC",
+  "type": "registry record",
+  "limits": "not yet recruiting; n=29"
+ },
+ "S4": {
+  "rel": 3,
+  "note": "Phase 2 neoadjuvant fulzerasib + cetuximab N01 in locally advanced KRAS G12C CRC",
+  "type": "registry record",
+  "limits": "single-arm, n=40 planned; recruiting"
+ },
+ "S5": {
+  "rel": 3,
+  "note": "Phase 2 sotorasib + panitumumab + 5-FU, 1L frail/elderly KRAS G12C CRC",
+  "type": "registry record",
+  "limits": "not yet recruiting; n=300 planned"
+ },
+ "S7": {
+  "rel": 3,
+  "note": "Phase 1: JAB-21822 + 2L chemo + bevacizumab in KRAS G12C CRC, ORR endpoint, Chinese population",
+  "type": "registry record",
+  "limits": "n=30 planned; no results"
+ },
+ "S8": {
+  "rel": 3,
+  "note": "Phase 1 iza-bren + adagrasib in NSCLC progressing on G12C inhibitors",
+  "type": "registry record",
+  "limits": "n=18 planned; safety primary"
+ },
+ "S9": {
+  "rel": 3,
+  "note": "Phase 2 SKB264 + glecirasib, 1L KRAS G12C non-squamous NSCLC",
+  "type": "registry record",
+  "limits": "single-arm, n=43; recruiting"
+ },
+ "S24": {
+  "rel": 3,
+  "note": "Phase 3 divarasib + pembrolizumab vs pembro + chemo, 1L KRAS G12C non-squamous NSCLC",
+  "type": "registry record",
+  "limits": "n=600; recruiting; PFS/OS primary"
+ },
+ "S32": {
+  "rel": 3,
+  "note": "SUNRAY-01 Phase 3: 1L olomorasib + pembrolizumab \u00b1 chemo in KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": "n=1264; recruiting"
+ },
+ "S53": {
+  "rel": 2,
+  "note": "Phase 2 genotype-guided brain metastases trial includes adagrasib for KRAS G12C",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S55": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S57": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S62": {
+  "rel": 3,
+  "note": "Phase 1/2 avutometinib + sotorasib \u00b1 defactinib in G12Ci-exposed and naive NSCLC",
+  "type": "registry record",
+  "limits": "active, not recruiting"
+ },
+ "S64": {
+  "rel": 2,
+  "note": "Phase 1/2 S241656 in RAS/MAPK-mutant tumors; listed conditions include acquired resistance to KRAS G12C inhibitor",
+  "type": "registry record",
+  "limits": "mechanism not stated in record"
+ },
+ "S69": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S79": {
+  "rel": 3,
+  "note": "KRYSTAL 21 Phase 2: adagrasib 600 mg vs 400 mg BID in KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": "no results in record"
+ },
+ "S82": {
+  "rel": 3,
+  "note": "Phase 1 dose escalation of HBI-2438 in KRAS G12C solid tumors",
+  "type": "registry record",
+  "limits": "n=44; no results"
+ },
+ "S83": {
+  "rel": 1,
+  "note": "Phase 1 ERAS-0015 in RAS-mutant solid tumors",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S85": {
+  "rel": 3,
+  "note": "Phase 1/2a JAB-21822 + JAB-3312 in KRAS G12C solid tumors",
+  "type": "registry record",
+  "limits": "recruiting"
+ },
+ "S87": {
+  "rel": 3,
+  "note": "JDQ443 combination platform study in KRAS G12C tumors; registry status terminated",
+  "type": "registry record",
+  "limits": "reason not stated"
+ },
+ "S88": {
+  "rel": 0,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S89": {
+  "rel": 3,
+  "note": "Phase 1b/2 JDQ443 alone or with TNO155/tislelizumab in KRAS G12C tumors",
+  "type": "registry record",
+  "limits": "active, not recruiting"
+ },
+ "S91": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S92": {
+  "rel": 3,
+  "note": "EU registry for Krascendo 1 Phase 3",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S93": {
+  "rel": 3,
+  "note": "EU registry for COLOSOTO (sotorasib + panitumumab + 5-FU, 1L CRC)",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S98": {
+  "rel": 2,
+  "note": "Phase 1 SHP2 inhibitor BBP-398 + sotorasib in KRAS G12C solid tumors",
+  "type": "registry record",
+  "limits": "registry date 2024"
+ },
+ "S119": {
+  "rel": 3,
+  "note": "Phase 1/2 BMS-986466 + adagrasib \u00b1 cetuximab in KRAS G12C tumors",
+  "type": "registry record",
+  "limits": "registry date 2024"
+ },
+ "S128": {
+  "rel": 2,
+  "note": "Review of KRAS-targeted therapy in NSCLC",
+  "type": "review",
+  "limits": ""
+ },
+ "S130": {
+  "rel": 2,
+  "note": "Japanese review of G12C landscape",
+  "type": "review",
+  "limits": ""
+ },
+ "S131": {
+  "rel": 3,
+  "note": "Krascendo 1: divarasib beat sotorasib/adagrasib on PFS (9.8 vs 5.7 mo) and OS (17.7 vs 12.0 mo)",
+  "type": "clinical trial",
+  "limits": "previously treated NSCLC; open-label; n=338; control mostly sotorasib (156/171); median follow-up 14.3 mo"
+ },
+ "S133": {
+  "rel": 2,
+  "note": "Review of G12C inhibitor resistance and PI3K/AKT/mTOR rationale",
+  "type": "review",
+  "limits": ""
+ },
+ "S134": {
+  "rel": 2,
+  "note": "AM-8719, CNS-penetrant G12C inhibitor from covalent DEL screen",
+  "type": "preclinical",
+  "limits": "preclinical"
+ },
+ "S135": {
+  "rel": 3,
+  "note": "Tricomplex ON inhibitors RO3903 and elironrasib overcame secondary KRAS mutations",
+  "type": "preclinical",
+  "limits": "biochemical, cell and mouse models"
+ },
+ "S137": {
+  "rel": 2,
+  "note": "Review of KRAS G12C mCRC strategies; monotherapy activity modest",
+  "type": "review",
+  "limits": ""
+ },
+ "S138": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S139": {
+  "rel": 2,
+  "note": "Sotorasib or fulzerasib \u00b1 cetuximab upregulated MRAS/SHOC2/YAP1 at 72 h",
+  "type": "preclinical",
+  "limits": "three NSCLC cell lines"
+ },
+ "S140": {
+  "rel": 2,
+  "note": "Review of G12C NSCLC mechanisms",
+  "type": "review",
+  "limits": ""
+ },
+ "S142": {
+  "rel": 2,
+  "note": "Computational study of secondary resistance mutations",
+  "type": "preclinical",
+  "limits": "theoretical"
+ },
+ "S143": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S144": {
+  "rel": 1,
+  "note": "",
+  "type": "preclinical",
+  "limits": ""
+ },
+ "S145": {
+  "rel": 2,
+  "note": "AKR1B1 ferroptosis defense in G12Ci-resistant PDAC",
+  "type": "preclinical",
+  "limits": "cells and xenografts"
+ },
+ "S148": {
+  "rel": 2,
+  "note": "Selinexor + sotorasib after omeprazole in KRAS G12C NSCLC models",
+  "type": "preclinical",
+  "limits": "cells and xenograft"
+ },
+ "S149": {
+  "rel": 2,
+  "note": "Benzisothiazole G12C inhibitor series; compound S32 active in NCI-H23",
+  "type": "preclinical",
+  "limits": "cell-line data"
+ },
+ "S153": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S154": {
+  "rel": 0,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S155": {
+  "rel": 2,
+  "note": "Avutometinib + defactinib deepened MAPK suppression with G12C inhibitors",
+  "type": "preclinical",
+  "limits": "preclinical NSCLC models"
+ },
+ "S156": {
+  "rel": 3,
+  "note": "Garsorasib + pembro + chemo 1L NSCLC: ORR 59%, mPFS 7.4 mo; high toxicity, no phase 2",
+  "type": "clinical trial",
+  "limits": "phase 1b, n=17; 94% grade>=3 TRAEs; cutoff Feb 24 2024"
+ },
+ "S158": {
+  "rel": 2,
+  "note": "Pre-G12Ci-era real-world Chinese NSCLC cohort; STK11 mutation predicted poor rwPFS",
+  "type": "observational",
+  "limits": "retrospective, n=244, 2015-2023, four hospitals"
+ },
+ "S159": {
+  "rel": 3,
+  "note": "SUNRAY-02 Phase 3 design: olomorasib + IO after definitive therapy, stage II-III NSCLC",
+  "type": "clinical trial",
+  "limits": "protocol only, no results"
+ },
+ "S161": {
+  "rel": 2,
+  "note": "M2 macrophages promoted adaptive tolerance to ARS-1620 via TGF-b1",
+  "type": "preclinical",
+  "limits": "in vitro only"
+ },
+ "S162": {
+  "rel": 2,
+  "note": "RAS inhibitors + pathway agents in 29 tumor spheroid models",
+  "type": "preclinical",
+  "limits": "ex vivo"
+ },
+ "S163": {
+  "rel": 2,
+  "note": "Japanese review of KRAS G12C CRC therapy",
+  "type": "review",
+  "limits": ""
+ },
+ "S165": {
+  "rel": 2,
+  "note": "Meta-analysis of allele-specific and pan-RAS inhibitors in PDAC",
+  "type": "review",
+  "limits": "exploratory; mostly experimental studies"
+ },
+ "S167": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S169": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S170": {
+  "rel": 2,
+  "note": "Canagliflozin + adagrasib in LKB1/KRAS G12C co-mutant NSCLC",
+  "type": "preclinical",
+  "limits": "preclinical"
+ },
+ "S172": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S173": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S175": {
+  "rel": 2,
+  "note": "Commentary on Krascendo 1 [S30]",
+  "type": "commentary",
+  "limits": ""
+ },
+ "S179": {
+  "rel": 2,
+  "note": "Review of KRAS-inhibitor resistance layers",
+  "type": "review",
+  "limits": ""
+ },
+ "S181": {
+  "rel": 3,
+  "note": "Ifebemtinib + garsorasib in pretreated KRAS G12C mCRC: ORR 38.9% vs 16.7% garsorasib alone",
+  "type": "clinical trial",
+  "limits": "randomized phase 2, n=36; one-sided p=0.068 (not significant); all Asian patients"
+ },
+ "S182": {
+  "rel": 2,
+  "note": "KRAS G12C incidence in genitourinary cancers",
+  "type": "observational",
+  "limits": ""
+ },
+ "S184": {
+  "rel": 2,
+  "note": "Review of KRAS targeting",
+  "type": "review",
+  "limits": ""
+ },
+ "S185": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S190": {
+  "rel": 0,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S191": {
+  "rel": 2,
+  "note": "KRAS mutation concordance across paired NGS tests in lung adenocarcinoma",
+  "type": "observational",
+  "limits": "n=108"
+ },
+ "S192": {
+  "rel": 2,
+  "note": "Commentary on Krascendo 1 [S30]",
+  "type": "commentary",
+  "limits": ""
+ },
+ "S194": {
+  "rel": 2,
+  "note": "Review of RAS-targeting; notes daraxonrasib FDA approval in PDAC",
+  "type": "review",
+  "limits": ""
+ },
+ "S195": {
+  "rel": 2,
+  "note": "PRMT1 blockade reversed G12Ci resistance via ferroptosis",
+  "type": "preclinical",
+  "limits": "resistant cell lines"
+ },
+ "S199": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S200": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S203": {
+  "rel": 3,
+  "note": "CodeBreaK 101: sotorasib + panitumumab + FOLFIRI in pretreated mCRC: ORR 56.5%, mPFS 8.3 mo",
+  "type": "clinical trial",
+  "limits": "phase 1b, n=46; 50% grade>=3 TRAEs"
+ },
+ "S206": {
+  "rel": 3,
+  "note": "Clinical resistance mutations (R68S,H95Q,Y96C/D,Q99L) cut drug engagement by two mechanisms",
+  "type": "preclinical",
+  "limits": "biochemical/structural"
+ },
+ "S207": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S209": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S210": {
+  "rel": 2,
+  "note": "Same study as S67",
+  "type": "preclinical",
+  "limits": ""
+ },
+ "S213": {
+  "rel": 2,
+  "note": "Quinazoline-6-carbonitrile covalent G12C inhibitors",
+  "type": "preclinical",
+  "limits": ""
+ },
+ "S214": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S216": {
+  "rel": 2,
+  "note": "Review of G12Ci resistance in NSCLC",
+  "type": "review",
+  "limits": ""
+ },
+ "S217": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S219": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S220": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S221": {
+  "rel": 2,
+  "note": "Review of scaffold-based G12C inhibitor SAR",
+  "type": "review",
+  "limits": ""
+ },
+ "S222": {
+  "rel": 2,
+  "note": "Divarasib stabilizes RBM39 (off-target finding)",
+  "type": "preclinical",
+  "limits": "preprint"
+ },
+ "S223": {
+  "rel": 3,
+  "note": "Prior ICI linked to ~3x severe sotorasib hepatotoxicity; washout interval not established",
+  "type": "review",
+  "limits": "meta-analysis, very low certainty; matched analysis from one meeting abstract"
+ },
+ "S224": {
+  "rel": 2,
+  "note": "G12C inhibition remodels NSCLC surfaceome",
+  "type": "preclinical",
+  "limits": "preprint"
+ },
+ "S226": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S227": {
+  "rel": 2,
+  "note": "BBOT presentation: strategic focus on BBO-8520 + pembro in G12Ci-experienced NSCLC",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S228": {
+  "rel": 2,
+  "note": "ATNM-400 combined with sotorasib/adagrasib in G12C models",
+  "type": "company statement",
+  "limits": "preclinical"
+ },
+ "S229": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S230": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S231": {
+  "rel": 1,
+  "note": "BlossomHill filing: two approved G12C inhibitors, sotorasib (Amgen) and adagrasib",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S232": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S233": {
+  "rel": 2,
+  "note": "Kura: darlifarnib + adagrasib FIT-001 dose escalation; adagrasib supplied by Mirati/BMS",
+  "type": "company statement",
+  "limits": "preliminary; 26 evaluable"
+ },
+ "S240": {
+  "rel": 3,
+  "note": "BBO-8520 + pembro: ORR 75% at 500 mg QD, 53% all doses, in G12Ci-experienced 2L+ NSCLC",
+  "type": "company statement",
+  "limits": "phase 1, n=17; company-reported"
+ },
+ "S242": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S245": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S246": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S247": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S248": {
+  "rel": 2,
+  "note": "FDA Fast Track for TRE-515 combined with G12C inhibitors in NSCLC",
+  "type": "news",
+  "limits": "title only"
+ },
+ "S249": {
+  "rel": 2,
+  "note": "Genentech release on Krascendo 1 [S30]",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S250": {
+  "rel": 2,
+  "note": "InxMed release on ifebemtinib + garsorasib [S76]",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S251": {
+  "rel": 3,
+  "note": "Olomorasib 1L: +pembro n=85 mPFS/DOR not reached (20.7 mo f/u); +pembro+chemo n=77 ORR 62%, mPFS 11.6 mo (figures: https://investor.lilly.com/node/55161)",
+  "type": "company statement",
+  "limits": "single-arm phase 1/2 and SUNRAY-01 lead-in; dose/cutoff not stated; first randomized Ph3 data expected H1 2027"
+ },
+ "S253": {
+  "rel": 3,
+  "note": "BBO-8520 is a direct ON+OFF KRAS G12C inhibitor; +pembro ORR 75% at 500 mg QD (figures: https://finviz.com/news/389821/)",
+  "type": "company statement",
+  "limits": "phase 1 ONKORAS-101; cutoff June 1 2026; n=17 combo; company-reported"
+ },
+ "S254": {
+  "rel": 2,
+  "note": "BBOT Q3 2026 update",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S255": {
+  "rel": 0,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S256": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S257": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S259": {
+  "rel": 2,
+  "note": "Fierce: Krascendo 1 excluded patients previously given a KRAS G12C or pan-KRAS/RAS inhibitor (figures: https://www.fiercebiotech.com/biotech/esmo-roche-sees-phase-3-kras-lung-cancer-win-over-krazati-convincing-health-authorities)",
+  "type": "news",
+  "limits": ""
+ },
+ "S260": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S261": {
+  "rel": 2,
+  "note": "Trade press on ESMO RAS rivalries",
+  "type": "news",
+  "limits": "title only"
+ },
+ "S262": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S263": {
+  "rel": 3,
+  "note": "FMC-376 (ON+OFF G12C) first clinical data at ESMO 2026, PROSPER phase 1/2",
+  "type": "company statement",
+  "limits": "title only; figures not retrieved"
+ },
+ "S264": {
+  "rel": 3,
+  "note": "FMC-376 abstract reports responses incl. G12Ci-pretreated patients",
+  "type": "company statement",
+  "limits": "preliminary phase 1; no figures retrieved"
+ },
+ "S265": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S266": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S267": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S268": {
+  "rel": 0,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S270": {
+  "rel": 1,
+  "note": "",
+  "type": "",
+  "limits": ""
+ },
+ "S277": {
+  "rel": 2,
+  "note": "Commentary on divarasib",
+  "type": "commentary",
+  "limits": ""
+ },
+ "S278": {
+  "rel": 2,
+  "note": "News on divarasib",
+  "type": "news",
+  "limits": ""
+ },
+ "S279": {
+  "rel": 2,
+  "note": "News on Krascendo 1",
+  "type": "news",
+  "limits": ""
+ },
+ "S281": {
+  "rel": 2,
+  "note": "Nursing news on Krascendo 1",
+  "type": "news",
+  "limits": ""
+ },
+ "S289": {
+  "rel": 2,
+  "note": "Interview on G12C inhibitors in NSCLC",
+  "type": "news",
+  "limits": "title only"
+ },
+ "S292": {
+  "rel": 2,
+  "note": "Emerging G12C inhibitors overview",
+  "type": "news",
+  "limits": "title only"
+ },
+ "S304": {
+  "rel": 2,
+  "note": "Nature news on Krascendo 1",
+  "type": "news",
+  "limits": ""
+ },
+ "S306": {
+  "rel": 2,
+  "note": "ASCO Post on dose optimization of next-gen G12C inhibitors",
+  "type": "news",
+  "limits": "title only"
+ },
+ "S6": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2026-04-22"
+ },
+ "S10": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2026-03-27"
+ },
+ "S11": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2025-02-25"
+ },
+ "S12": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-08-28"
+ },
+ "S13": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2025-04-30"
+ },
+ "S14": {
+  "rel": 3,
+  "note": "Phase 2 ABSK043 + glecirasib (Abbisko)",
+  "type": "registry record",
+  "limits": "n=86; recruiting"
+ },
+ "S15": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-11-08"
+ },
+ "S16": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-10-27"
+ },
+ "S17": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2022-03-30"
+ },
+ "S18": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2026-01-02"
+ },
+ "S19": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-06-01"
+ },
+ "S20": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2026-05-06"
+ },
+ "S21": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-03-20"
+ },
+ "S22": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S23": {
+  "rel": 3,
+  "note": "Phase 3 sotorasib + platinum doublet vs pembrolizumab + platinum doublet, 1L NSCLC (PFS/OS)",
+  "type": "registry record",
+  "limits": "n=750; recruiting; started 2023-11; primary completion 2027-06"
+ },
+ "S25": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2021-10-22"
+ },
+ "S26": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-06-20"
+ },
+ "S27": {
+  "rel": 3,
+  "note": "Phase 3 adagrasib + pembro + chemo vs placebo + pembro + chemo, untreated KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": "n=630; recruiting; started 2025-04; primary completion 2029-09"
+ },
+ "S28": {
+  "rel": 3,
+  "note": "Phase 1/2 amivantamab + olomorasib, metastatic KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": "n=60; recruiting; started 2026-03"
+ },
+ "S29": {
+  "rel": 3,
+  "note": "Phase 2 BL-B01D1 + glecirasib in KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": "not yet recruiting; n=36"
+ },
+ "S30": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2025-03-25"
+ },
+ "S31": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S33": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-12-28"
+ },
+ "S34": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2021-07-26"
+ },
+ "S35": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2020-11-06"
+ },
+ "S36": {
+  "rel": 3,
+  "note": "Phase 2 olomorasib combinations in advanced KRAS G12C CRC",
+  "type": "registry record",
+  "limits": "not yet recruiting; n=50"
+ },
+ "S37": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2025-01-29"
+ },
+ "S38": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-08-30"
+ },
+ "S39": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2026-08-05"
+ },
+ "S40": {
+  "rel": 3,
+  "note": "Phase 3 divarasib vs IO or observation, resected stage II-IIIB NSCLC without pCR after neoadjuvant chemo-IO",
+  "type": "registry record",
+  "limits": "n=400; recruiting; started 2026-10; DFS primary"
+ },
+ "S41": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2017-09-22"
+ },
+ "S42": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-08-06"
+ },
+ "S43": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-06-12"
+ },
+ "S44": {
+  "rel": 2,
+  "note": "Expanded access program for divarasib, previously treated KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S45": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-09-17"
+ },
+ "S46": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-04-24"
+ },
+ "S47": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2022-03-21"
+ },
+ "S48": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2022-11-22"
+ },
+ "S49": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-12-22"
+ },
+ "S50": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S51": {
+  "rel": 3,
+  "note": "Phase 2 neoadjuvant fulzerasib then sintilimab + chemo, resectable NSCLC",
+  "type": "registry record",
+  "limits": "n=30; recruiting; started 2026-01"
+ },
+ "S52": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2025-12-23"
+ },
+ "S54": {
+  "rel": 3,
+  "note": "Phase 1/2 glecirasib + ivonescimab, 1L KRAS G12C NSCLC",
+  "type": "registry record",
+  "limits": "not yet recruiting; n=42"
+ },
+ "S56": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S58": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-08-01"
+ },
+ "S59": {
+  "rel": 0,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S60": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-11-01"
+ },
+ "S61": {
+  "rel": 3,
+  "note": "Phase 2 olomorasib + pembrolizumab, 1L PD-L1 1-49% NSCLC",
+  "type": "registry record",
+  "limits": "n=60; recruiting; started 2026-10"
+ },
+ "S63": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2019-01-15"
+ },
+ "S65": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2020-12-02"
+ },
+ "S66": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2021-02-23"
+ },
+ "S67": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-12-06"
+ },
+ "S68": {
+  "rel": 3,
+  "note": "Phase 2 neoadjuvant garsorasib then ivonescimab + chemo, resectable stage IIA-III NSCLC",
+  "type": "registry record",
+  "limits": "n=32; recruiting; started 2026-03"
+ },
+ "S70": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2019-12-17"
+ },
+ "S71": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2025-08-08"
+ },
+ "S72": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2026-06-17"
+ },
+ "S73": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2022-12-13"
+ },
+ "S74": {
+  "rel": 3,
+  "note": "SUNRAY-02 registry: olomorasib + standard of care, resected or unresectable NSCLC",
+  "type": "registry record",
+  "limits": "n=700; recruiting"
+ },
+ "S75": {
+  "rel": 3,
+  "note": "Phase 3 sotorasib + panitumumab + FOLFIRI vs FOLFIRI \u00b1 bevacizumab, treatment-naive KRAS G12C mCRC",
+  "type": "registry record",
+  "limits": "n=450; recruiting; PFS primary; primary completion 2028-09"
+ },
+ "S76": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2023-04-07"
+ },
+ "S77": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2024-08-01"
+ },
+ "S78": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2021-04-16"
+ },
+ "S80": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2021-01-18"
+ },
+ "S81": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2026-03-15"
+ },
+ "S84": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S86": {
+  "rel": 3,
+  "note": "KRYSTAL-10 registry: adagrasib + cetuximab vs chemo, 2L mCRC",
+  "type": "registry record",
+  "limits": "n=461; active, not recruiting"
+ },
+ "S90": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": "record updated in window; study started 2021-07-19"
+ },
+ "S94": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S95": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S96": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S97": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S99": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S100": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S101": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S102": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S103": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S104": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S105": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S106": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S107": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S108": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S109": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S110": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S111": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S112": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S113": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S114": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S115": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S116": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S117": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S118": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S120": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S121": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S122": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S123": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S124": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S125": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S126": {
+  "rel": 1,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S127": {
+  "rel": 2,
+  "note": "",
+  "type": "registry record",
+  "limits": ""
+ },
+ "S129": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S132": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S136": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S141": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S146": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S147": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S150": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S151": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S152": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S157": {
+  "rel": 2,
+  "note": "M1C target in G12Ci-resistant NSCLC",
+  "type": "preclinical",
+  "limits": ""
+ },
+ "S160": {
+  "rel": 2,
+  "note": "Systematic review of CodeBreaK 200 and KRYSTAL-12 phase 3 data",
+  "type": "review",
+  "limits": ""
+ },
+ "S164": {
+  "rel": 2,
+  "note": "ABCB1, ABCG2 and CES1 determine divarasib PK",
+  "type": "preclinical",
+  "limits": ""
+ },
+ "S166": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S168": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S171": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S174": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S176": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S177": {
+  "rel": 3,
+  "note": "BBO-8520 (ON+OFF) gave more sustained KRAS G12C and PI3K-AKT suppression than sotorasib",
+  "type": "preclinical",
+  "limits": "NSCLC cell and mouse models"
+ },
+ "S178": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S180": {
+  "rel": 2,
+  "note": "Glecirasib in KRAS G12C NSCLC with leptomeningeal metastasis: 5 of 7 responded",
+  "type": "observational",
+  "limits": "retrospective case series, n=7, single center; median follow-up 6.3 mo"
+ },
+ "S183": {
+  "rel": 2,
+  "note": "KRAS G12Y gave false-positive G12C PCR result in lung adenocarcinoma",
+  "type": "case report",
+  "limits": "single case"
+ },
+ "S186": {
+  "rel": 2,
+  "note": "Sotorasib enriched MHC-I-high immune-active tumor cells; lost in resistant tumors",
+  "type": "preclinical",
+  "limits": "mouse KP lung and colon models"
+ },
+ "S187": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S188": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S189": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S193": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S196": {
+  "rel": 2,
+  "note": "KRYSTAL-12 patient-reported outcomes with adagrasib",
+  "type": "review",
+  "limits": "abstract not in pack"
+ },
+ "S197": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S198": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S201": {
+  "rel": 2,
+  "note": "UK real-world sotorasib: median rwPFS 7.0 mo",
+  "type": "observational",
+  "limits": "retrospective, n=150, 20 hospitals; 21% ECOG 2"
+ },
+ "S202": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S204": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S205": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S208": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S211": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S212": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S215": {
+  "rel": 2,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S218": {
+  "rel": 1,
+  "note": "",
+  "type": "review",
+  "limits": ""
+ },
+ "S225": {
+  "rel": 0,
+  "note": "",
+  "type": "preclinical",
+  "limits": ""
+ },
+ "S234": {
+  "rel": 2,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S235": {
+  "rel": 2,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S236": {
+  "rel": 2,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S237": {
+  "rel": 2,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S238": {
+  "rel": 1,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S239": {
+  "rel": 1,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S241": {
+  "rel": 1,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S243": {
+  "rel": 2,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S244": {
+  "rel": 2,
+  "note": "",
+  "type": "company statement",
+  "limits": ""
+ },
+ "S252": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S258": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S269": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S271": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S272": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S273": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S274": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S275": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S276": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S280": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S282": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S283": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S284": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S285": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S286": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S287": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S288": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S290": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S291": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S293": {
+  "rel": 3,
+  "note": "FDA withdrew adagrasib + cetuximab mCRC accelerated approval after KRYSTAL-10 (figures: https://www.cancernetwork.com/view/fda-withdraws-adagrasib-cetuximab-approval-in-kras-g12c-mutated-crc)",
+  "type": "news",
+  "limits": "effective Sep 1 2026; KRYSTAL-10 n=461; mPFS 7.5 vs 8.1 mo (HR 0.89), mOS 21.6 vs 21.7 mo (HR 0.83) per pharmacally.com secondary report"
+ },
+ "S294": {
+  "rel": 3,
+  "note": "OncLive on adagrasib + cetuximab mCRC indication removal (figures: https://www.onclive.com/view/fda-withdraws-indication-for-adagrasib-plus-cetuximab-in-previously-treated-kras-g12c-mutated-mcrc)",
+  "type": "news",
+  "limits": "accelerated approval granted June 21 2024"
+ },
+ "S295": {
+  "rel": 3,
+  "note": "FDA Breakthrough Therapy designation for olomorasib monotherapy, previously treated KRAS G12C pancreatic cancer (figures: https://investor.lilly.com/node/54771)",
+  "type": "news",
+  "limits": "announced Aug 3 2026; based on LOXO-RAS-20001; efficacy data not disclosed; second BTD (first: 1L NSCLC + pembro)"
+ },
+ "S296": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S297": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S298": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S299": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S300": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S301": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S302": {
+  "rel": 0,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S303": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S305": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S307": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S308": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S309": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S310": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S311": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S312": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S313": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S314": {
+  "rel": 1,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S315": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S316": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ },
+ "S317": {
+  "rel": 2,
+  "note": "",
+  "type": "news",
+  "limits": ""
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "KRAS G12C inhibitors (example)",
+  "keywords": ["KRAS G12C inhibitor", "KRAS G12C inhibitors", "sotorasib", "adagrasib", "divarasib", "olomorasib", "glecirasib", "fulzerasib", "garsorasib"],
+  "days": 120,
+  "cadence_days": 14,
+  "context": "Example profile. Reader is a competitive-intelligence analyst following KRAS G12C inhibitors: approved and next-generation G12C inhibitors, monotherapy and combinations in lung, colorectal and pancreatic cancer; their trials, data readouts, regulatory actions, deals and company moves; and resistance, safety and biomarker findings.",
+  "restrict": {}
+}
