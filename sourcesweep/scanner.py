@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.5.1"
+__version__ = "1.5.2"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -102,19 +102,41 @@ def check_link(url, ua, timeout=12, contact_ua=""):
     return "unchecked"
 
 
-def verify_links(items, cfg=None, log=None, workers=16):
-    """Open every source's link once and record the result on the item as item["link"]. Returns the counts."""
+HOST_LIMIT = 4                                   # parallel link checks per site
+HOST_LIMITS = {"pubmed.ncbi.nlm.nih.gov": 2}     # sites that throttle bursts of automated visits
+LINK_RETRY_PAUSE = 3.0                           # seconds before the second, slower try
+
+
+def verify_links(items, cfg=None, log=None, workers=16, check=None, retry_pause=None):
+    """Open every source's link once and record the result on the item as item["link"]. Returns the counts.
+    Checks run in parallel but at most a few at a time per site, because some sites (PubMed) answer a burst
+    of visits with errors; links that could not be checked get one slower second try before being reported."""
     from concurrent.futures import ThreadPoolExecutor
+    import threading
     ua = f"{UA_NAME}/{__version__} ({REPO_URL}; {contact(cfg or {})})"
     contact_ua = f"{UA_NAME} {contact(cfg or {})}"
+    check = check or (lambda u: check_link(u, ua, contact_ua=contact_ua))
     urls = sorted({i["url"] for i in items if i.get("url")})
+    host = lambda u: urllib.parse.urlparse(u).netloc.lower()
+    gates = {h: threading.Semaphore(HOST_LIMITS.get(h, HOST_LIMIT)) for h in {host(u) for u in urls}}
+
+    def gated(u):
+        with gates[host(u)]:
+            return check(u)
+
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        res = dict(zip(urls, ex.map(lambda u: check_link(u, ua, contact_ua=contact_ua), urls)))
+        res = dict(zip(urls, ex.map(gated, urls)))
+    again = [u for u in urls if res[u] == "unchecked"]
+    if again:
+        time.sleep(LINK_RETRY_PAUSE if retry_pause is None else retry_pause)
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            res.update(zip(again, ex.map(check, again)))
     for i in items:
         i["link"] = res.get(i.get("url"), "unchecked")
     counts = {k: sum(1 for i in items if i["link"] == k) for k in ("ok", "broken", "unchecked")}
     if log:
-        log(f"links: {counts['ok']} ok, {counts['broken']} broken, {counts['unchecked']} could not be checked")
+        log(f"links: {counts['ok']} ok, {counts['broken']} broken, {counts['unchecked']} could not be checked"
+            + (f" ({len(again)} retried)" if again else ""))
     return counts
 
 
@@ -273,18 +295,41 @@ def trials(cfg, start):
     return list(out.values())
 
 
-def pubmed(cfg, days):
+PUBMED_PAGE = 1000
+PUBMED_MAX = 9999  # E-utilities esearch returns at most the first 9,999 records of a search
+
+
+def pubmed_ids(base, term, days, email, notes=None, page=PUBMED_PAGE, limit=PUBMED_MAX, fetch=None):
+    """Every PMID for one search, paged so a long lookback keeps its oldest papers. If the search has more records
+    than E-utilities will page through, keep the newest `limit` and add a line to `notes` so the report says so."""
+    fetch = fetch or (lambda params: json.loads(get(f"{base}/esearch.fcgi", params)))
+    ids, start, count = [], 0, None
+    while True:
+        r = fetch({"db": "pubmed", "term": term, "reldate": days, "datetype": "edat", "retstart": start,
+                   "retmax": min(page, limit - start), "retmode": "json", "tool": UA_NAME, "email": email})["esearchresult"]
+        count = int(r.get("count", 0)) if count is None else count
+        got = r.get("idlist", [])
+        ids += got
+        start += len(got)
+        time.sleep(0.4)
+        if not got or start >= min(count, limit):
+            break
+    if count > limit and notes is not None:
+        notes.append(f"capped at the newest {limit:,} of {count:,} records for one search")
+    return ids
+
+
+def pubmed(cfg, days, notes=None):
     base, email = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils", contact(cfg)
     text = cfg.get("restrict", {}).get("text")
     kw = cfg["keywords"]
     queries = ["(" + " OR ".join(f"{q(x)}[tiab]" for x in kw[i:i + 8]) + ")" + (f" AND {q(text)}[tiab]" if text else "")
                for i in range(0, len(kw), 8)]
-    ids = []
+    ids, seen = [], set()
     for term in queries:
-        r = json.loads(get(f"{base}/esearch.fcgi", {"db": "pubmed", "term": term, "reldate": days, "datetype": "edat",
-                                                     "retmax": 300, "retmode": "json", "tool": UA_NAME, "email": email}))
-        ids += [i for i in r["esearchresult"].get("idlist", []) if i not in ids]
-        time.sleep(0.4)
+        for pmid in pubmed_ids(base, term, days, email, notes=notes):
+            if pmid not in seen:
+                seen.add(pmid); ids.append(pmid)
     papers = []
     for i in range(0, len(ids), 100):
         root = ET.fromstring(get(f"{base}/efetch.fcgi", data={"db": "pubmed", "id": ",".join(ids[i:i + 100]),
@@ -535,14 +580,18 @@ def live(meeting, scan_day):
 
 def conferences(cfg, start, end, log=None, meetings=None, pages=None):
     """Abstracts from meetings in MEETINGS that are live on the scan day (the window's end), kept only when they
-    match the profile's keywords (or a spelling variant). Results carry the meeting name, session and number."""
+    match the profile's keywords (or a spelling variant) and, if the profile has restrict text, contain it. Results carry the meeting name, session and number."""
     out, used = [], []
+    need = (cfg.get("restrict") or {}).get("text")
     for m in meetings if meetings is not None else MEETINGS:
         if not live(m, end):
             continue
         used.append(m["name"])
         for a in ADAPTERS[m["adapter"]](m, pages=pages, log=log):
-            found, _ = match_text(cfg, a["title"] + " " + a["abstract"])
+            text = a["title"] + " " + a["abstract"]
+            if need and not re.search(kw_pattern(need), text, re.I):
+                continue  # same rule as papers and preprints: the restrict word must appear
+            found, _ = match_text(cfg, text)
             if found:
                 out.append(a)
     if log:
@@ -956,6 +1005,11 @@ h1{font:600 clamp(30px,4vw,40px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spa
 .status{margin:12px 0 0;font-size:14px;color:#86EFAC}
 .status.bad{color:#FCA5A5;font-weight:500}
 .status.bad a{color:#FCA5A5}.status .cite{background:#7F1D1D;color:#FEE2E2}
+.status .unchk-btn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.status .unchk-btn:focus-visible{outline:2px solid #86EFAC;outline-offset:2px}
+.unchk{margin:10px 0 0;padding:12px 14px;background:rgba(255,255,255,.08);border-radius:8px;font-size:14px;color:#E5E7EB;max-height:320px;overflow:auto}
+.unchk p{margin:0 0 8px;color:#CBD5E1}.unchk ol{margin:0;padding-left:20px}.unchk li{margin:4px 0;overflow-wrap:anywhere}
+.unchk a{color:#BFDBFE}.unchk .cite{background:#1E3A8A;color:#DBEAFE;margin:0 6px 0 0}
 .layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-top:28px;padding-bottom:56px}
 .toc{flex:0 0 160px;max-width:160px;margin-left:-10px;position:sticky;top:16px;display:flex;flex-direction:column;gap:2px;font-size:14px}
 .toc .lbl{color:var(--mute);padding:0 10px 8px}
@@ -1120,9 +1174,23 @@ parts.push(failed.length ? `${total - failed.length} of ${total} databases searc
 if (checked.length) {
   parts.push(`${lok} of ${rows.length} source links verified`);
   if (broken.length) parts.push(`${broken.length} broken: ` + broken.map(r => `<a class="cite" href="#${esc(r.s)}" data-s="${esc(r.s)}">${esc(r.s)}</a>`).join(""));
-  if (lun) parts.push(`${lun} couldn't be checked automatically (the site blocked the check)`);
+  if (lun) parts.push(`<button type="button" class="unchk-btn" id="unchk-btn" aria-expanded="false" aria-controls="unchk">${lun} couldn't be checked automatically (the site blocked the check): show links</button>`);
 } else parts.push("source links not checked in this scan");
 sEl.innerHTML = parts.join(" · ");
+if (lun) {
+  const un = checked.filter(r => r.l === "unchecked");
+  const box = document.createElement("div");
+  box.id = "unchk"; box.className = "unchk"; box.hidden = true;
+  box.innerHTML = `<p>These sites limit automated visits, so the check could not finish. That says nothing about the sources: open each link to confirm it yourself.</p><ol>` +
+    un.map(r => `<li><a class="cite" href="#${esc(r.s)}" data-s="${esc(r.s)}">${esc(r.s)}</a><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} ↗</a></li>`).join("") + `</ol>`;
+  sEl.after(box);
+  const btn = document.getElementById("unchk-btn");
+  btn.addEventListener("click", () => {
+    box.hidden = !box.hidden;
+    btn.setAttribute("aria-expanded", String(!box.hidden));
+    btn.textContent = `${lun} couldn't be checked automatically (the site blocked the check): ${box.hidden ? "show" : "hide"} links`;
+  });
+}
 if (failed.length || broken.length) sEl.classList.add("bad");
 const nTrials = rows.filter(r => r.k.includes("trial")).length, nPapers = rows.filter(r => r.k === "paper" || r.k === "preprint").length;
 const figs = D.screened ? [[n3, "Directly relevant"], [n2, "Context"], [nTrials, "Trials"], [nPapers, "Papers & preprints"]]
@@ -1262,10 +1330,10 @@ def scan(cfg, days, out, log=None):
     if not cfg["keywords"]:
         raise ValueError("config has no keywords")
     end = date.today().isoformat(); start = (date.today() - timedelta(days=days)).isoformat()
-    items, status = [], {}
+    items, status, notes = [], {}, {}
     qcfg = dict(cfg, keywords=search_terms(cfg["keywords"]))  # queries also try the other spelling of drug codes
     sources = {"trials": lambda: trials(qcfg, start), "eu_trials": lambda: eu_trials(qcfg, start),
-               "pubmed": lambda: pubmed(qcfg, days), "preprints": lambda: preprints(qcfg, start, end),
+               "pubmed": lambda: pubmed(qcfg, days, notes=notes.setdefault("pubmed", [])), "preprints": lambda: preprints(qcfg, start, end),
                "sec": lambda: sec_filings(qcfg, start, end), "press": lambda: trade_press(qcfg, days),
                "news": lambda: news(qcfg, days), "conferences": lambda: conferences(cfg, start, end, log)}
     skip = set(cfg.get("skip_sources") or [])
@@ -1274,6 +1342,8 @@ def scan(cfg, days, out, log=None):
             status[name] = "skipped"; continue
         try:
             got = fn(); items += got; status[name] = f"ok ({len(got)})"
+            if notes.get(name):
+                status[name] += "; " + "; ".join(notes[name])
         except Exception as e:
             status[name] = f"FAILED: {type(e).__name__}: {str(e)[:120]}"
         log(f"{name}: {status[name]}")

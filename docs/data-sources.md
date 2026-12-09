@@ -9,7 +9,7 @@ is reported in the report header and the rest of the scan continues.
 |---|---|---|---|
 | ClinicalTrials.gov | API v2 `/studies` | All fields, plus condition when `restrict.condition` is set | Keeps active trials and any updated in the window |
 | EU CTIS | Public search API on euclinicaltrials.eu | Full-text contains | Date is the last update, so older records appear. Endpoint is undocumented and may change |
-| PubMed | NCBI E-utilities `esearch` + `efetch` | Title/abstract, by entry date | NCBI asks for a tool name and email, and limits keyless use to 3 requests a second. An asterisk in a keyword (`HLA-A*02:01`) is read as a wildcard |
+| PubMed | NCBI E-utilities `esearch` + `efetch` | Title/abstract, by entry date | NCBI asks for a tool name and email, and limits keyless use to 3 requests a second. An asterisk in a keyword (`HLA-A*02:01`) is read as a wildcard. Results are paged, so long lookbacks keep their oldest papers; E-utilities stops at 9,999 records per search, and the source status says so if a search reaches that |
 | Europe PMC | REST search, `SRC:PPR` | Title and abstract of preprints | bioRxiv, medRxiv, Research Square, Preprints.org and others |
 | SEC EDGAR | Full-text search (`efts.sec.gov`) | Filing text, per keyword | The SEC requires a User-Agent with contact details and allows up to 10 requests a second. Amendments of the same filing are collapsed |
 | Trade press | Google News RSS, `site:` restricted | Article text as indexed by Google News | Default sites: fiercebiotech.com, endpts.com, biospace.com, statnews.com, biopharmadive.com, globenewswire.com, businesswire.com, prnewswire.com. Headlines only, no article text |

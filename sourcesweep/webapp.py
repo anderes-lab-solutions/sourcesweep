@@ -25,7 +25,7 @@ import os
 import re
 import tempfile
 import zipfile
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import streamlit as st
@@ -194,18 +194,20 @@ def files_of(folder):
     return {n: (folder / n).read_bytes() for n in REPORT_FILES if (folder / n).exists()}
 
 
-def downloads(files, stem, key):
+def downloads(files, stem, key, ts=None):
+    """File names read <profile>_<kind>_<timestamp>, so saved files sort by profile, then type, then version."""
+    ts = ts or _now_ts()
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in files.items():
-            z.writestr(f"{stem}/{name}", data)
-    items = [("Report (HTML)", files["report.html"], f"{stem}_report.html", "text/html", "Opens in any browser. Print to PDF from there.")]
+            z.writestr(f"{stem}_{ts}/{name}", data)
+    items = [("Report (HTML)", files["report.html"], f"{stem}_report_{ts}.html", "text/html", "Opens in any browser. Print to PDF from there.")]
     if "sources.md" in files:
-        items.append(("Source pack", files["sources.md"], f"{stem}_sources.md", "text/markdown",
+        items.append(("Source pack", files["sources.md"], f"{stem}_sources_{ts}.md", "text/markdown",
                       "Every source with its ID and link, to ask an AI assistant follow-up questions."))
     if "briefing.md" in files:
-        items.append(("Briefing (.md)", files["briefing.md"], f"{stem}_briefing.md", "text/markdown", None))
-    items.append(("Everything (.zip)", buf.getvalue(), f"{stem}.zip", "application/zip", None))
+        items.append(("Briefing (.md)", files["briefing.md"], f"{stem}_briefing_{ts}.md", "text/markdown", None))
+    items.append(("Everything (.zip)", buf.getvalue(), f"{stem}_all_{ts}.zip", "application/zip", None))
     cols = st.columns(4)
     for i, (label, data, fname, mime, tip) in enumerate(items):
         cols[i].download_button(label, data, fname, mime, key=f"dl{key}{i}", width="stretch", help=tip)
@@ -243,7 +245,7 @@ def _report_view():
     if "report.html" not in files:
         st.error("This report folder has no report.html.")
         return True
-    downloads(files, view["stem"], "view")
+    downloads(files, view["stem"], "view", view.get("ts"))
     show_report(files["report.html"])
     return True
 
@@ -300,7 +302,7 @@ def _md_bullets(md, lookup):
 
 
 def _open(run, cfg, slug):
-    st.session_state.view = {"path": run["path"], "title": f"{cfg['name']} · {run['name']}", "stem": f"{_stem(cfg)}_{run['name']}"}
+    st.session_state.view = {"path": run["path"], "title": f"{cfg['name']} · {run['name']}", "stem": _stem(cfg), "ts": _ts(run.get("ran_at"), run.get("name"))}
     st.rerun()
 
 
@@ -347,14 +349,14 @@ def _overview(p, can_save, use_ai):
         with b2.popover("Run now", width="stretch", icon=":material/play_arrow:"):
             run = _run_form(p, can_save, use_ai)
         if latest:
-            b3.download_button("Save page", export_html(p, rs), f"{_stem(cfg)}_overview_{date.today().isoformat()}.html", "text/html",
+            b3.download_button("Save page", export_html(p, rs), f"{_stem(cfg)}_overview_{_ts(latest.get('ran_at'), latest.get('name') or latest.get('date'))}.html", "text/html",
                                key=f"save_{slug}", width="stretch", icon=":material/download:",
                                help="This overview as one HTML file to share: opens in any browser, links go to the original sources.")
     if run:
         folder = p["folder"]
         out = folder / "reports" / date.today().isoformat() if can_save else Path(tempfile.mkdtemp(prefix="scan_"))
         _run(run["cfg"], out, run["days"], run["ai"], history_dir=folder / "history" if can_save else None)
-        st.session_state.view = {"path": out, "title": f"{cfg['name']} · {date.today().isoformat()}", "stem": f"{_stem(cfg)}_{date.today().isoformat()}"}
+        st.session_state.view = {"path": out, "title": f"{cfg['name']} · {date.today().isoformat()}", "stem": _stem(cfg), "ts": _now_ts()}
         st.rerun()
 
     t1, t2 = st.tabs(["Overview", "Source list"])
@@ -362,6 +364,22 @@ def _overview(p, can_save, use_ai):
         _source_list(p)
     with t1:
         _overview_main(p, cfg, slug, rs, latest, prev)
+
+
+def _ts(ran_at=None, fallback=None):
+    """Timestamp for file names, sortable and unique per run: YYYY-MM-DD_HHMM (UTC, as runs record it). Runs that
+    recorded no time fall back to their folder name (e.g. 2026-12-08-baseline), which still sorts by date."""
+    try:
+        t = datetime.fromisoformat(str(ran_at).replace("Z", "+00:00"))
+        if t.tzinfo:
+            t = t.astimezone(timezone.utc)
+        return t.strftime("%Y-%m-%d_%H%M")
+    except (TypeError, ValueError):
+        return str(fallback or date.today().isoformat())
+
+
+def _now_ts():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
 
 
 def _stem(cfg):
@@ -431,7 +449,13 @@ def _overview_parts(p, rs, latest, prev):
                      + "</div>" + f"<p class='ss-muted'>{len(new_all)} new sources in all{f'; {more} more relevant changes in the full report' if more > 0 else ''}.</p>")
     else:
         feed_html = f"<p class='ss-muted'>No new relevant sources or trial changes since {e(fmt(prev['date']))}.</p>"
+    unchecked = [i for i in items if i.get("link") == "unchecked"]
+    unchk_html = ("<p class='ss-muted' style='margin:0 0 6px'>These sites limit automated visits, so the check could not finish. "
+                  "That says nothing about the sources: open each link to confirm it yourself.</p><ol class='ss-unchk'>"
+                  + "".join(f"<li><b>{e(i['sid'])}</b> <a href='{e(i['url'])}' target='_blank'>{e(i['title'][:140])} ↗</a></li>" for i in unchecked)
+                  + "</ol>") if unchecked else ""
     return {"items": items, "scr": scr, "brief": brief, "tiles": "<div class='ss-tiles'>" + "".join(tiles) + "</div>", "mix": mix_html,
+            "n_unchecked": len(unchecked), "unchecked": unchk_html,
             "runs": run_labels, "new_html": new_html, "feed": feed_html, "n_feed": len(new_rel) + len(changes),
             "changed_title": f"What changed{' since ' + e(fmt(prev['date'])) if prev else ''}"}
 
@@ -442,6 +466,9 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
         return
     o = _overview_parts(p, rs, latest, prev)
     st.markdown(o["tiles"], unsafe_allow_html=True)
+    if o["n_unchecked"]:
+        with st.expander(f"{o['n_unchecked']} source link{'s' if o['n_unchecked'] != 1 else ''} couldn't be checked automatically: open them yourself"):
+            st.markdown(o["unchecked"], unsafe_allow_html=True)
     a, b = st.columns([1, 1], gap="medium")
     with a, st.container(border=True):
         st.markdown("<h3 class='ss-h3'>Source mix</h3>" + o["mix"], unsafe_allow_html=True)
@@ -601,6 +628,8 @@ def export_html(p, rs=None):
             if prev else o["feed"])
     body = (f"<p class='ss-crumb'>SourceSweep · profile snapshot, {e(date.today().strftime('%b %-d, %Y'))}</p>"
             f"<h1 class='ss-h1'>{e(cfg['name'])}</h1>" + _chips(cfg.get("keywords", []), tail=" · ".join(facts)) + o["tiles"]
+            + (f"<details class='ss-card ss-unchk-box'><summary>{o['n_unchecked']} source link{'s' if o['n_unchecked'] != 1 else ''} "
+               f"couldn't be checked automatically: open them yourself</summary>{o['unchecked']}</details>" if o["n_unchecked"] else "")
             + "<div class='ss-two'>" + card.format("<h3 class='ss-h3'>Source mix</h3>" + o["mix"])
             + card.format(f"<h3 class='ss-h3'>Recent runs</h3><ul class='ss-runs'>{runs}</ul>") + "</div>"
             + card.format(f"<h3 class='ss-h3'>{o['changed_title']}</h3>{o['new_html']}{feed}")
@@ -795,7 +824,7 @@ def _adhoc_tab(use_ai):
                    "restrict": {k: v for k, v in (("text", rtext), ("condition", rcond)) if v}}
             out = Path(tempfile.mkdtemp(prefix="scan_"))
             summary = _run(cfg, out, days, use_ai)
-            st.session_state.adhoc = {"files": files_of(out), "summary": summary, "stem": f"scan_{date.today().isoformat()}"}
+            st.session_state.adhoc = {"files": files_of(out), "summary": summary, "stem": "scan", "ts": _now_ts()}
         res = st.session_state.get("adhoc")
         if res:
             s = res["summary"]
@@ -806,7 +835,7 @@ def _adhoc_tab(use_ai):
             m[0].metric("Sources", s["total"])
             m[1].metric("Directly relevant", s["direct"])
             m[2].metric("Context", s["context"])
-            downloads(res["files"], res["stem"], "adhoc")
+            downloads(res["files"], res["stem"], "adhoc", res.get("ts"))
             show_report(res["files"]["report.html"])
         else:
             st.info("Enter keywords and run a one-off scan. To keep a scan and re-run it, add a profile instead.")
@@ -848,7 +877,7 @@ def _history_tab(root):
             for i, k in ((3, "total"), (4, "direct"), (5, "context")):
                 c[i].markdown("–" if r[k] is None else str(r[k]))
             if c[6].button("Open", key=f"hist_open_{n}", type="primary", width="stretch"):
-                st.session_state.view = {"path": r["path"], "title": f"{p['cfg']['name']} · {r['path'].name}", "stem": f"{p['slug']}_{r['path'].name}"}
+                st.session_state.view = {"path": r["path"], "title": f"{p['cfg']['name']} · {r['path'].name}", "stem": _stem(p["cfg"]), "ts": _ts(r.get("ran_at"), r["path"].name)}
                 st.rerun()
 
 
