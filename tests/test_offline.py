@@ -565,3 +565,91 @@ def test_download_names_sort_by_profile_type_and_time():
     assert webapp._ts("2026-12-08T14:51:07-08:00") == "2026-12-08_2251"
     assert webapp._ts(None, "2026-12-08-baseline") == "2026-12-08-baseline"
     assert webapp._stem({"name": "p16 / HPV testing in OPSCC"}) == "p16-hpv-testing-in-opscc"
+
+
+# ------------------------------------------------------------------ 1.6.0: eligibility, FDA devices, diagnostics
+
+def test_trials_search_eligibility_criteria_and_quote_matching_lines(monkeypatch):
+    seen = []
+    study = {"protocolSection": {
+        "identificationModule": {"nctId": "NCT09999999", "briefTitle": "A drug in head and neck cancer"},
+        "statusModule": {"overallStatus": "RECRUITING", "lastUpdatePostDateStruct": {"date": "2026-11-20"}},
+        "eligibilityModule": {"eligibilityCriteria": "Inclusion Criteria:\n\n* Age 18 or older\n* Documented TGT1-negative disease\n"}}}
+    def fake_get(url, params=None, **kw):
+        seen.append(params)
+        return json.dumps({"studies": [study] if "AREA[EligibilityCriteria]" in params["query.term"] else []}).encode()
+    monkeypatch.setattr(scanner, "get", fake_get)
+    out = scanner.trials(CFG, "2026-10-01")
+    assert any(p["query.term"].startswith("AREA[EligibilityCriteria](") for p in seen)
+    assert [t["id"] for t in out] == ["NCT09999999"] and "TGT1-negative" in out[0]["eligibility"]
+    it = dict(out[0])
+    scanner.matched(CFG, it)
+    assert it["eligibility_hits"] == ["Documented TGT1-negative disease"]
+    assert scanner.eligibility_lines(CFG, "x\n- " + "TGT1 " * 200, width=50)[0].endswith("…")
+
+
+CDX = """<table><tr><th>Device</th></tr>
+<tr><td>TGT1 Dx Kit</td><td>Solid tumors</td><td>ACM-1</td><td>Acme Dx</td><td>TGT1 expression</td><td>P260001 (11/02/2026)</td></tr>
+<tr><td>Other Kit</td><td>Lung</td><td>Drug X</td><td>Other</td><td>EGFR</td><td>P200001 (01/02/2020)</td></tr>
+</table>"""
+
+
+def fda_fake(params):
+    if "device_name" in params["search"]:
+        return {"meta": {"results": {"total": 2}}, "results": [
+            {"k_number": "DEN260001", "decision_code": "DENG", "decision_date": "2026-11-03", "device_name": "TGT1 assay",
+             "applicant": "Acme Dx", "product_code": "QQQ", "openfda": {"device_class": "2"}},
+            {"k_number": "K260002", "decision_code": "SESE", "decision_date": "2026-11-04", "device_name": "TGT1 test",
+             "applicant": "Beta"}]}
+    return {"meta": {"results": {"total": 3}}, "results": [
+        {"pma_number": "P260003", "supplement_number": "", "supplement_type": "", "decision_date": "2026-11-05",
+         "trade_name": "TGT1 PMA test", "applicant": "Gamma", "decision_code": "APPR"},
+        {"pma_number": "P260003", "supplement_number": "S001", "supplement_type": "Real-Time Process",
+         "supplement_reason": "Change Design/Components/Specifications/Material", "decision_date": "2026-11-06"},
+        {"pma_number": "P260003", "supplement_number": "S002", "supplement_type": "180-Day",
+         "supplement_reason": "Labeling Change - Indications/instructions for use", "decision_date": "2026-11-07",
+         "trade_name": "TGT1 PMA test"}]}
+
+
+def test_fda_devices_keep_clearances_approvals_indication_supplements_and_cdx():
+    out = scanner.fda_devices(CFG, "2026-10-01", "2026-12-01", fetch=fda_fake, cdx_html=CDX)
+    by = {i["id"]: i for i in out}
+    assert set(by) == {"DEN260001", "K260002", "P260003", "P260003S002", "P260001"}
+    assert by["DEN260001"]["venue"] == "FDA De Novo" and "denovo.cfm?ID=DEN260001" in by["DEN260001"]["url"]
+    assert by["K260002"]["venue"] == "FDA 510(k)" and by["P260003S002"]["venue"] == "FDA PMA supplement"
+    assert by["P260001"]["venue"] == "FDA companion diagnostic list" and by["P260001"]["date"] == "2026-11-02"
+    assert all(i["kind"] == "fda" for i in out)
+    with pytest.raises(RuntimeError):
+        scanner.fda_devices(CFG, "2026-10-01", "2026-12-01", fetch=fda_fake, cdx_html="<p>moved</p>")
+
+
+def test_fda_keywords_replace_profile_keywords_for_fda_only():
+    asked = []
+    fake = lambda p: (asked.append(p["search"]), {"results": []})[1]
+    cfg = dict(CFG, fda=True, fda_keywords=["target one protein"])
+    scanner.fda_devices(cfg, "2026-10-01", "2026-12-01", fetch=fake, cdx_html=CDX)
+    assert asked and all("target one protein" in s and "TGT1" not in s for s in asked)
+
+
+def test_fda_is_opt_in_per_profile():
+    webapp = pytest.importorskip("sourcesweep.webapp")
+    assert "fda" not in webapp._picked({}) and "fda" in webapp._picked({"fda": True})
+    cfg = webapp._sources_cfg({"name": "x"}, [k for k in webapp.SOURCE_KEYS if k != "news"] )
+    assert cfg["fda"] is True and cfg["skip_sources"] == ["news"]
+    assert "fda" not in webapp._sources_cfg({"fda": True}, ["trials"]) or not webapp._sources_cfg({"fda": True}, ["trials"])["fda"]
+    assert {"fda", "fda_keywords", "type"} <= set(pipeline.PROFILE_FIELDS)
+
+
+def test_diagnostics_profiles_label_the_table_for_tests():
+    from sourcesweep import overview
+    L = overview.labels({"type": "diagnostics"})
+    assert (L["asset"], L["stage"], L["title"]) == ("Test", "Regulatory status", "Key tests & companies")
+    assert overview.labels({})["asset"] == "Asset"
+    head = ["Test", "Manufacturer", "Method", "Regulatory status", "Intended use / specimen", "Latest evidence"]
+    col = {h.lower(): n for n, h in enumerate(head)}
+    row = ["Kit A", "Acme", "HPV DNA PCR", "FDA cleared (510(k))", "Oropharyngeal FFPE", "Sens 95%"]
+    assert {f: overview.pick_field(row, col, f) for f in ("asset", "stage", "trial", "result")} == {
+        "asset": "Kit A", "stage": "FDA cleared (510(k))", "trial": "Oropharyngeal FFPE", "result": "Sens 95%"}
+    ranks = [overview.stage_rank(s) for s in ("FDA cleared", "CE-IVD", "PMA submitted", "Lab-developed test", "Research use only")]
+    assert ranks == sorted(ranks) and ranks[0] == 0
+    assert scanner._is_assets(head + ["Last mention"]) and screen.asset_table_prompt({"type": "diagnostics"})[0] == "Key tests & companies"

@@ -257,6 +257,7 @@ TAGC = {"Trial update": ("#FEF3C7", "#92400E"), "Trial": ("#E0E7FF", "#3730A3"),
 SRC_HOME = {"trials": ("US trials", "https://clinicaltrials.gov/"), "eu_trials": ("EU trials (CTIS)", "https://euclinicaltrials.eu/"),
             "pubmed": ("PubMed", "https://pubmed.ncbi.nlm.nih.gov/"), "preprints": ("Preprints", "https://europepmc.org/"),
             "conferences": ("Conference abstracts", "https://sabcs.org/"),
+            "fda": ("FDA device databases", "https://www.accessdata.fda.gov/scripts/cdrh/devicesatfda/index.cfm"),
             "sec": ("SEC filings", "https://www.sec.gov/edgar/search/"), "press": ("Trade press", "https://news.google.com/"),
             "news": ("News", "https://news.google.com/")}
 e = html.escape
@@ -507,22 +508,31 @@ def _asset_rows(p, latest, items, brief):
     lookup = {i["sid"]: i for i in items}
     head, raw = overview.assets_table(brief, keep_cites=True)
     col = {h.lower(): n for n, h in enumerate(head)}
-    get = lambda r, k: r[col[k]] if k in col and col[k] < len(r) else ""
-    rows = [{"id": "", "asset": get(r, "asset"), "company": get(r, "company"), "mechanism": get(r, "mechanism"),
-             "stage": get(r, "stage"), "trial": get(r, "lead trial"), "result": get(r, "latest result") or get(r, "what happened"),
-             "src": None, "new": False, "last_updated": ""} for r in raw]
+    rows = [dict({f: overview.pick_field(r, col, f) for f in overview.FIELD_NAMES}, id="", src=None, new=False, last_updated="")
+            for r in raw]
     rows.sort(key=lambda r: overview.stage_rank(master._plain(r["stage"])))
     return rows, lookup
 
 
 _NEW = ("#DBEAFE", "#1E40AF")
-ASSET_TITLE = ("<h3 class='ss-h3'>Key assets &amp; companies{n} <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
-               "every program reported so far, most advanced stage first</span></h3>")
-DECK_TITLE = ("<h3 class='ss-h3' style='margin-top:18px'>By asset ({n}) <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
-              "one row per asset with all its trials, for slides</span></h3>")
+ASSET_TITLE = ("<h3 class='ss-h3'>{title}{n} <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
+               "every {what} reported so far, {order}</span></h3>")
+DECK_TITLE = ("<h3 class='ss-h3' style='margin-top:18px'>By {unit} ({n}) <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
+              "one row per {unit} with all its {many}, for slides</span></h3>")
 
 
-def _assets_table_html(rows, lookup):
+def _titles(cfg, n_rows=None, n_groups=None):
+    """Card headings for a profile's type (drug programs or diagnostic tests)."""
+    L = overview.labels(cfg)
+    dx = L["asset"] == "Test"
+    head = ASSET_TITLE.format(title=e(L["title"]), n=f" ({n_rows})" if n_rows else "", what="test and use" if dx else "program",
+                              order="most established status first" if dx else "most advanced stage first")
+    deck = DECK_TITLE.format(unit="test" if dx else "asset", n=n_groups or 0, many="uses" if dx else "trials")
+    return head, deck
+
+
+def _assets_table_html(rows, lookup, L=None):
+    L = L or overview.LABELS["drug"]
     plain = master._plain
 
     def last_cell(r):
@@ -537,17 +547,19 @@ def _assets_table_html(rows, lookup):
         trs += (f"<tr><td><b>{e(plain(r['asset']))}</b>{badge}</td><td>{e(plain(r['company']))}</td>"
                 f"<td>{_cited(r['mechanism'], lookup)}</td><td>{_cited(r['stage'], lookup)}</td><td>{_cited(r['trial'], lookup)}</td>"
                 f"<td>{_cited(r['result'], lookup)}</td><td>{last_cell(r)}</td></tr>")
-    ths = "".join(f"<th>{h}</th>" for h in ("Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Last mention"))
+    ths = "".join(f"<th>{e(L[k])}</th>" for k in ("asset", "company", "mechanism", "stage", "trial", "result")) + "<th>Last mention</th>"
     return f"<div class='ss-scroll'><table class='ss-table ss-assets'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
 
 
-def _deck_parts(rows, lookup):
+def _deck_parts(rows, lookup, L=None):
     """The by-asset table as HTML, plus the same rows flat (for copy and CSV) and as Markdown."""
+    L = L or overview.LABELS["drug"]
     plain = master._plain
     groups = overview.by_asset(rows)
     short = lambda stg: plain(stg).replace("Phase ", "Ph ")
-    trs, md = "", ["| Agent | Company | Stage | Mechanism | Trials | Key results |", "|---|---|---|---|---|---|"]
-    flat = [["Agent", "Company", "Stage", "Mechanism", "Trials", "Key results"]]
+    cols = [L["agent"], L["company"], L["stage"], L["mechanism"], L["trials"], L["results"]]
+    trs, md = "", ["| " + " | ".join(cols) + " |", "|---|---|---|---|---|---|"]
+    flat = [cols]
     for g in groups:
         ps = g["programs"]
         top = ps[0]
@@ -557,16 +569,16 @@ def _deck_parts(rows, lookup):
                  + f"<div style='margin-top:4px'>{_pill(plain(top['stage']), _stage_colors(plain(top['stage'])))}</div>")
         trials = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['trial'], lookup)}</li>" for r in ps if plain(r["trial"]))
         found = [r for r in ps if plain(r["result"]) and not plain(r["result"]).lower().startswith(("no results", "no new results"))]
-        res = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['result'], lookup)}</li>" for r in found) or "<li class='ss-muted'>No results reported yet</li>"
+        res = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['result'], lookup)}</li>" for r in found) or f"<li class='ss-muted'>{e(L['none'])}</li>"
         trs += (f"<tr><td>{agent}</td><td>{_cited(g['mechanism'], lookup) or '<span class=ss-muted>Not stated</span>'}</td>"
                 f"<td><ul class='ss-ul'>{trials}</ul></td><td><ul class='ss-ul'>{res}</ul></td></tr>")
         cells = [g["asset"] + (f" ({g['aliases']})" if g["aliases"] else ""), plain(g["company"]), plain(top["stage"]),
                  plain(g["mechanism"]) or "Not stated",
                  "\n".join(f"{short(r['stage'])}: {plain(r['trial'])}" for r in ps if plain(r["trial"])),
-                 "\n".join(f"{short(r['stage'])}: {plain(r['result'])}" for r in found) or "No results reported yet"]
+                 "\n".join(f"{short(r['stage'])}: {plain(r['result'])}" for r in found) or L["none"]]
         flat.append(cells)
         md.append("| " + " | ".join(c.replace("|", "/").replace("\n", "<br>") for c in cells) + " |")
-    ths = "".join(f"<th>{h}</th>" for h in ("Agent", "Mechanism", "Trials", "Key results"))
+    ths = "".join(f"<th>{e(h)}</th>" for h in (L["agent"], L["mechanism"], L["trials"], L["results"]))
     table = f"<div class='ss-scroll'><table class='ss-table ss-deck'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
     return table, flat, md, len(groups)
 
@@ -575,14 +587,16 @@ def _assets_card(p, slug, latest, items, brief):
     """Key assets in the report's columns, then the same programs grouped one row per asset for slides."""
     rows, lookup = _asset_rows(p, latest, items, brief)
     plain = master._plain
-    st.markdown(ASSET_TITLE.format(n=f" ({len(rows)})" if rows else ""), unsafe_allow_html=True)
+    L = overview.labels(p["cfg"])
+    head, _ = _titles(p["cfg"], len(rows))
+    st.markdown(head, unsafe_allow_html=True)
     if not rows:
-        st.markdown("<p class='ss-muted'>No key assets table yet (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
+        st.markdown(f"<p class='ss-muted'>No {e(L['title'].lower())} table yet (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
         return
-    st.markdown(_assets_table_html(rows, lookup), unsafe_allow_html=True)
+    st.markdown(_assets_table_html(rows, lookup, L), unsafe_allow_html=True)
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Last mention",
+    w.writerow([L[k] for k in ("asset", "company", "mechanism", "stage", "trial", "result")] + ["Last mention",
                 "Source ID", "Source title", "Source link", "Last updated"])
     for r in rows:
         x = r["src"] or {}
@@ -592,8 +606,8 @@ def _assets_card(p, slug, latest, items, brief):
                        icon=":material/download:", help="Every row with its most recent source's title, link and ID.")
     st.caption("Programs a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
                "click it to open the source. All sources are in the Source list tab.")
-    table, flat, md, n = _deck_parts(rows, lookup)
-    st.markdown(DECK_TITLE.format(n=n) + table, unsafe_allow_html=True)
+    table, flat, md, n = _deck_parts(rows, lookup, L)
+    st.markdown(_titles(p["cfg"], len(rows), n)[1] + table, unsafe_allow_html=True)
     c1, c2, c3 = st.columns([1.1, 1, 1.2], gap="small")
     with c1:
         _copy_button(flat, key=f"acopy_{slug}")
@@ -619,7 +633,9 @@ def export_html(p, rs=None):
     prev = after[0] if after else None
     o = _overview_parts(p, rs, latest, prev)
     rows, lookup = _asset_rows(p, latest, o["items"], o["brief"])
-    deck, _, _, n = _deck_parts(rows, lookup) if rows else ("", None, None, 0)
+    L = overview.labels(cfg)
+    deck, _, _, n = _deck_parts(rows, lookup, L) if rows else ("", None, None, 0)
+    a_head, d_head = _titles(cfg, len(rows), n)
     facts = [f"{cfg.get('days', 60)}-day window"] + ([f"runs every {cfg['cadence_days']} days"] if cfg.get("cadence_days") else [])
     css = CSS.replace("<style>", "").replace("</style>", "")
     card = "<section class='ss-card'>{}</section>"
@@ -633,8 +649,8 @@ def export_html(p, rs=None):
             + "<div class='ss-two'>" + card.format("<h3 class='ss-h3'>Source mix</h3>" + o["mix"])
             + card.format(f"<h3 class='ss-h3'>Recent runs</h3><ul class='ss-runs'>{runs}</ul>") + "</div>"
             + card.format(f"<h3 class='ss-h3'>{o['changed_title']}</h3>{o['new_html']}{feed}")
-            + card.format(ASSET_TITLE.format(n=f" ({len(rows)})" if rows else "")
-                          + (_assets_table_html(rows, lookup) + DECK_TITLE.format(n=n) + deck if rows else "<p class='ss-muted'>No key assets table yet.</p>")
+            + card.format(a_head
+                          + (_assets_table_html(rows, lookup, L) + d_head + deck if rows else f"<p class='ss-muted'>No {e(L['title'].lower())} table yet.</p>")
                           + "<p class='ss-muted'>Programs a scan doesn't mention keep their last entry and sources. Source IDs open the original source.</p>"))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -709,7 +725,7 @@ def _source_list(p):
                            key=f"sl_dl_{p['slug']}", icon=":material/download:")
 
 
-SOURCE_KEYS = ("trials", "eu_trials", "pubmed", "preprints", "conferences", "sec", "press", "news")
+SOURCE_KEYS = ("trials", "eu_trials", "pubmed", "preprints", "conferences", "fda", "sec", "press", "news")
 
 
 def _profile_form(p, can_save):
@@ -727,17 +743,15 @@ def _profile_form(p, can_save):
         rtext = c3.text_input("Papers must mention", cfg.get("restrict", {}).get("text", ""), placeholder=EX["text"])
         rcond = c4.text_input("Trials limited to", cfg.get("restrict", {}).get("condition", ""), placeholder=EX["condition"],
                               help="Trials that name one of your keywords as their intervention are kept whatever their condition.")
-        srcs = st.multiselect("Databases", SOURCE_KEYS, [k for k in SOURCE_KEYS if k not in (cfg.get("skip_sources") or [])],
-                              format_func=lambda k: SRC_HOME[k][0])
+        srcs = st.multiselect("Databases", SOURCE_KEYS, _picked(cfg), format_func=lambda k: SRC_HOME[k][0],
+                              help="FDA device databases are off unless chosen: they matter to diagnostics and device profiles.")
         saved = st.form_submit_button("Save profile", type="primary", width="stretch", disabled=not can_save)
     new = dict(cfg, name=name.strip() or cfg.get("name", slug), keywords=split(kws), context=context.strip(), days=int(days),
                restrict={k: v.strip() for k, v in (("text", rtext), ("condition", rcond)) if v.strip()})
     new.pop("cadence_days", None)
-    new.pop("skip_sources", None)
     if cadence:
         new["cadence_days"] = int(cadence)
-    if len(srcs) < len(SOURCE_KEYS):
-        new["skip_sources"] = [k for k in SOURCE_KEYS if k not in srcs]
+    new = _sources_cfg(new, srcs)
     new.pop("slug", None)
     text = json.dumps(new, indent=2, ensure_ascii=False)
     if saved:
@@ -752,13 +766,33 @@ def _profile_form(p, can_save):
     st.download_button("Download profile.json", text, f"{slug}.json", "application/json", width="stretch", key=f"pdl_{slug}")
 
 
+OPT_IN = ("fda",)  # databases a profile turns on ("fda": true), not off
+
+
+def _picked(cfg):
+    """Databases a profile searches: every default one it doesn't skip, plus the opt-in ones it turns on."""
+    skip = set(cfg.get("skip_sources") or [])
+    return [k for k in SOURCE_KEYS if k not in skip and (k not in OPT_IN or cfg.get(k))]
+
+
+def _sources_cfg(cfg, srcs):
+    """The profile keys for a database selection: skip_sources for defaults left out, true/false for opt-ins."""
+    out = {k: v for k, v in cfg.items() if k not in ("skip_sources",) + OPT_IN}
+    skip = [k for k in SOURCE_KEYS if k not in srcs and k not in OPT_IN]
+    if skip:
+        out["skip_sources"] = skip
+    for k in OPT_IN:
+        if k in srcs:
+            out[k] = True
+    return out
+
+
 def _run_form(p, can_save, use_ai):
     """Settings for one run; they don't change the profile. Each run saves the settings it used in run.json."""
     cfg, slug = p["cfg"], p["slug"]
     with st.form(f"run_{slug}", border=False):
         days = st.number_input("Lookback (days)", 7, 400, int(cfg.get("days") or 60), key=f"rd_{slug}")
-        srcs = st.multiselect("Databases", SOURCE_KEYS, [k for k in SOURCE_KEYS if k not in (cfg.get("skip_sources") or [])],
-                              format_func=lambda k: SRC_HOME[k][0], key=f"rs_{slug}")
+        srcs = st.multiselect("Databases", SOURCE_KEYS, _picked(cfg), format_func=lambda k: SRC_HOME[k][0], key=f"rs_{slug}")
         ai = st.toggle("AI screening and briefing", value=use_ai, disabled=not use_ai, key=f"ra_{slug}",
                        help=None if use_ai else "Add an Anthropic API key in the sidebar to turn this on.")
         go = st.form_submit_button("Run scan", type="primary", width="stretch",
@@ -767,7 +801,7 @@ def _run_form(p, can_save, use_ai):
                + ("" if can_save else " The result is shown here but not saved."))
     if not go:
         return None
-    run_cfg = dict(cfg, slug=slug, days=int(days), skip_sources=[k for k in SOURCE_KEYS if k not in srcs])
+    run_cfg = dict(_sources_cfg(cfg, srcs), slug=slug, days=int(days))
     return {"cfg": run_cfg, "days": int(days), "ai": ai}
 
 

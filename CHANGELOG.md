@@ -1,6 +1,23 @@
 # Changelog
 
-## 1.5.2 (unreleased)
+## 1.6.0 (unreleased)
+
+Built for diagnostics and patient-selection work, where the evidence often sits in trial eligibility criteria and FDA device records rather than in papers.
+
+Trials:
+- **Eligibility criteria are searched.** The registry's term search skips eligibility criteria, which is where trials say how patients are selected (for example "documented HPV-negative disease"). Each scan now also searches that field for the profile's keywords. When a trial's criteria name a keyword, the source pack and report quote those lines (up to three) under "Eligibility (lines naming a keyword)".
+
+New source, FDA device records (opt in):
+- **`"fda": true` in a profile** adds FDA device decisions in the scan window: 510(k) clearances and De Novo grants, PMA approvals, PMA supplements that change the indication or labeling (manufacturing and process notices are left out), and entries on FDA's list of cleared or approved companion diagnostics. They appear as the new source type "FDA device record", with links to each FDA database entry.
+- FDA names devices in its own words ("Human Papillomavirus DNA", not "HPV DNA"), so a profile can set **`"fda_keywords"`** to search FDA with different terms. Without it the profile's keywords are used. The restrict text is not applied to FDA records, which rarely name a disease site.
+- In the web app, FDA device records is a checkbox under the profile's databases, off by default.
+- If the companion diagnostic list page changes layout and no rows can be read, the FDA source reports a failure instead of returning nothing silently.
+
+Diagnostics profiles:
+- **`"type": "diagnostics"`** switches the key table to tests: Test, Manufacturer, Method, Regulatory status, Intended use / specimen, Latest evidence. The briefing prompt, report, master table, app overview, Save page and CSV downloads use these columns and the title "Key tests & companies". Drug profiles are unchanged.
+- Regulatory statuses sort with the most established first: approved, cleared or De Novo granted; CE-IVD; submitted; lab-developed or CLIA tests; and research use only or in development last.
+
+## 1.5.2 (2026-12-09)
 
 Data fixes:
 - **PubMed no longer drops older papers on long lookbacks.** Each search kept only its newest 300 records, so a 4-year baseline whose search found 314 lost its 14 oldest papers without any warning. Searches are now paged through every result. E-utilities stops at 9,999 records per search; if a search reaches that, the PubMed status says so (for example "ok (9999); capped at the newest 9,999 of 12,410 records for one search").

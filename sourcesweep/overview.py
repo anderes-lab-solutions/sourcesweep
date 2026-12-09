@@ -11,8 +11,8 @@ from pathlib import Path
 from .scanner import norm_date
 
 KIND_LABEL = {"trial": "US trial", "eu_trial": "EU trial", "paper": "Paper", "preprint": "Preprint",
-              "abstract": "Conference abstract", "sec": "SEC filing", "press": "Trade press", "news": "News"}
-TAG = {"trial": "Trial", "eu_trial": "Trial", "paper": "Paper", "preprint": "Preprint", "abstract": "Abstract", "sec": "Filing",
+              "abstract": "Conference abstract", "fda": "FDA device record", "sec": "SEC filing", "press": "Trade press", "news": "News"}
+TAG = {"trial": "Trial", "eu_trial": "Trial", "paper": "Paper", "preprint": "Preprint", "abstract": "Abstract", "fda": "FDA", "sec": "Filing",
        "press": "Press", "news": "News"}
 
 
@@ -112,7 +112,7 @@ def assets_table(brief, keep_cites=False):
     """The Key assets & companies table from a briefing: (header, rows), citations stripped unless keep_cites."""
     lines = brief.splitlines()
     try:
-        start = next(n for n, l in enumerate(lines) if re.match(r"^#{2,3}\s+key assets", l.strip(), re.I))
+        start = next(n for n, l in enumerate(lines) if re.match(r"^#{2,3}\s+key (assets|tests)", l.strip(), re.I))
     except StopIteration:
         return [], []
     rows = []
@@ -169,7 +169,8 @@ def mix(items, scr):
 
 
 _STAGES = [  # (rank, pattern), checked in order; lower rank = more advanced
-    (0, r"approv|marketed|launched|commerciali[sz]ed"),
+    (0, r"approv|marketed|launched|commerciali[sz]ed|\bcleared\b|authori[sz]ed|de novo (granted|authori)"),
+    (0.5, r"\bce[- ]?(ivd|mark|marked)\b|\bivdr\b"),
     (1, r"\bfiled\b|\bfiling\b|\bs?nda\b|\bs?bla\b|\bmaa\b|submitted|under review|priority review"),
     (2.5, r"(phase|ph\.?)\s*(2\s*/\s*3|ii\s*/\s*iii)\b"),
     (2, r"(phase|ph\.?)\s*(3|iii)\b|pivotal|registrational"),
@@ -177,7 +178,41 @@ _STAGES = [  # (rank, pattern), checked in order; lower rank = more advanced
     (3, r"(phase|ph\.?)\s*(2[ab]?|ii)\b"),
     (5, r"(phase|ph\.?)\s*(1[ab]?|i)\b|first[- ]in[- ]human"),
     (6, r"preclinical|ind[- ]enabling|discovery"),
+    # Diagnostics (regulatory status column): a lab-developed or CLIA test is in clinical use without FDA review;
+    # research-use and in-development tests rank with preclinical programs.
+    (1.5, r"\bldts?\b|lab(oratory)?[- ]developed|\bclia\b"),
+    (6, r"research use|\bruo\b|in development|in validation|investigational"),
 ]
+
+
+# Asset table columns. Drug profiles use the first names; "type": "diagnostics" profiles track tests, whose table uses
+# the second set. Both map to the same fields, so the master table, matching and ranking work the same way.
+FIELD_NAMES = {
+    "asset": ("asset", "test"),
+    "company": ("company", "manufacturer"),
+    "mechanism": ("mechanism", "method"),
+    "stage": ("stage", "regulatory status"),
+    "trial": ("lead trial", "trial", "intended use / specimen", "intended use"),
+    "result": ("latest result", "what happened", "latest evidence"),
+}
+LABELS = {
+    "drug": {"asset": "Asset", "company": "Company", "mechanism": "Mechanism", "stage": "Stage", "trial": "Lead trial",
+             "result": "Latest result", "title": "Key assets & companies", "agent": "Agent", "trials": "Trials",
+             "results": "Key results", "none": "No results reported yet"},
+    "diagnostics": {"asset": "Test", "company": "Manufacturer", "mechanism": "Method", "stage": "Regulatory status",
+                    "trial": "Intended use / specimen", "result": "Latest evidence", "title": "Key tests & companies",
+                    "agent": "Test", "trials": "Intended use", "results": "Key evidence", "none": "No performance data reported yet"},
+}
+
+
+def labels(cfg):
+    """Asset table column names for a profile ("type": "diagnostics" for tests; anything else is a drug profile)."""
+    return LABELS["diagnostics" if (cfg or {}).get("type") == "diagnostics" else "drug"]
+
+
+def pick_field(row, col, field):
+    """A row's cell for one field, whichever column name the table used."""
+    return next((row[col[n]] for n in FIELD_NAMES[field] if n in col and col[n] < len(row) and row[col[n]].strip()), "")
 
 
 def stage_rank(stage):
@@ -203,9 +238,7 @@ def ranked_assets(brief, top=None):
     sids = [(re.findall(r"S\d+", r[lm]) or [""])[0] if lm is not None and lm < len(r) else "" for r in raw]
     col = {h.lower(): n for n, h in enumerate(head)}
     get = lambda r, *names: next((r[col[n]] for n in names if n in col and col[n] < len(r) and r[col[n]]), "")
-    rows = [{"asset": get(r, "asset"), "company": get(r, "company"), "mechanism": get(r, "mechanism"),
-             "stage": get(r, "stage"), "trial": get(r, "lead trial", "trial"),
-             "result": get(r, "latest result", "what happened"), "last": get(r, "last mention"), "last_sid": sid}
+    rows = [dict({f: pick_field(r, col, f) for f in FIELD_NAMES}, last=get(r, "last mention"), last_sid=sid)
             for r, sid in zip(body, sids)]
     rows = [r for r in rows if r["asset"]]
     ordered = sorted(enumerate(rows), key=lambda x: (stage_rank(x[1]["stage"]), x[0]))

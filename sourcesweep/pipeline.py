@@ -76,7 +76,7 @@ def run(cfg, out, days=None, use_ai=True, history_dir=None, progress=print, hub=
     return summary
 
 
-PROFILE_FIELDS = ("name", "keywords", "context", "restrict", "days", "cadence_days", "skip_sources")
+PROFILE_FIELDS = ("name", "type", "keywords", "context", "restrict", "days", "cadence_days", "skip_sources", "fda", "fda_keywords")
 
 
 def settings(cfg, days, ai):

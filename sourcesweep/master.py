@@ -23,7 +23,7 @@ from .track import _key
 
 JSON_FILE, MD_FILE = "sources_master.json", "sources_master.md"
 ASSETS_JSON, ASSETS_MD = "assets_master.json", "assets_master.md"
-KIND = {"trial": "US trial", "eu_trial": "EU trial", "paper": "Paper", "preprint": "Preprint", "abstract": "Conference abstract", "sec": "SEC filing",
+KIND = {"trial": "US trial", "eu_trial": "EU trial", "paper": "Paper", "preprint": "Preprint", "abstract": "Conference abstract", "fda": "FDA device record", "sec": "SEC filing",
         "press": "Trade press", "news": "News"}
 REL = {3: "direct", 2: "context", 1: "tangential", 0: "off-topic"}
 
@@ -184,15 +184,13 @@ def update_assets(history_dir, brief, items, run_name):
     to_m = lambda t: re.sub(r"\[((?:S\d+\s*,?\s*)+)\]",
                             lambda g: "[" + ", ".join(x for x in (mid.get(s) for s in re.findall(r"S\d+", g.group(1))) if x) + "]"
                             if any(mid.get(s) for s in re.findall(r"S\d+", g.group(1))) else "", t)
+    from .overview import pick_field
     col = {h.lower(): n for n, h in enumerate(head)}
-    pick = lambda r, *names: next((r[col[n]] for n in names if n in col and col[n] < len(r) and r[col[n]].strip()), "")
     if run_name not in m["runs"]:
         m["runs"].append(run_name)
     from .overview import stage_rank
     added = updated = 0
-    run_rows = [{"asset": to_m(pick(r, "asset")), "company": to_m(pick(r, "company")), "mechanism": to_m(pick(r, "mechanism")),
-                 "stage": to_m(pick(r, "stage")), "trial": to_m(pick(r, "lead trial", "trial")),
-                 "result": to_m(pick(r, "latest result", "what happened"))} for r in raw]
+    run_rows = [{f: to_m(pick_field(r, col, f)) for f in FIELDS} for r in raw]
     run_rows = [x for x in run_rows if _plain(x["asset"])]
     existing = list(m["rows"])
     for new in run_rows:
@@ -215,8 +213,15 @@ def update_assets(history_dir, brief, items, run_name):
         updated += 1
     history_dir.mkdir(parents=True, exist_ok=True)
     (history_dir / ASSETS_JSON).write_text(json.dumps(m, indent=1))
-    (history_dir / ASSETS_MD).write_text(assets_markdown(m, src))
+    (history_dir / ASSETS_MD).write_text(assets_markdown(m, src, _profile(history_dir)))
     return {"added": added, "updated": updated, "total": len(m["rows"])}
+
+
+def _profile(history_dir):
+    try:
+        return json.loads((Path(history_dir).parent / "profile.json").read_text())
+    except (OSError, ValueError):
+        return {}
 
 
 def ranked(m):
@@ -251,13 +256,15 @@ def latest_source(row, sources_by_mid):
     return max(got, key=lambda e: norm_date(e.get("date", "")) or "") if got else None
 
 
-def assets_markdown(m, src):
+def assets_markdown(m, src, cfg=None):
+    from .overview import labels
+    L = labels(cfg)
     by_mid = {e["mid"]: e for e in src.values()}
     cell = lambda t: str(t or "").replace("|", "/").replace("\n", " ")
     lines = ["# Master asset table",
              f"{len(m['rows'])} programs from {len(m['runs'])} run{'s' if len(m['runs']) != 1 else ''}, most advanced stage first. "
              "Citations are master source IDs (M#, see sources_master.md). Rows not reported by the latest scan keep their last entry.", "",
-             "| ID | Asset | Company | Mechanism | Stage | Lead trial | Latest result | Most recent source | First seen | Last updated |",
+             f"| ID | {L['asset']} | {L['company']} | {L['mechanism']} | {L['stage']} | {L['trial']} | {L['result']} | Most recent source | First seen | Last updated |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for r in ranked(m):
         e = latest_source(r, by_mid)
