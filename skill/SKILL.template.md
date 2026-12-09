@@ -7,7 +7,7 @@ description: "Run a SourceSweep competitive landscape scan (also called a landsc
 
 <!-- Built from https://github.com/anderes-lab-solutions/sourcesweep (v__VERSION__). Copyright 2026 Tegan Anderes / Anderes Lab Solutions. GNU AGPL-3.0-only; keep this attribution (see NOTICE). Edit skill/SKILL.template.md and sourcesweep/scanner.py, then run tools/build_skill.py. -->
 
-Targeted pre-scrape for any set of search keywords. A bundled script searches seven public sources
+Targeted pre-scrape for any set of search keywords. A bundled script searches eight public sources
 over a lookback window (default 60 days). You then screen every source for relevance, write a
 briefing that cites sources as [S#], and publish an HTML report the user can browse and open links from.
 
@@ -19,9 +19,13 @@ Sources:
 - **sec**: SEC EDGAR full-text search (8-K decks and press releases, 10-Q, S-1, S-4, 424B). Pipeline changes, program cuts, IND timing and deal disclosures. The script pulls short excerpts around each keyword mention
 - **press**: trade press and wires (Fierce Biotech, Endpoints, BioSpace, STAT, BioPharma Dive, GlobeNewswire, Business Wire, PR Newswire) through a site-restricted Google News search that matches article text, not just titles
 - **news**: general Google News, title-matched; items already found by **press** are dropped
+- **conferences**: abstracts from meeting websites the script knows (SABCS 2026 so far), only when their abstracts are public during the window; kept when they match a keyword
 
-Not covered: patents (no keyless official API; Google Patents scraping is off-limits) and conference
-abstracts (no open API). For those, suggest a targeted web search around meeting dates.
+Not covered: patents (no keyless official API; Google Patents scraping is off-limits) and meetings the script
+cannot read. For those, suggest a targeted web search around meeting dates.
+
+Matching: "target + class" keywords (CDK2 inhibitor) also match CDK2i, CDK2/4/6 inhibitor, CDK2-selective inhibitor
+and similar; those sources are labelled "(variant)" in the index. Hyphens and plurals don't matter.
 
 ## Keywords come from the user
 

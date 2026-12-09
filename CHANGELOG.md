@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.0 (unreleased)
+
+Conference abstracts:
+- New source, `conferences`: abstracts from meeting websites, searched when a meeting's abstracts are public during the scan window. Starts with SABCS 2026 (its public session pages); meetings are listed in `MEETINGS` in scanner.py and added one at a time. Matched abstracts become sources of the new type "Conference abstract", with the meeting, session, presentation number and date, and go through screening and the briefing like any other source.
+- When an abstract's journal record (same title) is in the pack, only the journal record is kept.
+- Skip it per profile with `"skip_sources": ["conferences"]`.
+
+Keyword matching:
+- "Target + drug class" keywords (CDK2 inhibitor, PKMYT1 inhibitor, CDK2 degrader) also match the standard ways papers write them: CDK2i, CDK2/4/6 inhibitor, CDK4/CDK2 degrader, CDK2-selective inhibitor, inhibitor of CDK2, CDK2 inhibition. The target must match exactly (CDK2 never matches CDK20 or CDK12). Variants are used only to match fetched text, never to widen database queries; such matches are labelled "(variant)".
+- Keywords match regardless of hyphens or spacing between words (fault injection = fault-injection) and match plurals (CDK2 inhibitors).
+- On the existing CCNE1, PI3K, KRAS and Claudin packs, 48 of 53 newly matched sources were scored directly relevant or context. On SABCS 2026, the CCNE1 profile now matches 18 abstracts instead of 13, including the CULMINATE-2 Phase 3 (a CDK2/4/6 inhibitor) and ORION-1.
+
 ## 1.4.2 (2026-12-02)
 
 Profile homepage:

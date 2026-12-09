@@ -92,16 +92,17 @@ trade-press list is configurable, and the trial registries can be skipped for no
 | SEC filings | EDGAR full-text search | 8-K decks and releases, 10-Q, 10-K, S-1, with short excerpts |
 | Trade press | Google News, site-restricted | Fierce, Endpoints, BioSpace, STAT, BioPharma Dive, wires |
 | News | Google News | Title-matched; duplicates of trade press dropped |
+| Conference abstracts | Meeting websites | Meetings with public abstracts in the scan window (SABCS 2026 so far) |
 
 All are public and keyless, searched on a best-effort basis. Read the [data source notes](https://github.com/anderes-lab-solutions/sourcesweep/blob/main/docs/data-sources.md)
-for coverage gaps and terms of use. Patents and conference abstracts are not covered: neither has an
-open, keyless API.
+for coverage gaps and terms of use. Patents are not covered (no open, keyless API), and conference abstracts only
+for the meetings the engine knows how to read.
 
 ## How this differs from hosted trackers
 
 - **Every claim is cited** to a numbered source you can open, and the briefing is told never to add facts that aren't in the sources.
 - **Your keywords, not a fixed taxonomy.** Any target, mechanism, biomarker or modality.
-- **Seven source types in one pass**, including EU trials, SEC filing excerpts and trade press.
+- **Eight source types in one pass**, including EU trials, SEC filing excerpts and trade press.
 - **The source pack** lets you keep asking questions of the same evidence with any AI assistant.
 - **You run it.** In your own Claude account, on your machine, or in your own GitHub repo. Nothing goes through a third-party service.
 

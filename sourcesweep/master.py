@@ -23,7 +23,7 @@ from .track import _key
 
 JSON_FILE, MD_FILE = "sources_master.json", "sources_master.md"
 ASSETS_JSON, ASSETS_MD = "assets_master.json", "assets_master.md"
-KIND = {"trial": "US trial", "eu_trial": "EU trial", "paper": "Paper", "preprint": "Preprint", "sec": "SEC filing",
+KIND = {"trial": "US trial", "eu_trial": "EU trial", "paper": "Paper", "preprint": "Preprint", "abstract": "Conference abstract", "sec": "SEC filing",
         "press": "Trade press", "news": "News"}
 REL = {3: "direct", 2: "context", 1: "tangential", 0: "off-topic"}
 

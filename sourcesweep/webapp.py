@@ -253,6 +253,7 @@ TAGC = {"Trial update": ("#FEF3C7", "#92400E"), "Trial": ("#E0E7FF", "#3730A3"),
         "News": ("#F3F4F6", "#374151")}
 SRC_HOME = {"trials": ("US trials", "https://clinicaltrials.gov/"), "eu_trials": ("EU trials (CTIS)", "https://euclinicaltrials.eu/"),
             "pubmed": ("PubMed", "https://pubmed.ncbi.nlm.nih.gov/"), "preprints": ("Preprints", "https://europepmc.org/"),
+            "conferences": ("Conference abstracts", "https://sabcs.org/"),
             "sec": ("SEC filings", "https://www.sec.gov/edgar/search/"), "press": ("Trade press", "https://news.google.com/"),
             "news": ("News", "https://news.google.com/")}
 e = html.escape
@@ -308,7 +309,7 @@ def _tile(label, value, foot, foot_color="#4B5563", value_color="#111827"):
 
 
 def _verified_tile(links, n, state, ok, total, failed_html):
-    """Every source found is opened once during the scan; the 7 databases must all have answered too."""
+    """Every source found is opened once during the scan; every searched database must have answered too."""
     if links is None:
         return _tile("Databases searched", f"{ok} / {total}", "Source links not checked in this run" if state == "verified"
                      else f"Not reached: {failed_html}", foot_color="#4B5563" if state == "verified" else "#B91C1C")
@@ -604,7 +605,7 @@ def _source_list(p):
                            key=f"sl_dl_{p['slug']}", icon=":material/download:")
 
 
-SOURCE_KEYS = ("trials", "eu_trials", "pubmed", "preprints", "sec", "press", "news")
+SOURCE_KEYS = ("trials", "eu_trials", "pubmed", "preprints", "conferences", "sec", "press", "news")
 
 
 def _profile_form(p, can_save):
