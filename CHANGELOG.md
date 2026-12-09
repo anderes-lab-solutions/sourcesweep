@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.1 (unreleased)
+## 1.5.1 (2026-12-08)
 
 Web app:
 - **Save page**: a button next to Profile and Run now downloads the profile's overview as one self-contained HTML file (tiles, source mix, recent runs, what changed with the AI briefing, key assets and the by-asset table). It opens in any browser without the app, every source ID links to the original, and it prints cleanly. Use it to show a client the latest scan and the master asset table.
