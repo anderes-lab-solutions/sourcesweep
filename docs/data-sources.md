@@ -14,11 +14,12 @@ is reported in the report header and the rest of the scan continues.
 | SEC EDGAR | Full-text search (`efts.sec.gov`) | Filing text, per keyword | The SEC requires a User-Agent with contact details and allows up to 10 requests a second. Amendments of the same filing are collapsed |
 | Trade press | Google News RSS, `site:` restricted | Article text as indexed by Google News | Default sites: fiercebiotech.com, endpts.com, biospace.com, statnews.com, biopharmadive.com, globenewswire.com, businesswire.com, prnewswire.com. Headlines only, no article text |
 | News | Google News RSS | Keyword must appear in the headline | Stories already found as trade press are dropped |
+| Conference abstracts | The meeting's own public session pages | Abstract title and text | Only meetings in the engine's meeting list (`MEETINGS` in scanner.py; SABCS 2026 so far) whose abstracts are public during the scan window. About 80 pages are read for SABCS, one at a time. An abstract is dropped when its journal record (same title) is in the pack |
 
 ## Not covered
 
 - **Patents.** No keyless official API. Scraping Google Patents is not allowed.
-- **Conference abstracts.** No open API. Run a targeted web search around meeting dates.
+- **Conference abstracts from other meetings.** Each meeting publishes abstracts differently, so meetings are added one at a time (see `MEETINGS`). For a meeting not on the list, run a targeted web search around its dates.
 - **WHO ICTRP.** No public API.
 - **Full news articles.** Only headlines and links.
 
@@ -28,3 +29,12 @@ Abstracts, filings and articles belong to their publishers. The source pack keep
 you can work with it internally. Reports link to the originals. Don't republish source packs. The
 `--no-abstracts` option and the public-repo workflow leave abstracts out of anything that is posted
 publicly.
+
+## Keyword matching
+
+Keywords match regardless of hyphens or spacing between words (fault injection = fault-injection), drug codes match
+with or without their hyphen (SNV-4818 = SNV4818), and a keyword ending in a word also matches its plural. A keyword
+shaped "target + drug class" (CDK2 inhibitor, CDK2 degrader) also matches the standard ways papers write it: CDK2i,
+CDK2/4/6 inhibitor, CDK2-selective inhibitor, inhibitor of CDK2, CDK2 inhibition. The target must match exactly, so
+CDK2 never matches CDK20 or CDK12. These variants are used only to match text already fetched, never to widen a
+database query, and sources matched this way are labelled "(variant)".

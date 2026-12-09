@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SourceSweep: US + EU trials, PubMed, preprints, SEC filings, trade press and news
+"""SourceSweep: US + EU trials, PubMed, preprints, conference abstracts, SEC filings, trade press and news
 for a set of search keywords. Standard library only, so the same file runs inside a Claude skill.
 
 Copyright (C) 2026 Tegan Anderes / Anderes Lab Solutions.
@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.4.2"
+__version__ = "1.5.0"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -32,7 +32,8 @@ HOSTS = {"trials": "https://clinicaltrials.gov/api/v2/studies?pageSize=1",
          "preprints": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=test&format=json&pageSize=1",
          "news": "https://news.google.com/rss/search?q=test",
          "eu_trials": "https://euclinicaltrials.eu/ctis-public-api/search",
-         "sec": "https://efts.sec.gov/LATEST/search-index?q=%22CDK2%22"}
+         "sec": "https://efts.sec.gov/LATEST/search-index?q=%22CDK2%22",
+         "conferences": "https://sabcs.org/robots.txt"}
 PRESS_SITES = ["fiercebiotech.com", "endpts.com", "biospace.com", "statnews.com", "biopharmadive.com",
                "globenewswire.com", "businesswire.com", "prnewswire.com"]
 ACTIVE = {"RECRUITING", "NOT_YET_RECRUITING", "ACTIVE_NOT_RECRUITING", "ENROLLING_BY_INVITATION"}
@@ -149,11 +150,43 @@ def search_terms(keywords):
     return out
 
 
+def _words(term):
+    """A multi-word keyword with any hyphen or spacing between its words: fault injection = fault-injection."""
+    return r"[-\s]+".join(re.escape(w) for w in re.split(r"[-\s]+", term.strip()) if w)
+
+
 def kw_pattern(term):
-    """Regex for a keyword that ignores a hyphen or space between a code's letters and digits."""
+    """Regex for a keyword that ignores a hyphen or space between a code's letters and digits (SNV-4818 = SNV4818)
+    and between words (fault injection = fault-injection), and accepts a plural on the last word."""
     m = _CODE.match(term.strip())
-    body = re.escape(m.group(1)) + r"[-\s]?" + re.escape(m.group(2)) if m else re.escape(term)
+    body = re.escape(m.group(1)) + r"[-\s]?" + re.escape(m.group(2)) if m else _words(term)
+    if not m and re.search(r"[a-z]$", term.strip()) and not term.strip().endswith("s"):
+        body += "s?"
     return r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])"
+
+
+# "<target> <drug class>" keywords, e.g. CDK2 inhibitor, PKMYT1 inhibitor, CDK2 degrader.
+_TARGET_CLASS = re.compile(r"^([A-Z][A-Za-z0-9]*\d[A-Za-z0-9]*|[A-Z]{2,}[A-Z0-9]*)\s+(inhibitor|degrader|antagonist|agonist)s?$")
+
+
+def variant_pattern(term):
+    """Other standard spellings of a "<target> <class>" keyword, or None for any other keyword. The target must
+    match exactly (CDK2 never matches CDK20 or CDK12). Accepted: CDK2i (inhibitors only), CDK2/4/6 inhibitor,
+    CDK4/CDK2 degrader, CDK2-selective inhibitor, CDK2-targeted degrader, inhibitor of CDK2, CDK2 inhibition.
+    Used only to match text already fetched, never to widen a database query."""
+    m = _TARGET_CLASS.match(term.strip())
+    if not m:
+        return None
+    tgt, cls = re.escape(m.group(1)), m.group(2)
+    tok = r"[A-Za-z]*\d+[A-Za-z]?"  # other members of a slash list: 4, 6, CDK4, CDK6
+    alts = [rf"(?:{tok}/)+{tgt}(?:/{tok})*[-\s]+{cls}s?", rf"{tgt}(?:/{tok})+[-\s]+{cls}s?",
+            rf"{tgt}[-\s](?:selective|specific|targeted|targeting|directed)[-\s]+{cls}s?",
+            rf"{cls}s?\s+of\s+{tgt}"]
+    if cls == "inhibitor":
+        alts += [rf"{tgt}is?", rf"{tgt}[-\s]inhibition"]
+    if cls == "degrader":
+        alts += [rf"{tgt}[-\s]degradation"]
+    return r"(?<![A-Za-z0-9/])(?:" + "|".join(alts) + r")(?![A-Za-z0-9/])"
 
 
 _GENERIC = re.compile(r"\b(advanced|metastatic|locally|recurrent|refractory|relapsed|unresectable|solid|tumou?rs?|cancers?|neoplasms?|"
@@ -441,21 +474,114 @@ def trade_press(cfg, days):
     return items
 
 
+# ------------------------------------------------------------------ conference abstracts
+
+# Meetings whose abstracts are public on their own website before the journal supplement exists. A meeting is
+# searched when its abstracts are public during the scan window (public <= end of window, meeting end >= start).
+# Add a meeting by giving its dates and an adapter that can read its site.
+MEETINGS = [
+    {"name": "SABCS 2026", "public": "2026-11-23", "start": "2026-12-08", "end": "2026-12-11", "adapter": "sabcs",
+     "sitemap": "https://sabcs.org/event-sitemap.xml", "path": "/events/2026/"},
+]
+
+
+def _html_text(h):
+    import html as _h
+    return _h.unescape(re.sub(r"\s+", " ", TAG.sub(" ", h or ""))).strip()
+
+
+def sabcs_abstracts(meeting, pages=None, log=None):
+    """Every abstract on a SABCS year's session pages (one WordPress page per session, each abstract under a
+    presentation number). `pages` maps URL -> HTML, for tests; otherwise the pages are fetched (about 80)."""
+    if pages is None:
+        smap = get(meeting["sitemap"], ua="Mozilla/5.0 (compatible; " + UA_NAME + ")").decode("utf-8", "ignore")
+        urls = sorted(set(u for u in re.findall(r"https://[^\s<\]]+", smap) if meeting["path"] in u))
+        pages = {}
+        for u in urls:
+            try:
+                pages[u] = get(u, ua="Mozilla/5.0 (compatible; " + UA_NAME + ")").decode("utf-8", "ignore")
+            except Exception as e:
+                (log or (lambda m: None))(f"conferences: could not read {u}: {e}")
+            time.sleep(0.3)
+    out = []
+    for url, h in pages.items():
+        t = re.search(r"<title>(.*?)</title>", h, re.S)
+        session = _html_text(t.group(1)).split(" - ")[0] if t else ""
+        d = re.search(r"dates=(\d{4})(\d{2})(\d{2})T", h)
+        day = f"{d.group(1)}-{d.group(2)}-{d.group(3)}" if d else meeting["start"]
+        for blk in re.split(r'<p class="presentation-number">', h)[1:]:
+            num = _html_text(blk.split("</p>", 1)[0]).replace("Presentation number", "").strip()
+            ti = re.search(r'<h3 class="session-title">(.*?)</h3>', blk, re.S)
+            pres = re.search(r"</h3>\s*<p>(.*?)</p>", blk, re.S)
+            body = blk.split('class="accordion-block-panel', 1)[-1] if "accordion-block-panel" in blk else ""
+            text = _html_text(re.sub(r"^[^>]*>", "", body))
+            out.append({"kind": "abstract", "id": f"{meeting['name']} {num}", "url": url, "title": _html_text(ti.group(1)) if ti else num,
+                        "venue": f"{meeting['name']} · {session}", "date": day, "number": num, "meeting": meeting["name"],
+                        "authors": _html_text(pres.group(1)) if pres else "", "abstract": text[:6000]})
+    return out
+
+
+ADAPTERS = {"sabcs": sabcs_abstracts}
+
+
+def conferences(cfg, start, end, log=None, meetings=None, pages=None):
+    """Abstracts from meetings in MEETINGS whose abstracts are public during the window, kept only when they
+    match the profile's keywords (or a spelling variant). Results carry the meeting name, session and number."""
+    out, used = [], []
+    for m in meetings if meetings is not None else MEETINGS:
+        if not (m["public"] <= end and m["end"] >= start):
+            continue
+        used.append(m["name"])
+        for a in ADAPTERS[m["adapter"]](m, pages=pages, log=log):
+            found, _ = match_text(cfg, a["title"] + " " + a["abstract"])
+            if found:
+                out.append(a)
+    if log:
+        log(f"conferences: {', '.join(used) or 'no meeting with public abstracts in the window'}")
+    return out
+
+
+def drop_published_abstracts(items):
+    """When a conference abstract's journal record (paper or preprint with the same title) is also in the pack,
+    keep the journal record only."""
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+    pub = {norm(i["title"]) for i in items if i["kind"] in ("paper", "preprint")}
+    return [i for i in items if not (i["kind"] == "abstract" and norm(i["title"]) in pub)]
+
+
 def news_key(title):
     return re.sub(r"\W+", " ", re.sub(r"\s+-\s+[^-]+$", "", title).lower()).strip()
 
 
 # ------------------------------------------------------------------ matching & output
 
+def match_text(cfg, text):
+    """(keywords found, keywords found only through a spelling variant) in a piece of text."""
+    found, via = [], []
+    for t in cfg["keywords"]:
+        if re.search(kw_pattern(t), text, re.I):
+            found.append(t)
+        else:
+            v = variant_pattern(t)
+            if v and re.search(v, text, re.I):
+                found.append(t); via.append(t)
+    return found, via
+
+
 def matched(cfg, item):
     text = " ".join([item["title"], item.get("abstract", "")] + item.get("conditions", []) + item.get("interventions", []))
-    hit = lambda t: re.search(kw_pattern(t), text, re.I)
-    return [t for t in cfg["keywords"] if hit(t)]
+    found, via = match_text(cfg, text)
+    if via:
+        item["matched_variant"] = via
+    else:
+        item.pop("matched_variant", None)
+    return found
 
 
 def label(item):
     fallback = {"trial": "(registry fields)", "eu_trial": "(registry fields)", "press": "(in article text)"}
-    return ", ".join(item["matched"]) or fallback.get(item["kind"], "(none in text)")
+    via = set(item.get("matched_variant") or [])
+    return ", ".join(f"{k} (variant)" if k in via else k for k in item["matched"]) or fallback.get(item["kind"], "(none in text)")
 
 
 COMMENT_TYPES = {"Comment", "Editorial", "News", "Letter"}
@@ -483,7 +609,7 @@ def link_commentaries(items):
 
 def write(cfg, items, status, start, end, out):
     out.mkdir(parents=True, exist_ok=True)
-    kind_order = {"trial": 0, "eu_trial": 1, "paper": 2, "preprint": 3, "sec": 4, "press": 5, "news": 6}
+    kind_order = {"trial": 0, "eu_trial": 1, "paper": 2, "preprint": 3, "abstract": 4, "sec": 5, "press": 6, "news": 7}
     items.sort(key=lambda i: (kind_order[i["kind"]], -len(i["matched"]), i["title"]))
     for n, it in enumerate(items, 1):
         it["sid"] = f"S{n}"
@@ -498,7 +624,7 @@ def write(cfg, items, status, start, end, out):
     (out / "index.md").write_text("\n".join(idx) + "\n")
     L = [f"# Source pack: {cfg['name']}", f"Window: {start} to {end} · generated {date.today()} with SourceSweep ({REPO_URL})", "",
          "## How to use this file",
-         "Pre-screened US/EU clinical trials, papers, preprints, SEC filings, trade press and news with abstracts and links. Answer only from these "
+         "Pre-screened US/EU clinical trials, papers, preprints, conference abstracts, SEC filings, trade press and news with abstracts and links. Answer only from these "
          "sources and cite IDs like [S12]. Abstracts belong to their publishers; follow links for full text.", "",
          "## Scope", cfg.get("context", ""), "", f"## Sources ({len(items)})"]
     for i in items:
@@ -954,7 +1080,7 @@ __BRIEF__
 const D = JSON.parse(document.getElementById("data").textContent);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe = u => /^https:\/\//.test(u || "") ? u : "";
-const KIND = {trial:"US trial", eu_trial:"EU trial", paper:"Paper", preprint:"Preprint", sec:"SEC filing", press:"Trade press", news:"News"};
+const KIND = {trial:"US trial", eu_trial:"EU trial", paper:"Paper", preprint:"Preprint", abstract:"Conference abstract", sec:"SEC filing", press:"Trade press", news:"News"};
 const REL = {3:"Directly relevant", 2:"Context", 1:"Tangential", 0:"Off-topic"};
 const TAG = {3:"Direct", 2:"Context", 1:"Tangential", 0:"Off-topic"};
 const SRC = {trials:["US trials (ClinicalTrials.gov)","https://clinicaltrials.gov/"], eu_trials:["EU trials (CTIS)","https://euclinicaltrials.eu/"],
@@ -1132,7 +1258,7 @@ def scan(cfg, days, out, log=None):
     sources = {"trials": lambda: trials(qcfg, start), "eu_trials": lambda: eu_trials(qcfg, start),
                "pubmed": lambda: pubmed(qcfg, days), "preprints": lambda: preprints(qcfg, start, end),
                "sec": lambda: sec_filings(qcfg, start, end), "press": lambda: trade_press(qcfg, days),
-               "news": lambda: news(qcfg, days)}
+               "news": lambda: news(qcfg, days), "conferences": lambda: conferences(cfg, start, end, log)}
     skip = set(cfg.get("skip_sources") or [])
     for name, fn in sources.items():
         if name in skip:
@@ -1144,6 +1270,7 @@ def scan(cfg, days, out, log=None):
         log(f"{name}: {status[name]}")
     press_keys = {news_key(i["title"]) for i in items if i["kind"] == "press"}
     items = [i for i in items if not (i["kind"] == "news" and news_key(i["title"]) in press_keys)]
+    items = drop_published_abstracts(items)
     for it in items:
         it["matched"] = matched(cfg, it)
     if cfg.get("verify_links", True):

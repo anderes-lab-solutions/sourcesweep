@@ -460,3 +460,36 @@ def test_new_assets_skips_known_and_approved():
         {"id": "A4", "asset": "Marketed", "stage": "Approved [M4]", "new_in": "r2"}]}    # approved: tracked, not flagged
     assert master.new_assets(m, "r2") == {"A3"}
     assert master.new_assets({"runs": ["r1"], "rows": m["rows"]}, "r1") == set()
+
+
+def test_variant_matching_catches_spellings_not_neighbours():
+    import re
+    from sourcesweep.scanner import kw_pattern, variant_pattern, match_text
+    v = variant_pattern("TGT1 inhibitor")
+    for hit in ["TGT1i", "TGT1/4/6 inhibitor", "TGT4/TGT1 inhibitors", "TGT1-selective inhibitor", "inhibitor of TGT1", "TGT1 inhibition"]:
+        assert re.search(v, hit, re.I), hit
+    for miss in ["TGT10 inhibitor", "TGT12 inhibitor", "TGT1 protein", "TGT4/6 inhibitor", "anti-TGT1"]:
+        assert not re.search(v, miss, re.I) and not re.search(kw_pattern("TGT1 inhibitor"), miss, re.I), miss
+    assert re.search(kw_pattern("TGT1 inhibitor"), "two TGT1 inhibitors", re.I)
+    assert re.search(kw_pattern("fault injection"), "laser fault-injection", re.I)
+    assert not re.search(kw_pattern("cyclin E"), "cyclin Es", re.I) and variant_pattern("cyclin E1") is None
+    found, via = match_text({"keywords": ["TGT1 inhibitor", "cyclin E1"]}, "a TGT1i with cyclin E1")
+    assert found == ["TGT1 inhibitor", "cyclin E1"] and via == ["TGT1 inhibitor"]
+
+
+def test_conference_source_reads_sessions_and_keeps_matches():
+    from pathlib import Path
+    from sourcesweep import scanner as s
+    page = (Path(__file__).parent / "fixtures" / "conference_session.html").read_text()
+    m = {"name": "TESTCON 2026", "public": "2026-11-20", "start": "2026-12-08", "end": "2026-12-11", "adapter": "sabcs", "path": "/x/"}
+    pages = {"https://example.org/x/poster-9/": page}
+    allabs = s.sabcs_abstracts(m, pages=pages)
+    assert [a["number"] for a in allabs] == ["P9-1-01", "P9-1-02", "P9-1-03"] and allabs[0]["date"] == "2026-12-09"
+    assert allabs[0]["venue"] == "TESTCON 2026 · Poster Session 9" and allabs[0]["kind"] == "abstract"
+    cfg = {"keywords": ["TGT1 inhibitor"]}
+    got = s.conferences(cfg, "2026-10-10", "2026-12-08", meetings=[m], pages=pages)
+    assert [a["number"] for a in got] == ["P9-1-01", "P9-1-03"]  # TGT10/TGT12 page is not a match
+    assert s.conferences(cfg, "2026-01-01", "2026-03-01", meetings=[m], pages=pages) == []  # abstracts not public yet
+    paper = {"kind": "paper", "title": "A TGT1/4/6 inhibitor phase 3", "matched": []}
+    kept = s.drop_published_abstracts(got + [paper])
+    assert [i["kind"] for i in kept] == ["abstract", "paper"]

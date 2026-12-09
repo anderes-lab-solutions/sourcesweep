@@ -339,7 +339,7 @@ def briefing(cfg, items, scr, status, window, story="", changes_md=""):
     n2 = sum(1 for v in scr.values() if v["rel"] == 2)
     by_ai = any(v.get("by") == "ai" for v in scr.values())
     kinds = {"trials": "US trials", "eu_trials": "EU trials (CTIS)", "pubmed": "PubMed", "preprints": "preprints",
-             "sec": "SEC filings", "press": "trade press", "news": "news"}
+             "conferences": "conference abstracts", "sec": "SEC filings", "press": "trade press", "news": "news"}
     ok = all(str(v).startswith(("ok", "skipped")) for v in status.values())
     num_only = lambda v: re.sub(r"^ok \((\d+)\)$", r"\1", str(v))
     counts = " · ".join(f"{kinds.get(k, k)} {num_only(v)}" for k, v in status.items())

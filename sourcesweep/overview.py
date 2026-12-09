@@ -11,8 +11,8 @@ from pathlib import Path
 from .scanner import norm_date
 
 KIND_LABEL = {"trial": "US trial", "eu_trial": "EU trial", "paper": "Paper", "preprint": "Preprint",
-              "sec": "SEC filing", "press": "Trade press", "news": "News"}
-TAG = {"trial": "Trial", "eu_trial": "Trial", "paper": "Paper", "preprint": "Preprint", "sec": "Filing",
+              "abstract": "Conference abstract", "sec": "SEC filing", "press": "Trade press", "news": "News"}
+TAG = {"trial": "Trial", "eu_trial": "Trial", "paper": "Paper", "preprint": "Preprint", "abstract": "Abstract", "sec": "Filing",
        "press": "Press", "news": "News"}
 
 
