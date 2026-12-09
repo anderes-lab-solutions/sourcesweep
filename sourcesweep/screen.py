@@ -206,6 +206,29 @@ Leave "Last mention" empty: it is filled in automatically.
   deal) and "no results reported yet"."""
 
 
+ASSET_TABLE_DX = """A table with this header: a row for every test the relevant sources name in scope, at most 40 rows.
+Leave "Last mention" empty: it is filled in automatically.
+| Test | Manufacturer | Method | Regulatory status | Intended use / specimen | Latest evidence | Last mention |
+|---|---|---|---|---|---|---|
+- One row per test per intended use: a test cleared for one use and studied for another gets two rows.
+  Order rows from the most to the least established status.
+- Test: the product or assay name; a lab-developed test is named by its lab and method.
+- Method: what it detects and how (e.g. HPV DNA real-time PCR, p16 immunohistochemistry, E6/E7 mRNA ISH).
+- Regulatory status, as the sources state it: FDA approved (PMA), FDA cleared (510(k)), De Novo granted, Submitted,
+  CE-IVD, Lab-developed test (LDT), Research use only, In development, or Not stated. Say for which use, e.g.
+  "FDA approved (cervical screening)".
+- Intended use / specimen: the use and specimen type the sources give, or "Not stated".
+- Latest evidence: the most recent performance result (sensitivity, specificity, concordance, n, reference
+  standard, cohort) or regulatory step, with its qualifiers."""
+
+
+def asset_table_prompt(cfg):
+    """The asset table instructions and section heading for a profile's type."""
+    if (cfg or {}).get("type") == "diagnostics":
+        return "Key tests & companies", ASSET_TABLE_DX
+    return "Key assets & companies", ASSET_TABLE
+
+
 WRITING_RULES = """Rules, all of them:
 - Use ONLY the sources below. Cite every claim with source IDs like [S3] or [S3, S8]. Never add facts, numbers,
   dates or names that are not in the sources. If the evidence on a point is thin, say so.
@@ -265,8 +288,8 @@ Reply in markdown with exactly these sections and nothing else:
 {new_sec}## State of the field
 2-3 short paragraphs, at most 300 words in total.
 
-## Key assets & companies
-{ASSET_TABLE}
+## {asset_table_prompt(cfg)[0]}
+{asset_table_prompt(cfg)[1]}
 
 ## Biology & biomarker signals
 3-6 bullets on the science in the sources (mechanism, patient selection, resistance, safety), each with its qualifiers.
@@ -339,7 +362,7 @@ def briefing(cfg, items, scr, status, window, story="", changes_md=""):
     n2 = sum(1 for v in scr.values() if v["rel"] == 2)
     by_ai = any(v.get("by") == "ai" for v in scr.values())
     kinds = {"trials": "US trials", "eu_trials": "EU trials (CTIS)", "pubmed": "PubMed", "preprints": "preprints",
-             "conferences": "conference abstracts", "sec": "SEC filings", "press": "trade press", "news": "news"}
+             "conferences": "conference abstracts", "fda": "FDA device records", "sec": "SEC filings", "press": "trade press", "news": "news"}
     ok = all(str(v).startswith(("ok", "skipped")) for v in status.values())
     num_only = lambda v: re.sub(r"^ok \((\d+)\)$", r"\1", str(v))
     counts = " · ".join(f"{kinds.get(k, k)} {num_only(v)}" for k, v in status.items())

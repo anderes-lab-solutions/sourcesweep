@@ -5,7 +5,7 @@ description: "Run a SourceSweep competitive landscape scan (also called a landsc
 
 # SourceSweep™: competitive landscape scan
 
-<!-- Built from https://github.com/anderes-lab-solutions/sourcesweep (v1.5.2). Copyright 2026 Tegan Anderes / Anderes Lab Solutions. GNU AGPL-3.0-only; keep this attribution (see NOTICE). Edit skill/SKILL.template.md and sourcesweep/scanner.py, then run tools/build_skill.py. -->
+<!-- Built from https://github.com/anderes-lab-solutions/sourcesweep (v1.6.0). Copyright 2026 Tegan Anderes / Anderes Lab Solutions. GNU AGPL-3.0-only; keep this attribution (see NOTICE). Edit skill/SKILL.template.md and sourcesweep/scanner.py, then run tools/build_skill.py. -->
 
 Targeted pre-scrape for any set of search keywords. A bundled script searches eight public sources
 over a lookback window (default 60 days). You then screen every source for relevance, write a
@@ -202,6 +202,12 @@ Key assets & companies is a table with a row for every asset the relevant source
 - **Latest result**: the most recent reported result for that trial, with its qualifiers (n, endpoint, cohort, data cutoff, interim or final). If none is reported, the latest development for the program (start, approval, filing, deal) and "no results reported yet".
 - Leave **Last mention** empty: `render` fills it with the date and ID of the newest source the row cites. Write "Not stated" where the sources don't give a mechanism or stage. Don't add a follow-up questions section.
 
+For a diagnostics profile (`"type": "diagnostics"`), title the section `## Key tests & companies` and use these columns instead:
+`| Test | Manufacturer | Method | Regulatory status | Intended use / specimen | Latest evidence | Last mention |`
+- One row per test per intended use, most established status first.
+- **Regulatory status**, as the sources state it and for which use: FDA approved (PMA), FDA cleared (510(k)), De Novo granted, Submitted, CE-IVD, Lab-developed test (LDT), Research use only, In development or Not stated.
+- **Latest evidence**: the most recent performance result (sensitivity, specificity, concordance, n, reference standard, cohort) or regulatory step.
+
 Cite as `[S1]` or `[S1, S36]`; ranges like `[S40–S48]` also work. Rules: cite only sources in the pack.
 Never add results, numbers or drug facts that aren't in them. If the evidence on a point is thin, say so.
 
@@ -242,14 +248,14 @@ https://github.com/anderes-lab-solutions/sourcesweep
   python3 sourcesweep.py show --out DIR S3 S12
   python3 sourcesweep.py render --out DIR [--hub https://claude.ai/...]   # writes DIR/report.html
 """
-import argparse, json, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, html, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.5.2"
+__version__ = "1.6.0"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -264,7 +270,8 @@ HOSTS = {"trials": "https://clinicaltrials.gov/api/v2/studies?pageSize=1",
          "news": "https://news.google.com/rss/search?q=test",
          "eu_trials": "https://euclinicaltrials.eu/ctis-public-api/search",
          "sec": "https://efts.sec.gov/LATEST/search-index?q=%22CDK2%22",
-         "conferences": "https://sabcs.org/robots.txt"}
+         "conferences": "https://sabcs.org/robots.txt",
+         "fda": "https://api.fda.gov/device/510k.json?limit=1"}
 PRESS_SITES = ["fiercebiotech.com", "endpts.com", "biospace.com", "statnews.com", "biopharmadive.com",
                "globenewswire.com", "businesswire.com", "prnewswire.com"]
 ACTIVE = {"RECRUITING", "NOT_YET_RECRUITING", "ACTIVE_NOT_RECRUITING", "ENROLLING_BY_INVITATION"}
@@ -484,6 +491,10 @@ def trials(cfg, start):
     kw = cfg["keywords"]
     queries = [{"query.term": " OR ".join(q(x) for x in kw[i:i + 5]), **({"query.cond": cond} if cond else {})}
                for i in range(0, len(kw), 5)]
+    # The registry's term search skips eligibility criteria, where trials say how patients are selected (e.g. "documented
+    # HPV-negative disease"), so search that field on its own too.
+    queries += [{"query.term": "AREA[EligibilityCriteria](" + " OR ".join(q(x) for x in kw[i:i + 5]) + ")",
+                 **({"query.cond": cond} if cond else {})} for i in range(0, len(kw), 5)]
     if cond:
         # A trial that names a keyword as its intervention is kept whatever its condition field says: early programs
         # often register as solid-tumour basket trials, and the condition filter would drop them.
@@ -519,6 +530,7 @@ def trials(cfg, start):
                     "interventions": [f"{i.get('type', '')}: {i.get('name', '')}" for i in
                                       ps.get("armsInterventionsModule", {}).get("interventions", []) or []],
                     "endpoints": [o.get("measure", "") for o in ps.get("outcomesModule", {}).get("primaryOutcomes", []) or []],
+                    "eligibility": (ps.get("eligibilityModule", {}).get("eligibilityCriteria") or "").strip()[:6000],
                 }
             token = data.get("nextPageToken")
             if not token:
@@ -830,6 +842,108 @@ def conferences(cfg, start, end, log=None, meetings=None, pages=None):
     return out
 
 
+FDA_API = "https://api.fda.gov/device"
+FDA_CDX = "https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-cleared-or-approved-companion-diagnostic-devices-in-vitro-and-imaging-tools"
+FDA_PAGE = "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs"
+# PMA supplements are mostly manufacturing notices; keep originals and the ones that change what the device is for.
+PMA_KEEP_TYPES = {"", "Panel Track"}
+PMA_KEEP_REASON = re.compile(r"^Labeling Change - Indications", re.I)
+
+
+def _fda_search(endpoint, search, fetch=None, page=100, limit=1000):
+    """Every record openFDA returns for one search (404 means no matches)."""
+    fetch = fetch or (lambda params: json.loads(get(f"{FDA_API}/{endpoint}.json", params)))
+    out, skip = [], 0
+    while skip < limit:
+        try:
+            d = fetch({"search": search, "limit": page, "skip": skip})
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                break
+            raise
+        got = d.get("results", [])
+        out += got
+        skip += len(got)
+        if not got or skip >= int(d.get("meta", {}).get("results", {}).get("total", 0)):
+            break
+        time.sleep(0.3)
+    return out
+
+
+def _fda_terms(kw, fields):
+    return "(" + " OR ".join(f'{f}:"{x.replace(chr(34), "")}"' for x in kw for f in fields) + ")"
+
+
+def fda_cdx_rows(html_text):
+    """Rows of FDA's companion diagnostic list: device, indication, drug, biomarker, details, number and date."""
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html_text, re.S):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        if len(cells) < 6:
+            continue
+        txt_ = [clean(html.unescape(c)) for c in cells]
+        link = re.search(r'href="([^"]+)"', cells[-1])
+        dates = re.findall(r"\((\d{2})/(\d{2})/(\d{4})\)", cells[-1])
+        when = max((f"{y}-{m}-{d}" for m, d, y in dates), default="")
+        rows.append({"device": txt_[0], "indication": txt_[1], "drug": txt_[2], "biomarker": txt_[3], "details": txt_[4],
+                     "number": re.sub(r"\s*\(\d{2}/\d{2}/\d{4}\)", "", txt_[-1]).strip(), "date": when,
+                     "url": link.group(1) if link else FDA_CDX})
+    return rows
+
+
+def fda_devices(cfg, start, end, log=None, fetch=None, cdx_html=None):
+    """FDA device records that name a keyword, decided in the window: 510(k) clearances and De Novo grants, PMA
+    approvals (originals and supplements that change the indication; manufacturing notices are left out), and
+    entries on FDA's companion diagnostic list. Opt in per profile with "fda": true. FDA names devices in its own
+    words ("Human Papillomavirus DNA", not "HPV DNA"), so a profile can give "fda_keywords" to search FDA with
+    instead of its keywords. The restrict text is not applied: device records rarely name a disease site."""
+    kw = normalize_keywords({"keywords": cfg.get("fda_keywords")}) if cfg.get("fda_keywords") else cfg["keywords"]
+    when = f"decision_date:[{start} TO {end}]"
+    out = []
+    for i in range(0, len(kw), 5):
+        chunk = kw[i:i + 5]
+        for r in _fda_search("510k", f"{_fda_terms(chunk, ('device_name', 'openfda.device_name', 'statement_or_summary'))} AND {when}", fetch=fetch):
+            k = r.get("k_number", "")
+            denovo = k.startswith("DEN")
+            od = r.get("openfda") or {}
+            out.append({"kind": "fda", "id": k, "date": r.get("decision_date", ""),
+                        "title": f"{r.get('device_name', k)} ({r.get('applicant', '')})".replace(" ()", ""),
+                        "venue": "FDA De Novo" if denovo else "FDA 510(k)",
+                        "url": f"{FDA_PAGE}/cfpmn/{'denovo' if denovo else 'pmn'}.cfm?ID={k}",
+                        "abstract": clean(f"{'De Novo request granted' if r.get('decision_code') == 'DENG' else 'Decision: ' + str(r.get('decision_description') or r.get('decision_code', ''))} "
+                                          f"on {r.get('decision_date', '')}. Device type: {od.get('device_name', '')} (product code {r.get('product_code', '')}, "
+                                          f"class {od.get('device_class', '?')}, regulation {od.get('regulation_number', '?')}). {r.get('statement_or_summary', '')}")})
+        for r in _fda_search("pma", f"{_fda_terms(chunk, ('trade_name', 'generic_name', 'ao_statement'))} AND {when}", fetch=fetch):
+            sup = r.get("supplement_number", "")
+            if r.get("supplement_type", "") not in PMA_KEEP_TYPES and not PMA_KEEP_REASON.match(r.get("supplement_reason", "")):
+                continue
+            num = r.get("pma_number", "") + sup
+            out.append({"kind": "fda", "id": num, "date": r.get("decision_date", ""),
+                        "title": f"{r.get('trade_name', num)} ({r.get('applicant', '')})",
+                        "venue": "FDA PMA supplement" if sup else "FDA PMA approval",
+                        "url": f"{FDA_PAGE}/cfpma/pma.cfm?id={num}",
+                        "abstract": clean(f"{r.get('generic_name', '')}. {('Supplement ' + sup + ': ' + r.get('supplement_reason', '') + '. ') if sup else 'Original approval. '}"
+                                          f"Decision {r.get('decision_code', '')} on {r.get('decision_date', '')}. {r.get('ao_statement', '')}")})
+    page = cdx_html if cdx_html is not None else get(FDA_CDX).decode("utf-8", "replace")
+    rows = fda_cdx_rows(page)
+    if not rows:
+        raise RuntimeError("FDA companion diagnostic list: no table rows found (the page layout may have changed)")
+    for r in rows:
+        text = " ".join(r[k] for k in ("device", "indication", "drug", "biomarker", "details"))
+        if r["date"] and start <= r["date"] <= end and match_text(dict(cfg, keywords=kw), text)[0]:
+            out.append({"kind": "fda", "id": r["number"], "date": r["date"], "venue": "FDA companion diagnostic list",
+                        "title": f"{r['device']}: {r['biomarker']} for {r['drug'][:120]}", "url": r["url"],
+                        "abstract": f"Companion diagnostic. Indication: {r['indication']}. Therapy: {r['drug']}. "
+                                    f"Biomarker: {r['biomarker']}. {r['details']} Approval or clearance {r['number']} ({r['date']})."})
+    seen, uniq = set(), []
+    for it in out:
+        if it["id"] not in seen:
+            seen.add(it["id"]); uniq.append(it)
+    if log:
+        log(f"fda: {len(uniq)} device records ({len(rows)} companion diagnostic list rows read)")
+    return uniq
+
+
 def drop_published_abstracts(items):
     """When a conference abstract's journal record (paper or preprint with the same title) is also in the pack,
     keep the journal record only."""
@@ -857,8 +971,27 @@ def match_text(cfg, text):
     return found, via
 
 
+def eligibility_lines(cfg, criteria, limit=3, width=400):
+    """The eligibility criteria lines that name a profile keyword (or a spelling variant), trimmed."""
+    out = []
+    for line in re.split(r"\n+", criteria or ""):
+        line = re.sub(r"^[\s*•\-\d.)]+", "", line).strip()
+        if line and match_text(cfg, line)[0]:
+            out.append(line if len(line) <= width else line[:width - 1].rstrip() + "…")
+            if len(out) == limit:
+                break
+    return out
+
+
 def matched(cfg, item):
-    text = " ".join([item["title"], item.get("abstract", "")] + item.get("conditions", []) + item.get("interventions", []))
+    text = " ".join([item["title"], item.get("abstract", "")] + item.get("conditions", []) + item.get("interventions", [])
+                    + [item.get("eligibility", "")])
+    if item.get("eligibility"):
+        hits = eligibility_lines(cfg, item["eligibility"])
+        if hits:
+            item["eligibility_hits"] = hits
+        else:
+            item.pop("eligibility_hits", None)
     found, via = match_text(cfg, text)
     if via:
         item["matched_variant"] = via
@@ -868,7 +1001,8 @@ def matched(cfg, item):
 
 
 def label(item):
-    fallback = {"trial": "(registry fields)", "eu_trial": "(registry fields)", "press": "(in article text)"}
+    fallback = {"trial": "(registry fields)", "eu_trial": "(registry fields)", "press": "(in article text)",
+                "fda": "(FDA search terms)"}
     via = set(item.get("matched_variant") or [])
     return ", ".join(f"{k} (variant)" if k in via else k for k in item["matched"]) or fallback.get(item["kind"], "(none in text)")
 
@@ -898,7 +1032,7 @@ def link_commentaries(items):
 
 def write(cfg, items, status, start, end, out):
     out.mkdir(parents=True, exist_ok=True)
-    kind_order = {"trial": 0, "eu_trial": 1, "paper": 2, "preprint": 3, "abstract": 4, "sec": 5, "press": 6, "news": 7}
+    kind_order = {"trial": 0, "eu_trial": 1, "paper": 2, "preprint": 3, "abstract": 4, "fda": 5, "sec": 6, "press": 7, "news": 8}
     items.sort(key=lambda i: (kind_order[i["kind"]], -len(i["matched"]), i["title"]))
     for n, it in enumerate(items, 1):
         it["sid"] = f"S{n}"
@@ -927,6 +1061,8 @@ def write(cfg, items, status, start, end, out):
                   f"start {i['start'] or '?'} · primary completion {i['primary_completion'] or '?'}",
                   f"- Conditions: {'; '.join(i['conditions'])}", f"- Interventions: {'; '.join(i['interventions'])}",
                   f"- Primary endpoints: {'; '.join(i['endpoints'])}"]
+            if i.get("eligibility_hits"):
+                L += ["- Eligibility (lines naming a keyword): " + " | ".join(i["eligibility_hits"])]
         if i["kind"] == "eu_trial":
             L += [f"- EU trial: {i['id']} · {i['phase'] or 'phase n/a'} · CTIS status code {i['status_code']} · "
                   f"decision {i['decision'] or '?'} · EU start {i['start'] or '?'} · last updated {i['date'] or '?'}",
@@ -983,12 +1119,13 @@ def _nw(head, n):
 
 
 _ASSET_W = {"asset": 11, "company": 10, "mechanism": 13, "stage": 10, "lead trial": 18, "latest result": 29,
-            "what happened": 29, "last mention": 9}
+            "what happened": 29, "last mention": 9, "test": 11, "manufacturer": 10, "method": 13,
+            "regulatory status": 11, "intended use / specimen": 17, "intended use": 17, "latest evidence": 29}
 
 
 def _is_assets(head):
     h = [x.strip().lower() for x in head]
-    return bool(h) and h[0] == "asset" and ("stage" in h)
+    return bool(h) and ((h[0] == "asset" and "stage" in h) or (h[0] == "test" and "regulatory status" in h))
 
 
 def _ASSET_COLS(head):
@@ -1174,7 +1311,8 @@ def render(out, hub="", title="", abstracts=True, heading=""):
             meta = i["authors"]
         rows.append({"s": i["sid"], "k": i["kind"], "d": i.get("date", ""), "t": i["title"], "u": i["url"],
                      "v": i.get("venue", ""), "m": label(i), "r": rel if rel is not None else (0 if scr else None),
-                     "n": sc.get("note", ""), "a": i.get("abstract", "")[:6000] if abstracts else "", "x": meta,
+                     "n": sc.get("note", ""), "a": (i.get("abstract", "")[:6000] if abstracts else "") + (
+                         "\n\nEligibility (lines naming a keyword): " + " | ".join(i["eligibility_hits"]) if i.get("eligibility_hits") else ""), "x": meta,
                      "l": i.get("link"), "c": (i.get("comments_on") or "yes") if i.get("commentary") else "",
                      "y": sc.get("type", ""), "lim": sc.get("limits", "")})
     payload = {"name": cfg.get("name", "Landscape scan"), "window": data["window"], "status": data["status"],
@@ -1374,11 +1512,11 @@ __BRIEF__
 const D = JSON.parse(document.getElementById("data").textContent);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe = u => /^https:\/\//.test(u || "") ? u : "";
-const KIND = {trial:"US trial", eu_trial:"EU trial", paper:"Paper", preprint:"Preprint", abstract:"Conference abstract", sec:"SEC filing", press:"Trade press", news:"News"};
+const KIND = {trial:"US trial", eu_trial:"EU trial", paper:"Paper", preprint:"Preprint", abstract:"Conference abstract", fda:"FDA device record", sec:"SEC filing", press:"Trade press", news:"News"};
 const REL = {3:"Directly relevant", 2:"Context", 1:"Tangential", 0:"Off-topic"};
 const TAG = {3:"Direct", 2:"Context", 1:"Tangential", 0:"Off-topic"};
 const SRC = {trials:["US trials (ClinicalTrials.gov)","https://clinicaltrials.gov/"], eu_trials:["EU trials (CTIS)","https://euclinicaltrials.eu/"],
-  pubmed:["PubMed","https://pubmed.ncbi.nlm.nih.gov/"], preprints:["Preprints (Europe PMC)","https://europepmc.org/"],
+  pubmed:["PubMed","https://pubmed.ncbi.nlm.nih.gov/"], preprints:["Preprints (Europe PMC)","https://europepmc.org/"], fda:["FDA device databases","https://www.accessdata.fda.gov/scripts/cdrh/devicesatfda/index.cfm"],
   sec:["SEC filings (EDGAR)","https://www.sec.gov/edgar/search/"], press:["Trade press","https://news.google.com/"], news:["News","https://news.google.com/"]};
 const kinds = Object.keys(KIND).filter(k => D.rows.some(r => r.k === k));
 const rows = D.rows;
@@ -1567,6 +1705,8 @@ def scan(cfg, days, out, log=None):
                "pubmed": lambda: pubmed(qcfg, days, notes=notes.setdefault("pubmed", [])), "preprints": lambda: preprints(qcfg, start, end),
                "sec": lambda: sec_filings(qcfg, start, end), "press": lambda: trade_press(qcfg, days),
                "news": lambda: news(qcfg, days), "conferences": lambda: conferences(cfg, start, end, log)}
+    if cfg.get("fda"):  # opt-in: device records only matter to diagnostics and device profiles
+        sources["fda"] = lambda: fda_devices(cfg, start, end, log)
     skip = set(cfg.get("skip_sources") or [])
     for name, fn in sources.items():
         if name in skip:

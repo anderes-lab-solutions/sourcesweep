@@ -202,6 +202,12 @@ Key assets & companies is a table with a row for every asset the relevant source
 - **Latest result**: the most recent reported result for that trial, with its qualifiers (n, endpoint, cohort, data cutoff, interim or final). If none is reported, the latest development for the program (start, approval, filing, deal) and "no results reported yet".
 - Leave **Last mention** empty: `render` fills it with the date and ID of the newest source the row cites. Write "Not stated" where the sources don't give a mechanism or stage. Don't add a follow-up questions section.
 
+For a diagnostics profile (`"type": "diagnostics"`), title the section `## Key tests & companies` and use these columns instead:
+`| Test | Manufacturer | Method | Regulatory status | Intended use / specimen | Latest evidence | Last mention |`
+- One row per test per intended use, most established status first.
+- **Regulatory status**, as the sources state it and for which use: FDA approved (PMA), FDA cleared (510(k)), De Novo granted, Submitted, CE-IVD, Lab-developed test (LDT), Research use only, In development or Not stated.
+- **Latest evidence**: the most recent performance result (sensitivity, specificity, concordance, n, reference standard, cohort) or regulatory step.
+
 Cite as `[S1]` or `[S1, S36]`; ranges like `[S40–S48]` also work. Rules: cite only sources in the pack.
 Never add results, numbers or drug facts that aren't in them. If the evidence on a point is thin, say so.
 

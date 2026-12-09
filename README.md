@@ -73,8 +73,10 @@ A profile is a folder in `profiles/` with a `profile.json`:
 
 The scan searches **only your keywords**. Nothing adds drugs or synonyms for you. Good keywords
 are specific: gene symbols, protein names, mechanisms ("CDK2 degrader"), drug code names. Avoid
-single common words. Optional keys: `skip_sources` (for example `["sec", "press"]`) and `press_sites`
-(replaces the default trade-press domains). See [how it works](https://github.com/anderes-lab-solutions/sourcesweep/blob/main/docs/how-it-works.md).
+single common words. Optional keys: `skip_sources` (for example `["sec", "press"]`), `press_sites`
+(replaces the default trade-press domains), `"fda": true` (adds FDA device records), `fda_keywords`
+(terms to search FDA with instead) and `"type": "diagnostics"` (the key table lists tests and their
+regulatory status instead of drugs and trial stages). See [how it works](https://github.com/anderes-lab-solutions/sourcesweep/blob/main/docs/how-it-works.md).
 
 ## Sources
 
