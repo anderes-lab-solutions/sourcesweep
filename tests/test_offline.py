@@ -322,6 +322,7 @@ def test_link_check(tmp_path, monkeypatch):
             def read(s, n=-1): return b"x"
         return R()
     monkeypatch.setattr(scanner.urllib.request, "urlopen", fake_open)
+    monkeypatch.setattr(scanner, "LINK_RETRY_PAUSE", 0)
     its = [{"url": "https://a.org/ok"}, {"url": "https://a.org/gone"}, {"url": "https://a.org/blocked"}, {"url": "http://insecure"}]
     assert scanner.verify_links(its, {}) == {"ok": 1, "broken": 1, "unchecked": 2}
     pack = items()
@@ -489,6 +490,8 @@ def test_conference_source_reads_sessions_and_keeps_matches():
     cfg = {"keywords": ["TGT1 inhibitor"]}
     got = s.conferences(cfg, "2026-10-10", "2026-12-08", meetings=[m], pages=pages)
     assert [a["number"] for a in got] == ["P9-1-01", "P9-1-03"]  # TGT10/TGT12 page is not a match
+    narrowed = s.conferences(dict(cfg, restrict={"text": "phase 3"}), "2026-10-10", "2026-12-08", meetings=[m], pages=pages)
+    assert [a["number"] for a in narrowed] == ["P9-1-03"]  # the profile's restrict text applies to abstracts too
     assert s.conferences(cfg, "2026-01-01", "2026-03-01", meetings=[m], pages=pages) == []  # scan long after the meeting
     assert s.conferences(cfg, "2026-09-01", "2026-11-01", meetings=[m], pages=pages) == []  # abstracts not public yet
     assert s.live(m, "2026-12-25") and not s.live(m, "2026-12-26")  # 14 days of grace after the meeting ends
@@ -511,3 +514,54 @@ def test_overview_export_is_self_contained(tmp_path):
     assert page.startswith("<!DOCTYPE html>") and cfg["name"] in page
     assert "Key assets &amp; companies" in page and "By asset (" in page and "<script" not in page
     assert "https://" in page  # source chips link out
+
+
+def test_pubmed_pages_past_the_first_results_and_flags_a_cap(monkeypatch):
+    monkeypatch.setattr(scanner.time, "sleep", lambda s: None)
+    calls = []
+    def fake(params, total=2500):
+        calls.append(params)
+        start, n = params["retstart"], params["retmax"]
+        return {"esearchresult": {"count": str(total), "idlist": [str(i) for i in range(start, min(total, start + n))]}}
+    notes = []
+    ids = scanner.pubmed_ids("b", "term", 1460, "e", notes=notes, fetch=fake)
+    assert len(ids) == 2500 and len(set(ids)) == 2500 and len(calls) == 3 and notes == []
+    notes = []
+    ids = scanner.pubmed_ids("b", "term", 1460, "e", notes=notes, limit=1200, fetch=lambda p: fake(p, total=5000))
+    assert len(ids) == 1200 and notes and "1,200 of 5,000" in notes[0]
+
+
+def test_link_check_paces_each_site_and_retries(monkeypatch):
+    import threading, time as _t
+    monkeypatch.setattr(scanner, "LINK_RETRY_PAUSE", 0)
+    busy, peak, lock, tries = {}, {}, threading.Lock(), {}
+    def check(u):
+        h = u.split("/")[2]
+        with lock:
+            busy[h] = busy.get(h, 0) + 1; peak[h] = max(peak.get(h, 0), busy[h]); tries[u] = tries.get(u, 0) + 1
+        _t.sleep(0.01)
+        with lock:
+            busy[h] -= 1
+        return "unchecked" if (u.endswith("/flaky") and tries[u] == 1) else "ok"
+    its = [{"url": f"https://pubmed.ncbi.nlm.nih.gov/{n}/"} for n in range(12)] + [{"url": "https://x.org/flaky"}]
+    assert scanner.verify_links(its, {}, check=check) == {"ok": 13, "broken": 0, "unchecked": 0}
+    assert peak["pubmed.ncbi.nlm.nih.gov"] <= 2 and tries["https://x.org/flaky"] == 2
+
+
+def test_report_lists_links_that_could_not_be_checked(tmp_path):
+    pack = items()
+    for i in pack:
+        i["link"] = "ok"
+    pack[1]["link"] = "unchecked"
+    write_pack(tmp_path, pack)
+    html = scanner.render(tmp_path).read_text()
+    assert 'id="unchk-btn"' in html and "open each link to confirm it yourself" in html
+
+
+def test_download_names_sort_by_profile_type_and_time():
+    pytest.importorskip("streamlit")
+    from sourcesweep import webapp
+    assert webapp._ts("2026-12-08T22:51:07+00:00") == "2026-12-08_2251"
+    assert webapp._ts("2026-12-08T14:51:07-08:00") == "2026-12-08_2251"
+    assert webapp._ts(None, "2026-12-08-baseline") == "2026-12-08-baseline"
+    assert webapp._stem({"name": "p16 / HPV testing in OPSCC"}) == "p16-hpv-testing-in-opscc"

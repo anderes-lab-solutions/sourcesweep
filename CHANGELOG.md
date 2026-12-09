@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.2 (unreleased)
+
+Data fixes:
+- **PubMed no longer drops older papers on long lookbacks.** Each search kept only its newest 300 records, so a 4-year baseline whose search found 314 lost its 14 oldest papers without any warning. Searches are now paged through every result. E-utilities stops at 9,999 records per search; if a search reaches that, the PubMed status says so (for example "ok (9999); capped at the newest 9,999 of 12,410 records for one search").
+- **Link checks no longer fail on PubMed.** Links were checked 16 at a time, and PubMed answered the burst with errors, so valid papers showed as "couldn't be checked". Checks now run at most 4 at a time per site (2 for PubMed), and any link that couldn't be checked gets one slower second try before it is reported.
+- **Conference abstracts follow the profile's restrict text**, as papers and preprints already did. An abstract has to contain it to be kept.
+
+Reports and web app:
+- **Links that couldn't be checked are listed.** In the report, the "N couldn't be checked automatically" message opens a list of those sources with their IDs and links, so you can open each one yourself. The app overview and Save page have the same list.
+- **Download names sort by profile, type and version:** `<profile>_report_<timestamp>.html`, `<profile>_overview_<timestamp>.html`, and the same pattern for the source pack, briefing and zip. The timestamp is the run's own time (UTC, `YYYY-MM-DD_HHMM`), so the same run always downloads under the same name and a new run is obvious from the name. Downloads from the Recent runs list no longer use the profile's folder name.
+
 ## 1.5.1 (2026-12-08)
 
 Web app:
