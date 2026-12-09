@@ -1,6 +1,15 @@
 # Changelog
 
-## 1.5.0 (unreleased)
+## 1.5.1 (unreleased)
+
+Web app:
+- **Save page**: a button next to Profile and Run now downloads the profile's overview as one self-contained HTML file (tiles, source mix, recent runs, what changed with the AI briefing, key assets and the by-asset table). It opens in any browser without the app, every source ID links to the original, and it prints cleanly. Use it to show a client the latest scan and the master asset table.
+- Downloaded files are named after the profile's display name, not its folder.
+
+Conference abstracts:
+- A meeting is now searched only while it is live: when the scan runs between the day its abstracts go public and 14 days after the meeting ends (`grace_days` per meeting). The grace period lets a scan every two weeks catch a meeting once. Meeting abstracts are often not indexed in PubMed later, so this is the main chance to pick them up.
+
+## 1.5.0 (2026-12-08)
 
 Conference abstracts:
 - New source, `conferences`: abstracts from meeting websites, searched when a meeting's abstracts are public during the scan window. Starts with SABCS 2026 (its public session pages); meetings are listed in `MEETINGS` in scanner.py and added one at a time. Matched abstracts become sources of the new type "Conference abstract", with the meeting, session, presentation number and date, and go through screening and the briefing like any other source.

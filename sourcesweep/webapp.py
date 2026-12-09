@@ -22,6 +22,7 @@ import html
 import io
 import json
 import os
+import re
 import tempfile
 import zipfile
 from datetime import date, datetime
@@ -299,7 +300,7 @@ def _md_bullets(md, lookup):
 
 
 def _open(run, cfg, slug):
-    st.session_state.view = {"path": run["path"], "title": f"{cfg['name']} · {run['name']}", "stem": f"{slug}_{run['name']}"}
+    st.session_state.view = {"path": run["path"], "title": f"{cfg['name']} · {run['name']}", "stem": f"{_stem(cfg)}_{run['name']}"}
     st.rerun()
 
 
@@ -332,7 +333,7 @@ def _overview(p, can_save, use_ai):
     after = [r for r in rs if latest and r["path"] != latest["path"] and str(r["ran_at"] or r["date"]) <= str(latest["ran_at"] or latest["date"])]
     prev = after[0] if after else None
 
-    left, right = st.columns([3, 1.3], vertical_alignment="bottom")
+    left, right = st.columns([2.4, 2], vertical_alignment="bottom")
     with left:
         st.markdown(f"<p class='ss-crumb'>Profiles / {e(cfg['name'])}</p><h1 class='ss-h1'>{e(cfg['name'])}</h1>", unsafe_allow_html=True)
         facts = [f"{cfg.get('days', 60)}-day window"]
@@ -340,16 +341,20 @@ def _overview(p, can_save, use_ai):
             facts.append(f"runs every {cfg['cadence_days']} days")
         st.markdown(_chips(cfg.get("keywords", []), tail=" · ".join(facts)), unsafe_allow_html=True)
     with right:
-        b1, b2 = st.columns(2)
+        b1, b2, b3 = st.columns(3)
         with b1.popover("Profile", width="stretch", icon=":material/tune:"):
             _profile_form(p, can_save)
         with b2.popover("Run now", width="stretch", icon=":material/play_arrow:"):
             run = _run_form(p, can_save, use_ai)
+        if latest:
+            b3.download_button("Save page", export_html(p, rs), f"{_stem(cfg)}_overview_{date.today().isoformat()}.html", "text/html",
+                               key=f"save_{slug}", width="stretch", icon=":material/download:",
+                               help="This overview as one HTML file to share: opens in any browser, links go to the original sources.")
     if run:
         folder = p["folder"]
         out = folder / "reports" / date.today().isoformat() if can_save else Path(tempfile.mkdtemp(prefix="scan_"))
         _run(run["cfg"], out, run["days"], run["ai"], history_dir=folder / "history" if can_save else None)
-        st.session_state.view = {"path": out, "title": f"{cfg['name']} · {date.today().isoformat()}", "stem": f"{slug}_{date.today().isoformat()}"}
+        st.session_state.view = {"path": out, "title": f"{cfg['name']} · {date.today().isoformat()}", "stem": f"{_stem(cfg)}_{date.today().isoformat()}"}
         st.rerun()
 
     t1, t2 = st.tabs(["Overview", "Source list"])
@@ -359,10 +364,17 @@ def _overview(p, can_save, use_ai):
         _overview_main(p, cfg, slug, rs, latest, prev)
 
 
-def _overview_main(p, cfg, slug, rs, latest, prev):
-    if not latest:
-        st.info("Not scanned yet. Press Run now, or let the scheduled GitHub run make the first report.")
-        return
+def _stem(cfg):
+    """File names come from the profile's display name, not its folder (folders can be internal or client names)."""
+    return re.sub(r"[^a-z0-9]+", "-", cfg.get("name", "profile").lower()).strip("-") or "profile"
+
+
+def _fmt_day(d):
+    return datetime.fromisoformat(d).strftime("%b %-d") if d else ""
+
+
+def _overview_parts(p, rs, latest, prev):
+    """Everything the overview shows, as data and HTML, so the page and its HTML export stay identical."""
     items, scr, status, brief = overview.load(latest)
     fig = overview.figures(items, scr)
     new_all, new_rel, changes = [], [], []
@@ -372,7 +384,7 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
         changes = overview.trial_changes(items, pitems)
     state, ok, total, failed = overview.status_line(status)
     w = latest["window"] or ["", ""]
-    fmt = lambda d: datetime.fromisoformat(d).strftime("%b %-d") if d else ""
+    fmt = _fmt_day
     failed_html = "; ".join(f"<a href='{SRC_HOME.get(k, (k, ''))[1]}' target='_blank'>{e(SRC_HOME.get(k, (k, ''))[0])} ↗</a>" for k in failed)
     tiles = [
         _tile("Sources screened", fig["total"], f"{e(fmt(w[0]))} – {e(fmt(w[1]))}"),
@@ -381,100 +393,110 @@ def _overview_main(p, cfg, slug, rs, latest, prev):
               (f"{len(changes)} trial change{'s' if len(changes) != 1 else ''}" if prev else "First scan"), value_color="#1F4FD8"),
         _verified_tile(overview.link_counts(items), fig["total"], state, ok, total, failed_html),
     ]
-    st.markdown("<div class='ss-tiles'>" + "".join(tiles) + "</div>", unsafe_allow_html=True)
+    m = overview.mix(items, scr)
+    top = max([x["total"] for x in m] or [1])
+    bars = ""
+    for x in m:
+        segs = "".join(f"<i style='flex-grow:{x['by'][n]};background:{c}'></i>" for n, c in ((3, "#1F4FD8"), (2, "#93C5FD"), (1, "#CBD5E1"), (0, "#E5E7EB")) if x["by"][n])
+        bars += (f"<div class='ss-mix'><span>{e(x['label'])}</span><div class='ss-bar' style='width:{x['total'] / top * 100:.0f}%'>{segs}</div>"
+                 f"<span class='ss-num'>{x['total']}</span></div>")
+    mix_html = bars + ("<p class='ss-key'><i style='background:#1F4FD8'></i>Direct <i style='background:#93C5FD'></i>Context "
+                       "<i style='background:#CBD5E1'></i>Tangential</p>")
+    run_labels = []
+    for r in rs[:5]:
+        used = (r["run"] or {}).get("profile") or {}
+        eng = str((r["run"] or {}).get("engine", ""))
+        how = r["kind"] or ("Claude session" if (not r["run"] or "Claude session" in eng) else "scheduled")
+        run_labels.append(f"{fmt(r['date'])} · {how.split(',')[0]}" + (f" · {used['days']} days" if used.get("days") else ""))
+    lookup = {i["sid"]: i for i in items}
+    whats_new = overview.section(brief, screen.NEW_HEAD)
+    new_html = ("<p class='ss-muted' style='margin:0 0 4px'>AI briefing, most important first</p>" + _md_bullets(whats_new, lookup)) if whats_new else ""
+    rows = []
+    for c in changes[:4]:
+        i = c["item"]
+        rows.append((_pill("Trial update", TAGC["Trial update"]),
+                     f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>: {e(c['field'])} {e(c['before'])} → {e(c['now'])}",
+                     f"{e(i['sid'])} · registry"))
+    for i in new_rel[: 10 - len(rows)]:
+        tag = overview.TAG.get(i["kind"], "Source")
+        note = scr.get(i["sid"], {}).get("note") or ""
+        rows.append((_pill(tag, TAGC.get(tag, PILL["grey"])),
+                     f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>" + (f"<div class='ss-note'>{e(note)}</div>" if note else ""),
+                     f"{e(i['sid'])} · {e(str(i.get('date', '')))}"))
+    if not prev:
+        feed_html = "<p class='ss-muted'>This is the first routine scan for this profile. Changes show here after the next one.</p>"
+    elif rows:
+        more = len(new_rel) + len(changes) - len(rows)
+        feed_html = ("<div class='ss-feed'>" + "".join(f"<div class='ss-row'><div>{x}</div><div>{y}</div><div class='ss-when'>{z}</div></div>" for x, y, z in rows)
+                     + "</div>" + f"<p class='ss-muted'>{len(new_all)} new sources in all{f'; {more} more relevant changes in the full report' if more > 0 else ''}.</p>")
+    else:
+        feed_html = f"<p class='ss-muted'>No new relevant sources or trial changes since {e(fmt(prev['date']))}.</p>"
+    return {"items": items, "scr": scr, "brief": brief, "tiles": "<div class='ss-tiles'>" + "".join(tiles) + "</div>", "mix": mix_html,
+            "runs": run_labels, "new_html": new_html, "feed": feed_html, "n_feed": len(new_rel) + len(changes),
+            "changed_title": f"What changed{' since ' + e(fmt(prev['date'])) if prev else ''}"}
 
+
+def _overview_main(p, cfg, slug, rs, latest, prev):
+    if not latest:
+        st.info("Not scanned yet. Press Run now, or let the scheduled GitHub run make the first report.")
+        return
+    o = _overview_parts(p, rs, latest, prev)
+    st.markdown(o["tiles"], unsafe_allow_html=True)
     a, b = st.columns([1, 1], gap="medium")
     with a, st.container(border=True):
-        st.markdown("<h3 class='ss-h3'>Source mix</h3>", unsafe_allow_html=True)
-        m = overview.mix(items, scr)
-        top = max([x["total"] for x in m] or [1])
-        bars = ""
-        for x in m:
-            segs = "".join(f"<i style='flex-grow:{x['by'][n]};background:{c}'></i>" for n, c in ((3, "#1F4FD8"), (2, "#93C5FD"), (1, "#CBD5E1"), (0, "#E5E7EB")) if x["by"][n])
-            bars += (f"<div class='ss-mix'><span>{e(x['label'])}</span><div class='ss-bar' style='width:{x['total'] / top * 100:.0f}%'>{segs}</div>"
-                     f"<span class='ss-num'>{x['total']}</span></div>")
-        st.markdown(bars + "<p class='ss-key'><i style='background:#1F4FD8'></i>Direct <i style='background:#93C5FD'></i>Context "
-                    "<i style='background:#CBD5E1'></i>Tangential</p>", unsafe_allow_html=True)
+        st.markdown("<h3 class='ss-h3'>Source mix</h3>" + o["mix"], unsafe_allow_html=True)
     with b, st.container(border=True):
         st.markdown("<h3 class='ss-h3'>Recent runs</h3>", unsafe_allow_html=True)
-        for n, r in enumerate(rs[:5]):
-            used = (r["run"] or {}).get("profile") or {}
-            eng = str((r["run"] or {}).get("engine", ""))
-            how = r["kind"] or ("Claude session" if (not r["run"] or "Claude session" in eng) else "scheduled")
-            label = f"{fmt(r['date'])} · {how.split(',')[0]}"
-            if used.get("days"):
-                label += f" · {used['days']} days"
+        for n, (r, label) in enumerate(zip(rs[:5], o["runs"])):
             if st.button(label, key=f"rr_{slug}_{n}", type="tertiary", width="stretch", icon=":material/description:"):
                 _open(r, cfg, slug)
 
-
     with st.container(border=True):
         h, link = st.columns([4, 1], vertical_alignment="center")
-        h.markdown(f"<h3 class='ss-h3'>What changed{' since ' + e(fmt(prev['date'])) if prev else ''}</h3>", unsafe_allow_html=True)
+        h.markdown(f"<h3 class='ss-h3'>{o['changed_title']}</h3>", unsafe_allow_html=True)
         if link.button("Open full report →", key=f"full_{slug}", type="tertiary", width="stretch"):
             _open(latest, cfg, slug)
-        whats_new = overview.section(brief, screen.NEW_HEAD)
-        if whats_new:
-            lookup = {i["sid"]: i for i in items}
-            st.markdown("<p class='ss-muted' style='margin:0 0 4px'>AI briefing, most important first</p>" + _md_bullets(whats_new, lookup),
-                        unsafe_allow_html=True)
+        if o["new_html"]:
+            st.markdown(o["new_html"], unsafe_allow_html=True)
         if not prev:
-            st.markdown("<p class='ss-muted'>This is the first routine scan for this profile. Changes show here after the next one.</p>", unsafe_allow_html=True)
+            st.markdown(o["feed"], unsafe_allow_html=True)
         else:
-            feed = st.expander(f"New sources and trial changes ({len(new_rel) + len(changes)})", expanded=not whats_new)
-            with feed:
-                rows = []
-                for c in changes[:4]:
-                    i = c["item"]
-                    rows.append((_pill("Trial update", TAGC["Trial update"]),
-                                 f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>: {e(c['field'])} {e(c['before'])} → {e(c['now'])}",
-                                 f"{e(i['sid'])} · registry"))
-                for i in new_rel[: 10 - len(rows)]:
-                    tag = overview.TAG.get(i["kind"], "Source")
-                    note = scr.get(i["sid"], {}).get("note") or ""
-                    rows.append((_pill(tag, TAGC.get(tag, PILL["grey"])),
-                                 f"<a href='{e(i['url'])}' target='_blank'>{e(i['title'][:110])}</a>" + (f"<div class='ss-note'>{e(note)}</div>" if note else ""),
-                                 f"{e(i['sid'])} · {e(str(i.get('date', '')))}"))
-                if rows:
-                    st.markdown("<div class='ss-feed'>" + "".join(f"<div class='ss-row'><div>{a}</div><div>{b}</div><div class='ss-when'>{c}</div></div>" for a, b, c in rows)
-                                + "</div>", unsafe_allow_html=True)
-                    more = len(new_rel) + len(changes) - len(rows)
-                    st.markdown(f"<p class='ss-muted'>{len(new_all)} new sources in all{f'; {more} more relevant changes in the full report' if more > 0 else ''}.</p>",
-                                unsafe_allow_html=True)
-                else:
-                    st.markdown(f"<p class='ss-muted'>No new relevant sources or trial changes since {e(fmt(prev['date']))}.</p>", unsafe_allow_html=True)
+            with st.expander(f"New sources and trial changes ({o['n_feed']})", expanded=not o["new_html"]):
+                st.markdown(o["feed"], unsafe_allow_html=True)
 
     with st.container(border=True):
-        _assets_card(p, slug, latest, items, brief)
+        _assets_card(p, slug, latest, o["items"], o["brief"])
 
 
-def _assets_card(p, slug, latest, items, brief):
-    """Key assets: the profile's master asset table (every program any run reported, ranked by stage), in the
-    report's columns, with programs new in the latest scan tagged. Profiles without one show the latest briefing's
-    table. Below it, the same programs grouped one row per asset, laid out for slides."""
+def _asset_rows(p, latest, items, brief):
+    """Key-asset rows: the profile's master asset table (every program any run reported, ranked by stage) with
+    programs new in the latest scan tagged; profiles without one use the latest briefing's table."""
     hist = p["folder"] / "history"
     am = master.load_assets(hist)
     by_mid = {x["mid"]: x for x in master.load(hist)["sources"].values()}
     if am["rows"]:
-        lookup = by_mid
         fresh = master.new_assets(am, latest["name"])
-        rows = [dict(r, src=master.latest_source(r, by_mid), new=r["id"] in fresh) for r in master.ranked(am)]
-    else:
-        lookup = {i["sid"]: i for i in items}
-        head, raw = overview.assets_table(brief, keep_cites=True)
-        col = {h.lower(): n for n, h in enumerate(head)}
-        get = lambda r, k: r[col[k]] if k in col and col[k] < len(r) else ""
-        rows = [{"id": "", "asset": get(r, "asset"), "company": get(r, "company"), "mechanism": get(r, "mechanism"),
-                 "stage": get(r, "stage"), "trial": get(r, "lead trial"), "result": get(r, "latest result") or get(r, "what happened"),
-                 "src": None, "new": False, "last_updated": ""} for r in raw]
-        rows.sort(key=lambda r: overview.stage_rank(master._plain(r["stage"])))
+        return [dict(r, src=master.latest_source(r, by_mid), new=r["id"] in fresh) for r in master.ranked(am)], by_mid
+    lookup = {i["sid"]: i for i in items}
+    head, raw = overview.assets_table(brief, keep_cites=True)
+    col = {h.lower(): n for n, h in enumerate(head)}
+    get = lambda r, k: r[col[k]] if k in col and col[k] < len(r) else ""
+    rows = [{"id": "", "asset": get(r, "asset"), "company": get(r, "company"), "mechanism": get(r, "mechanism"),
+             "stage": get(r, "stage"), "trial": get(r, "lead trial"), "result": get(r, "latest result") or get(r, "what happened"),
+             "src": None, "new": False, "last_updated": ""} for r in raw]
+    rows.sort(key=lambda r: overview.stage_rank(master._plain(r["stage"])))
+    return rows, lookup
+
+
+_NEW = ("#DBEAFE", "#1E40AF")
+ASSET_TITLE = ("<h3 class='ss-h3'>Key assets &amp; companies{n} <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
+               "every program reported so far, most advanced stage first</span></h3>")
+DECK_TITLE = ("<h3 class='ss-h3' style='margin-top:18px'>By asset ({n}) <span class='ss-muted' style='font-size:.8rem;font-weight:400'>"
+              "one row per asset with all its trials, for slides</span></h3>")
+
+
+def _assets_table_html(rows, lookup):
     plain = master._plain
-    st.markdown(f"<h3 class='ss-h3'>Key assets & companies{f' ({len(rows)})' if rows else ''} <span class='ss-muted' "
-                "style='font-size:.8rem;font-weight:400'>every program reported so far, most advanced stage first</span></h3>",
-                unsafe_allow_html=True)
-    if not rows:
-        st.markdown("<p class='ss-muted'>No key assets table yet (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
-        return
 
     def last_cell(r):
         x = r["src"]
@@ -484,42 +506,25 @@ def _assets_card(p, slug, latest, items, brief):
                 f"title='{e(x.get('title', ''))}' class='ss-sid'>{e(x.get('mid', ''))}</a>")
     trs = ""
     for r in rows:
-        badge = "<br>" + _pill("New", ("#DBEAFE", "#1E40AF")) if r["new"] else ""
+        badge = "<br>" + _pill("New", _NEW) if r["new"] else ""
         trs += (f"<tr><td><b>{e(plain(r['asset']))}</b>{badge}</td><td>{e(plain(r['company']))}</td>"
                 f"<td>{_cited(r['mechanism'], lookup)}</td><td>{_cited(r['stage'], lookup)}</td><td>{_cited(r['trial'], lookup)}</td>"
                 f"<td>{_cited(r['result'], lookup)}</td><td>{last_cell(r)}</td></tr>")
     ths = "".join(f"<th>{h}</th>" for h in ("Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Last mention"))
-    st.markdown(f"<div class='ss-scroll'><table class='ss-table ss-assets'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
-                unsafe_allow_html=True)
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Last mention",
-                "Source ID", "Source title", "Source link", "Last updated"])
-    for r in rows:
-        x = r["src"] or {}
-        w.writerow([plain(r["asset"]), plain(r["company"]), plain(r["mechanism"]), plain(r["stage"]), plain(r["trial"]),
-                    plain(r["result"]), x.get("date", ""), x.get("mid", ""), x.get("title", ""), x.get("url", ""), r.get("last_updated", "")])
-    st.download_button("Download table (CSV)", buf.getvalue(), f"{slug}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
-                       icon=":material/download:", help="Every row with its most recent source's title, link and ID.")
-    st.caption("Programs a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
-               "click it to open the source. All sources are in the Source list tab.")
-    _deck_table(slug, rows, lookup)
+    return f"<div class='ss-scroll'><table class='ss-table ss-assets'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
 
 
-def _deck_table(slug, rows, lookup):
-    """One row per asset with all its trials and results: ready to copy into a slide."""
+def _deck_parts(rows, lookup):
+    """The by-asset table as HTML, plus the same rows flat (for copy and CSV) and as Markdown."""
     plain = master._plain
     groups = overview.by_asset(rows)
     short = lambda stg: plain(stg).replace("Phase ", "Ph ")
-    st.markdown(f"<h3 class='ss-h3' style='margin-top:18px'>By asset ({len(groups)}) <span class='ss-muted' "
-                "style='font-size:.8rem;font-weight:400'>one row per asset with all its trials, for slides</span></h3>",
-                unsafe_allow_html=True)
     trs, md = "", ["| Agent | Company | Stage | Mechanism | Trials | Key results |", "|---|---|---|---|---|---|"]
     flat = [["Agent", "Company", "Stage", "Mechanism", "Trials", "Key results"]]
     for g in groups:
         ps = g["programs"]
         top = ps[0]
-        new = " " + _pill("New", ("#DBEAFE", "#1E40AF")) if any(r["new"] for r in ps) else ""
+        new = " " + _pill("New", _NEW) if any(r["new"] for r in ps) else ""
         agent = (f"<b>{e(g['asset'])}</b>{new}" + (f"<div class='ss-alias'>{e(g['aliases'])}</div>" if g["aliases"] else "")
                  + f"<div class='ss-note'>{e(plain(g['company']))}</div>"
                  + f"<div style='margin-top:4px'>{_pill(plain(top['stage']), _stage_colors(plain(top['stage'])))}</div>")
@@ -535,18 +540,88 @@ def _deck_table(slug, rows, lookup):
         flat.append(cells)
         md.append("| " + " | ".join(c.replace("|", "/").replace("\n", "<br>") for c in cells) + " |")
     ths = "".join(f"<th>{h}</th>" for h in ("Agent", "Mechanism", "Trials", "Key results"))
-    st.markdown(f"<div class='ss-scroll'><table class='ss-table ss-deck'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>",
-                unsafe_allow_html=True)
+    table = f"<div class='ss-scroll'><table class='ss-table ss-deck'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
+    return table, flat, md, len(groups)
+
+
+def _assets_card(p, slug, latest, items, brief):
+    """Key assets in the report's columns, then the same programs grouped one row per asset for slides."""
+    rows, lookup = _asset_rows(p, latest, items, brief)
+    plain = master._plain
+    st.markdown(ASSET_TITLE.format(n=f" ({len(rows)})" if rows else ""), unsafe_allow_html=True)
+    if not rows:
+        st.markdown("<p class='ss-muted'>No key assets table yet (it needs AI screening or a skill run).</p>", unsafe_allow_html=True)
+        return
+    st.markdown(_assets_table_html(rows, lookup), unsafe_allow_html=True)
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["Asset", "Company", "Mechanism", "Stage", "Lead trial", "Latest result", "Last mention",
+                "Source ID", "Source title", "Source link", "Last updated"])
+    for r in rows:
+        x = r["src"] or {}
+        w.writerow([plain(r["asset"]), plain(r["company"]), plain(r["mechanism"]), plain(r["stage"]), plain(r["trial"]),
+                    plain(r["result"]), x.get("date", ""), x.get("mid", ""), x.get("title", ""), x.get("url", ""), r.get("last_updated", "")])
+    st.download_button("Download table (CSV)", buf.getvalue(), f"{_stem(p['cfg'])}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
+                       icon=":material/download:", help="Every row with its most recent source's title, link and ID.")
+    st.caption("Programs a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
+               "click it to open the source. All sources are in the Source list tab.")
+    table, flat, md, n = _deck_parts(rows, lookup)
+    st.markdown(DECK_TITLE.format(n=n) + table, unsafe_allow_html=True)
     c1, c2, c3 = st.columns([1.1, 1, 1.2], gap="small")
     with c1:
         _copy_button(flat, key=f"acopy_{slug}")
     buf = io.StringIO()
     csv.writer(buf).writerows(flat)
-    c2.download_button("Download (CSV)", buf.getvalue(), f"{slug}_assets_by_asset.csv", "text/csv", key=f"abcsv_{slug}",
+    c2.download_button("Download (CSV)", buf.getvalue(), f"{_stem(p['cfg'])}_assets_by_asset.csv", "text/csv", key=f"abcsv_{slug}",
                        icon=":material/download:", width="stretch")
-    c3.download_button("Download (Markdown)", "\n".join(md) + "\n", f"{slug}_assets_by_asset.md", "text/markdown",
+    c3.download_button("Download (Markdown)", "\n".join(md) + "\n", f"{_stem(p['cfg'])}_assets_by_asset.md", "text/markdown",
                        key=f"amd_{slug}", icon=":material/download:", width="stretch")
     st.caption("Copy table pastes as a formatted table into PowerPoint, Word, Google Slides or Docs, and as cells into Excel or Sheets.")
+
+
+def export_html(p, rs=None):
+    """The profile's overview as one self-contained HTML page: header, tiles, what changed, source mix, recent runs,
+    key assets and the by-asset table, with every source chip linking to the original. No app needed to open it."""
+    cfg = p["cfg"]
+    rs = overview.runs(p["folder"]) if rs is None else rs
+    rout = overview.routine(rs)
+    latest = rout[0] if rout else (rs[0] if rs else None)
+    if not latest:
+        return ""
+    after = [r for r in rs if r["path"] != latest["path"] and str(r["ran_at"] or r["date"]) <= str(latest["ran_at"] or latest["date"])]
+    prev = after[0] if after else None
+    o = _overview_parts(p, rs, latest, prev)
+    rows, lookup = _asset_rows(p, latest, o["items"], o["brief"])
+    deck, _, _, n = _deck_parts(rows, lookup) if rows else ("", None, None, 0)
+    facts = [f"{cfg.get('days', 60)}-day window"] + ([f"runs every {cfg['cadence_days']} days"] if cfg.get("cadence_days") else [])
+    css = CSS.replace("<style>", "").replace("</style>", "")
+    card = "<section class='ss-card'>{}</section>"
+    runs = "".join(f"<li>{e(x)}</li>" for x in o["runs"])
+    feed = (f"<details{' open' if not o['new_html'] else ''}><summary>New sources and trial changes ({o['n_feed']})</summary>{o['feed']}</details>"
+            if prev else o["feed"])
+    body = (f"<p class='ss-crumb'>SourceSweep · profile snapshot, {e(date.today().strftime('%b %-d, %Y'))}</p>"
+            f"<h1 class='ss-h1'>{e(cfg['name'])}</h1>" + _chips(cfg.get("keywords", []), tail=" · ".join(facts)) + o["tiles"]
+            + "<div class='ss-two'>" + card.format("<h3 class='ss-h3'>Source mix</h3>" + o["mix"])
+            + card.format(f"<h3 class='ss-h3'>Recent runs</h3><ul class='ss-runs'>{runs}</ul>") + "</div>"
+            + card.format(f"<h3 class='ss-h3'>{o['changed_title']}</h3>{o['new_html']}{feed}")
+            + card.format(ASSET_TITLE.format(n=f" ({len(rows)})" if rows else "")
+                          + (_assets_table_html(rows, lookup) + DECK_TITLE.format(n=n) + deck if rows else "<p class='ss-muted'>No key assets table yet.</p>")
+                          + "<p class='ss-muted'>Programs a scan doesn't mention keep their last entry and sources. Source IDs open the original source.</p>"))
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(cfg['name'])} · SourceSweep snapshot {date.today().isoformat()}</title>
+<style>{css}
+body{{margin:0;background:#F8FAFC;color:#111827;font-family:'Source Sans 3','Source Sans Pro',-apple-system,'Segoe UI',Roboto,Arial,sans-serif}}
+main{{max-width:1360px;margin:0 auto;padding:36px 28px 48px}}
+.ss-card{{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:18px 20px;margin:0 0 16px}}
+.ss-two{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}@media(max-width:900px){{.ss-two{{grid-template-columns:1fr}}}}
+.ss-runs{{list-style:none;margin:0;padding:0;font-size:.9rem}}.ss-runs li{{padding:6px 0;border-top:1px solid #F1F5F9}}
+details summary{{cursor:pointer;color:#374151;font-size:.9rem;margin:8px 0}}
+footer{{color:#6B7280;font-size:.8rem;margin-top:8px}}footer a{{color:#1F4FD8}}
+@media print{{body{{background:#fff}}.ss-card{{break-inside:avoid}}details{{display:block}}}}
+</style></head><body><main>{body}
+<footer>Made with <a href="{REPO_URL}">SourceSweep</a>. Every claim cites a numbered source; check the cited sources before relying on a finding.</footer>
+</main></body></html>"""
 
 
 def _copy_button(rows, key):

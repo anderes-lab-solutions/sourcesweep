@@ -5,7 +5,7 @@ description: "Run a SourceSweep competitive landscape scan (also called a landsc
 
 # SourceSweep™: competitive landscape scan
 
-<!-- Built from https://github.com/anderes-lab-solutions/sourcesweep (v1.5.0). Copyright 2026 Tegan Anderes / Anderes Lab Solutions. GNU AGPL-3.0-only; keep this attribution (see NOTICE). Edit skill/SKILL.template.md and sourcesweep/scanner.py, then run tools/build_skill.py. -->
+<!-- Built from https://github.com/anderes-lab-solutions/sourcesweep (v1.5.1). Copyright 2026 Tegan Anderes / Anderes Lab Solutions. GNU AGPL-3.0-only; keep this attribution (see NOTICE). Edit skill/SKILL.template.md and sourcesweep/scanner.py, then run tools/build_skill.py. -->
 
 Targeted pre-scrape for any set of search keywords. A bundled script searches eight public sources
 over a lookback window (default 60 days). You then screen every source for relevance, write a
@@ -19,7 +19,7 @@ Sources:
 - **sec**: SEC EDGAR full-text search (8-K decks and press releases, 10-Q, S-1, S-4, 424B). Pipeline changes, program cuts, IND timing and deal disclosures. The script pulls short excerpts around each keyword mention
 - **press**: trade press and wires (Fierce Biotech, Endpoints, BioSpace, STAT, BioPharma Dive, GlobeNewswire, Business Wire, PR Newswire) through a site-restricted Google News search that matches article text, not just titles
 - **news**: general Google News, title-matched; items already found by **press** are dropped
-- **conferences**: abstracts from meeting websites the script knows (SABCS 2026 so far), only when their abstracts are public during the window; kept when they match a keyword
+- **conferences**: abstracts from meeting websites the script knows (SABCS 2026 so far), only while the meeting is live (abstracts public, up to 14 days after it ends); kept when they match a keyword
 
 Not covered: patents (no keyless official API; Google Patents scraping is off-limits) and meetings the script
 cannot read. For those, suggest a targeted web search around meeting dates.
@@ -249,7 +249,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.5.0"
+__version__ = "1.5.1"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -708,8 +708,10 @@ def trade_press(cfg, days):
 # ------------------------------------------------------------------ conference abstracts
 
 # Meetings whose abstracts are public on their own website before the journal supplement exists. A meeting is
-# searched when its abstracts are public during the scan window (public <= end of window, meeting end >= start).
-# Add a meeting by giving its dates and an adapter that can read its site.
+# searched only while it is live: the scan runs between the day its abstracts go public and `grace_days` after the
+# meeting ends (default 14, so a scan every two weeks still catches it once). Meeting abstracts are often not
+# indexed in PubMed afterwards, so this window is the main chance to pick them up. Add a meeting by giving its
+# dates and an adapter that can read its site.
 MEETINGS = [
     {"name": "SABCS 2026", "public": "2026-11-23", "start": "2026-12-08", "end": "2026-12-11", "adapter": "sabcs",
      "sitemap": "https://sabcs.org/event-sitemap.xml", "path": "/events/2026/"},
@@ -755,12 +757,19 @@ def sabcs_abstracts(meeting, pages=None, log=None):
 ADAPTERS = {"sabcs": sabcs_abstracts}
 
 
+def live(meeting, scan_day):
+    """True when a scan run on `scan_day` falls while the meeting is live: from the day its abstracts go public to
+    `grace_days` (default 14) after it ends."""
+    last = (date.fromisoformat(meeting["end"]) + timedelta(days=meeting.get("grace_days", 14))).isoformat()
+    return meeting["public"] <= scan_day <= last
+
+
 def conferences(cfg, start, end, log=None, meetings=None, pages=None):
-    """Abstracts from meetings in MEETINGS whose abstracts are public during the window, kept only when they
+    """Abstracts from meetings in MEETINGS that are live on the scan day (the window's end), kept only when they
     match the profile's keywords (or a spelling variant). Results carry the meeting name, session and number."""
     out, used = [], []
     for m in meetings if meetings is not None else MEETINGS:
-        if not (m["public"] <= end and m["end"] >= start):
+        if not live(m, end):
             continue
         used.append(m["name"])
         for a in ADAPTERS[m["adapter"]](m, pages=pages, log=log):
@@ -768,7 +777,7 @@ def conferences(cfg, start, end, log=None, meetings=None, pages=None):
             if found:
                 out.append(a)
     if log:
-        log(f"conferences: {', '.join(used) or 'no meeting with public abstracts in the window'}")
+        log(f"conferences: {', '.join(used) or 'no meeting live on the scan day'}")
     return out
 
 
