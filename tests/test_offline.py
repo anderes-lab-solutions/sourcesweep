@@ -501,6 +501,8 @@ def test_conference_source_reads_sessions_and_keeps_matches():
 def test_overview_export_is_self_contained(tmp_path):
     import json, shutil
     from pathlib import Path
+    import pytest
+    pytest.importorskip("streamlit")  # the web app is an optional extra; CI installs the engine only
     from sourcesweep import webapp
     src = Path(__file__).resolve().parents[1] / "profiles" / "kras-g12c"
     folder = tmp_path / "kras-g12c"; shutil.copytree(src, folder)
