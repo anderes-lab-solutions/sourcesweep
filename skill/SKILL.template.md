@@ -19,7 +19,7 @@ Sources:
 - **sec**: SEC EDGAR full-text search (8-K decks and press releases, 10-Q, S-1, S-4, 424B). Pipeline changes, program cuts, IND timing and deal disclosures. The script pulls short excerpts around each keyword mention
 - **press**: trade press and wires (Fierce Biotech, Endpoints, BioSpace, STAT, BioPharma Dive, GlobeNewswire, Business Wire, PR Newswire) through a site-restricted Google News search that matches article text, not just titles
 - **news**: general Google News, title-matched; items already found by **press** are dropped
-- **conferences**: abstracts from meeting websites the script knows (SABCS 2026 so far), only when their abstracts are public during the window; kept when they match a keyword
+- **conferences**: abstracts from meeting websites the script knows (SABCS 2026 so far), only while the meeting is live (abstracts public, up to 14 days after it ends); kept when they match a keyword
 
 Not covered: patents (no keyless official API; Google Patents scraping is off-limits) and meetings the script
 cannot read. For those, suggest a targeted web search around meeting dates.

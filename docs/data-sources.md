@@ -14,7 +14,7 @@ is reported in the report header and the rest of the scan continues.
 | SEC EDGAR | Full-text search (`efts.sec.gov`) | Filing text, per keyword | The SEC requires a User-Agent with contact details and allows up to 10 requests a second. Amendments of the same filing are collapsed |
 | Trade press | Google News RSS, `site:` restricted | Article text as indexed by Google News | Default sites: fiercebiotech.com, endpts.com, biospace.com, statnews.com, biopharmadive.com, globenewswire.com, businesswire.com, prnewswire.com. Headlines only, no article text |
 | News | Google News RSS | Keyword must appear in the headline | Stories already found as trade press are dropped |
-| Conference abstracts | The meeting's own public session pages | Abstract title and text | Only meetings in the engine's meeting list (`MEETINGS` in scanner.py; SABCS 2026 so far) whose abstracts are public during the scan window. About 80 pages are read for SABCS, one at a time. An abstract is dropped when its journal record (same title) is in the pack |
+| Conference abstracts | The meeting's own public session pages | Abstract title and text | Only meetings in the engine's meeting list (`MEETINGS` in scanner.py; SABCS 2026 so far) that are live on the scan day: from the day their abstracts go public to 14 days after the meeting ends. About 80 pages are read for SABCS, one at a time. An abstract is dropped when its journal record (same title) is in the pack |
 
 ## Not covered
 

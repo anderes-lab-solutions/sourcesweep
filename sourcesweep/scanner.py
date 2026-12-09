@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.5.0"
+__version__ = "1.5.1"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -477,8 +477,10 @@ def trade_press(cfg, days):
 # ------------------------------------------------------------------ conference abstracts
 
 # Meetings whose abstracts are public on their own website before the journal supplement exists. A meeting is
-# searched when its abstracts are public during the scan window (public <= end of window, meeting end >= start).
-# Add a meeting by giving its dates and an adapter that can read its site.
+# searched only while it is live: the scan runs between the day its abstracts go public and `grace_days` after the
+# meeting ends (default 14, so a scan every two weeks still catches it once). Meeting abstracts are often not
+# indexed in PubMed afterwards, so this window is the main chance to pick them up. Add a meeting by giving its
+# dates and an adapter that can read its site.
 MEETINGS = [
     {"name": "SABCS 2026", "public": "2026-11-23", "start": "2026-12-08", "end": "2026-12-11", "adapter": "sabcs",
      "sitemap": "https://sabcs.org/event-sitemap.xml", "path": "/events/2026/"},
@@ -524,12 +526,19 @@ def sabcs_abstracts(meeting, pages=None, log=None):
 ADAPTERS = {"sabcs": sabcs_abstracts}
 
 
+def live(meeting, scan_day):
+    """True when a scan run on `scan_day` falls while the meeting is live: from the day its abstracts go public to
+    `grace_days` (default 14) after it ends."""
+    last = (date.fromisoformat(meeting["end"]) + timedelta(days=meeting.get("grace_days", 14))).isoformat()
+    return meeting["public"] <= scan_day <= last
+
+
 def conferences(cfg, start, end, log=None, meetings=None, pages=None):
-    """Abstracts from meetings in MEETINGS whose abstracts are public during the window, kept only when they
+    """Abstracts from meetings in MEETINGS that are live on the scan day (the window's end), kept only when they
     match the profile's keywords (or a spelling variant). Results carry the meeting name, session and number."""
     out, used = [], []
     for m in meetings if meetings is not None else MEETINGS:
-        if not (m["public"] <= end and m["end"] >= start):
+        if not live(m, end):
             continue
         used.append(m["name"])
         for a in ADAPTERS[m["adapter"]](m, pages=pages, log=log):
@@ -537,7 +546,7 @@ def conferences(cfg, start, end, log=None, meetings=None, pages=None):
             if found:
                 out.append(a)
     if log:
-        log(f"conferences: {', '.join(used) or 'no meeting with public abstracts in the window'}")
+        log(f"conferences: {', '.join(used) or 'no meeting live on the scan day'}")
     return out
 
 

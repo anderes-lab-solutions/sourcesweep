@@ -489,7 +489,23 @@ def test_conference_source_reads_sessions_and_keeps_matches():
     cfg = {"keywords": ["TGT1 inhibitor"]}
     got = s.conferences(cfg, "2026-10-10", "2026-12-08", meetings=[m], pages=pages)
     assert [a["number"] for a in got] == ["P9-1-01", "P9-1-03"]  # TGT10/TGT12 page is not a match
-    assert s.conferences(cfg, "2026-01-01", "2026-03-01", meetings=[m], pages=pages) == []  # abstracts not public yet
+    assert s.conferences(cfg, "2026-01-01", "2026-03-01", meetings=[m], pages=pages) == []  # scan long after the meeting
+    assert s.conferences(cfg, "2026-09-01", "2026-11-01", meetings=[m], pages=pages) == []  # abstracts not public yet
+    assert s.live(m, "2026-12-25") and not s.live(m, "2026-12-26")  # 14 days of grace after the meeting ends
+    assert not s.live(dict(m, grace_days=0), "2026-12-12")
     paper = {"kind": "paper", "title": "A TGT1/4/6 inhibitor phase 3", "matched": []}
     kept = s.drop_published_abstracts(got + [paper])
     assert [i["kind"] for i in kept] == ["abstract", "paper"]
+
+
+def test_overview_export_is_self_contained(tmp_path):
+    import json, shutil
+    from pathlib import Path
+    from sourcesweep import webapp
+    src = Path(__file__).resolve().parents[1] / "profiles" / "kras-g12c"
+    folder = tmp_path / "kras-g12c"; shutil.copytree(src, folder)
+    cfg = json.loads((folder / "profile.json").read_text())
+    page = webapp.export_html({"cfg": cfg, "folder": folder, "slug": "kras-g12c"})
+    assert page.startswith("<!DOCTYPE html>") and cfg["name"] in page
+    assert "Key assets &amp; companies" in page and "By asset (" in page and "<script" not in page
+    assert "https://" in page  # source chips link out
