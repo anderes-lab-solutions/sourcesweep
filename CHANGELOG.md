@@ -15,7 +15,8 @@ Master asset and test tables:
 - **Diagnostics profiles say "tests", not "programs":** the master table file ("Master test table: 12 tests from 3 runs, most established status first"), the app's notes under the tables and the Save page.
 
 Web app:
-- **One-off scans can look back a year** (365 days, up from 120). The default is still 60 days, and the public demo still caps scans at 60.
+- **One-off scans can look back a year** (365 days, up from 120). The default is still 60 days.
+- **Public demo scans can look back a year too** (365 days, up from 60), so someone trying the tool can see a full year of sources. Runs are still capped at 3 per visit and 20 an hour across all visitors.
 
 ## 1.6.2 (2026-12-10)
 

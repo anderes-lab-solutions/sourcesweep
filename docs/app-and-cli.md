@@ -81,7 +81,7 @@ SOURCESWEEP_EMAIL = "you@example.com"
 
 In demo mode the example profiles are read-only and nothing is saved, any `ANTHROPIC_API_KEY` you set is
 ignored (visitors paste their own key, used only in their browser session, or get keyword scores), scans
-look back at most 60 days, each session gets 3 runs, and all visitors together get 20 runs an hour
+look back at most 365 days, each session gets 3 runs, and all visitors together get 20 runs an hour
 (change it with `SOURCESWEEP_DEMO_RUNS_PER_HOUR`). Don't set `APP_PASSWORD` for a public demo.
 
 ### Deploy on Streamlit Community Cloud

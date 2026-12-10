@@ -42,7 +42,7 @@ from .scanner import REPO_URL
 MAX_RUNS_PER_SESSION = 10
 MAX_SESSION_PROFILES = 10   # profiles a session can keep when the app can't save files (demo, read-only host)
 DEMO_RUNS_PER_SESSION = 3
-DEMO_MAX_DAYS = 60
+DEMO_MAX_DAYS = 365  # demo visitors can try a full year; runs stay capped per session and per hour
 ADHOC_MAX_DAYS = 365  # one-off scans; saved profiles allow up to 400 (a baseline can use more from the command line)
 _demo_runs, _demo_lock = [], threading.Lock()   # start times of demo runs in this process, all visitors
 EX = {  # grey example text in the profile forms; never saved into a profile
