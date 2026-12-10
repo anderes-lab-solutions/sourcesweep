@@ -40,6 +40,7 @@ from . import __version__, master, overview, pipeline, screen
 from .scanner import REPO_URL
 
 MAX_RUNS_PER_SESSION = 10
+MAX_SESSION_PROFILES = 10   # profiles a session can keep when the app can't save files (demo, read-only host)
 DEMO_RUNS_PER_SESSION = 3
 DEMO_MAX_DAYS = 60
 _demo_runs, _demo_lock = [], threading.Lock()   # start times of demo runs in this process, all visitors
@@ -257,6 +258,96 @@ def split(text):
     return [x.strip() for x in text.replace("\n", ",").split(",") if x.strip()]
 
 
+def make_slug(name, taken=()):
+    """A folder name from a profile name, made unique against `taken` with -2, -3, ..."""
+    base = "-".join("".join(ch if ch.isalnum() else " " for ch in str(name).lower()).split())[:60] or "profile"
+    slug, n = base, 2
+    while slug in taken:
+        slug, n = f"{base}-{n}", n + 1
+    return slug
+
+
+def create_profile(cfg, folder_root, taken=()):
+    """Write a new profile to folder_root/<slug>/profile.json and return its slug. Never overwrites a profile."""
+    slug = make_slug(cfg.get("name"), set(taken) | {d.name for d in Path(folder_root).glob("*")})
+    folder = Path(folder_root) / slug
+    folder.mkdir(parents=True)
+    (folder / "profile.json").write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
+    return slug
+
+
+def _session_root():
+    """This browser session's own folder for profiles the app can't save to disk. It goes when the app restarts."""
+    if "session_profiles_dir" not in st.session_state:
+        st.session_state.session_profiles_dir = tempfile.mkdtemp(prefix="sourcesweep_profiles_")
+    return Path(st.session_state.session_profiles_dir)
+
+
+def all_profiles(root, session_dir=None):
+    """Saved profiles, then the ones kept for this session only (marked session=True)."""
+    return load_profiles(root) + ([dict(p, session=True) for p in load_profiles(session_dir)] if session_dir else [])
+
+
+def _add_profile(cfg, root, can_save, profiles):
+    """Create a profile, open it and list it in the sidebar. Where the app can't write files it is kept for this
+    browser session, so it can still be picked again and re-run without retyping it."""
+    session = not can_save
+    if session and sum(1 for p in profiles if p.get("session")) >= MAX_SESSION_PROFILES:
+        st.error(f"This session already has {MAX_SESSION_PROFILES} profiles.")
+        return
+    slug = create_profile(cfg, _session_root() if session else root, {p["slug"] for p in profiles})
+    st.session_state.page, st.session_state.profile, st.session_state.view = "profile", slug, None
+    st.session_state.flash = (
+        "Profile created for this session only: this app can't save files. Open **Profile** to download "
+        "profile.json and keep it." if session else
+        f"Profile saved to `{Path(root).name}/{slug}/profile.json`. On a hosted app, saved files are temporary: "
+        "commit the file to your repo to keep it.")
+    st.rerun()
+
+
+class ScanProgress:
+    """Turns the pipeline's progress messages into a share done and a short label for a progress bar.
+    The weights are rough shares of a typical run's time; the bar never moves backwards."""
+    W = {"search": .50, "links": .15, "screen": .22, "recheck": .05, "brief": .08}
+
+    def __init__(self, cfg, ai):
+        skip = set(cfg.get("skip_sources") or [])   # each database searched logs once when it finishes
+        self.n = max(1, sum(1 for k in SOURCE_KEYS if k not in skip and (k not in OPT_IN or cfg.get(k))))
+        self.ai, self.done, self.frac, self.label = ai, 0, 0.0, "Starting the scan"
+        self.total = 1.0 if ai else self.W["search"] + self.W["links"]
+
+    def update(self, msg):
+        W, frac = self.W, None
+        m = re.match(r"(\w+): (ok \(|FAILED|skipped)", msg)
+        b = re.search(r"\((\d+)/(\d+)\)", msg)
+        if msg.startswith("Searching sources"):
+            frac, self.label = 0.01, "Searching databases"
+        elif m and m.group(1) in SOURCE_KEYS:
+            self.done = min(self.done + 1, self.n)
+            frac, self.label = W["search"] * self.done / self.n, f"Searched {self.done} of {self.n} databases"
+        elif msg.startswith("Checking every source"):
+            frac, self.label = W["search"], "Checking every source's link"
+        elif msg.startswith("links:"):
+            frac, self.label = W["search"] + W["links"], "Links checked"
+        elif msg.startswith("Screening relevance") and b:
+            k, n = int(b.group(1)), int(b.group(2))
+            frac, self.label = W["search"] + W["links"] + W["screen"] * (k - 1) / n, f"AI screening, batch {k} of {n}"
+        elif msg.startswith("Re-checking") and b:
+            k, n = int(b.group(1)), int(b.group(2))
+            frac = W["search"] + W["links"] + W["screen"] + W["recheck"] * (k - 1) / n
+            self.label = "Re-checking low scores with full abstracts"
+        elif msg.startswith(("Writing the briefing", "No new relevant sources")):
+            frac, self.label = 1 - W["brief"], "Writing the briefing"
+        if frac is not None:
+            self.frac = max(self.frac, min(frac / self.total, 0.99))
+        return self.frac, self.label
+
+
+def _elapsed(seconds):
+    m, s = divmod(int(seconds), 60)
+    return f"{m}m {s:02d}s" if m else f"{s}s"
+
+
 def _run(cfg, out, days, use_ai, history_dir=None):
     if st.session_state.runs >= _max_runs():
         st.error(f"This session has used its {_max_runs()} runs.")
@@ -269,9 +360,16 @@ def _run(cfg, out, days, use_ai, history_dir=None):
         days = min(int(days), DEMO_MAX_DAYS)
         cfg = dict(cfg, days=days)
     st.session_state.runs += 1
-    with st.status(f"Scanning {cfg.get('name')}…", expanded=True) as status:
-        summary = pipeline.run(cfg, out, days=days, use_ai=use_ai, history_dir=history_dir, progress=status.write)
-        status.update(label="Done", state="complete", expanded=False)
+    tracker, start = ScanProgress(cfg, use_ai and screen.available()), time.time()
+    bar = st.progress(0.0, text=f"{tracker.label} · 0%")
+    with st.status(f"Scanning {cfg.get('name')}…", expanded=False) as status:
+        def progress(msg):
+            status.write(msg)
+            frac, label = tracker.update(msg)
+            bar.progress(frac, text=f"{label} · {frac:.0%}")
+        summary = pipeline.run(cfg, out, days=days, use_ai=use_ai, history_dir=history_dir, progress=progress)
+        status.update(label=f"Done in {_elapsed(time.time() - start)}", state="complete", expanded=False)
+    bar.empty()
     return summary
 
 
@@ -850,9 +948,10 @@ def _run_form(p, can_save, use_ai):
     return {"cfg": run_cfg, "days": int(days), "ai": ai}
 
 
-def _new_profile(root, can_save):
+def _new_profile(root, can_save, profiles):
     st.caption("A profile is just your search keywords, plus an optional scope note. Nothing is added for you. "
-               "The grey text in each field is only an example.")
+               "The grey text in each field is only an example. Once created, it is listed in the sidebar"
+               + (", for this session only: this app can't save files, so download profile.json to keep it." if not can_save else "."))
     with st.form("newprofile", border=False):
         name = st.text_input("Name", placeholder=EX["name"])
         kws = st.text_area("Search keywords (comma or line separated)", height=100, placeholder=EX["keywords"],
@@ -869,22 +968,14 @@ def _new_profile(root, can_save):
         if not (name and keywords):
             st.error("Add a name and at least one keyword.")
             return
-        slug = "-".join("".join(ch if ch.isalnum() else " " for ch in name.lower()).split())[:60] or "profile"
-        cfg = {"name": name, "keywords": keywords, "days": int(days), "context": context,
-               "restrict": {k: v for k, v in (("text", rtext), ("condition", rcond)) if v}}
+        cfg = {"name": name.strip(), "keywords": keywords, "days": int(days), "context": context.strip(),
+               "restrict": {k: v.strip() for k, v in (("text", rtext), ("condition", rcond)) if v.strip()}}
         if cadence:
             cfg["cadence_days"] = int(cadence)
-        text = json.dumps(cfg, indent=2)
-        if can_save and not (Path(root) / slug).exists():
-            (Path(root) / slug).mkdir(parents=True)
-            (Path(root) / slug / "profile.json").write_text(text)
-            st.success(f"Saved to {root}/{slug}/profile.json. On a hosted app, saved files are temporary: "
-                       "commit the file to your repo to keep it.")
-        st.download_button("Download profile.json", text, f"{slug}.json", "application/json")
-        st.code(text, language="json")
+        _add_profile(cfg, root, can_save, profiles)
 
 
-def _adhoc_tab(use_ai):
+def _adhoc_tab(use_ai, root, can_save, profiles):
     left, right = st.columns([1, 2], gap="large")
     with left:
         name = st.text_input("Name", placeholder=EX["name"], key="adhoc_name")
@@ -896,6 +987,11 @@ def _adhoc_tab(use_ai):
         days = st.slider("Look back (days)", 7, _max_days(120), min(60, _max_days(120)), key="adhoc_days")
         go = st.button("Run scan", type="primary", width="stretch",
                        disabled=not split(kws) or st.session_state.runs >= _max_runs())
+        if st.button("Save as profile", width="stretch", icon=":material/bookmark_add:", disabled=not (name.strip() and split(kws)),
+                     help="Keep these settings as a profile in the sidebar, to re-run later and track changes between runs."):
+            _add_profile({"name": name.strip(), "keywords": split(kws), "days": int(days), "context": context.strip(),
+                          "restrict": {k: v.strip() for k, v in (("text", rtext), ("condition", rcond)) if v.strip()}},
+                         root, can_save, profiles)
         st.caption("Sources are public APIs and feeds, searched on a best-effort basis. Check cited sources before relying on a finding.")
     with right:
         if go:
@@ -937,8 +1033,8 @@ def _when_tz(iso):
         return str(iso)
 
 
-def _history_tab(root):
-    rows = [(p, r) for p in load_profiles(root) for r in runs_for(p["folder"])]
+def _history_tab(profiles):
+    rows = [(p, r) for p in profiles for r in runs_for(p["folder"])]
     if not rows:
         st.info("No saved reports yet. Scheduled GitHub runs (or `sourcesweep run profiles/<name>`) save them here.")
         return
@@ -979,7 +1075,9 @@ def _sidebar(profiles, title, subtitle=""):
                 st.rerun()
         st.markdown("<p class='ss-side-label'>Watchlist</p>", unsafe_allow_html=True)
         for p in profiles:
-            if st.button(p["cfg"]["name"], key=f"nav_p_{p['slug']}", type="tertiary", width="stretch"):
+            if st.button(p["cfg"]["name"], key=f"nav_p_{p['slug']}", type="tertiary", width="stretch",
+                         icon=":material/schedule:" if p.get("session") else None,
+                         help="Kept for this session only. Open Profile to download profile.json and keep it." if p.get("session") else None):
                 st.session_state.page, st.session_state.profile, st.session_state.view = "profile", p["slug"], None
                 st.rerun()
         if st.button("New profile", key="nav_new", type="tertiary", width="stretch", icon=":material/add:"):
@@ -1025,7 +1123,7 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
     st.session_state.setdefault("runs", 0)
     st.session_state.setdefault("page", "profile")
     root = Path(profiles_dir or os.environ.get("SOURCESWEEP_PROFILES") or "profiles").resolve()
-    profiles = load_profiles(root)
+    profiles = all_profiles(root, st.session_state.get("session_profiles_dir"))
     if "profile" not in st.session_state and profiles:
         latest = sorted(profiles, key=lambda p: max((str(r["ran_at"] or r["date"]) for r in runs_for(p["folder"])), default=""), reverse=True)
         st.session_state.profile = latest[0]["slug"]
@@ -1033,24 +1131,27 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
     st.markdown(CSS, unsafe_allow_html=True)
     use_ai = _sidebar(profiles, title, subtitle)
     if _demo():
-        st.info(f"Public demo. Nothing is saved, scans look back at most {DEMO_MAX_DAYS} days and each visit gets "
+        st.info(f"Public demo. Nothing is saved (profiles you create last for this visit only), scans look back at most {DEMO_MAX_DAYS} days and each visit gets "
                 f"{DEMO_RUNS_PER_SESSION} runs. Paste your own Anthropic API key in the sidebar for AI screening and "
                 f"the written briefing; without one, sources get keyword scores. To run your own profiles, install "
                 f"SourceSweep from {REPO_URL}.", icon=":material/info:")
     if _report_view():
         return
+    flash = st.session_state.pop("flash", None)
+    if flash:
+        st.success(flash, icon=":material/check_circle:")
     page = st.session_state.page
     if page == "adhoc":
         st.markdown("<h1 class='ss-h1'>One-off scan</h1>", unsafe_allow_html=True)
-        _adhoc_tab(use_ai)
+        _adhoc_tab(use_ai, root, _writable(root), profiles)
     elif page == "history":
         st.markdown("<h1 class='ss-h1'>Run history</h1>", unsafe_allow_html=True)
-        _history_tab(root)
+        _history_tab(profiles)
     elif page == "new" or not profiles:
         st.markdown("<h1 class='ss-h1'>New profile</h1>", unsafe_allow_html=True)
         if not profiles:
             st.info(f"No profiles yet. Add a folder with a profile.json to `{root}`, or create one here.")
-        _new_profile(root, _writable(root))
+        _new_profile(root, _writable(root), profiles)
     else:
         p = next((x for x in profiles if x["slug"] == st.session_state.get("profile")), profiles[0])
-        _overview(p, _writable(root), use_ai)
+        _overview(p, bool(p.get("session")) or _writable(root), use_ai)
