@@ -669,7 +669,7 @@ def _titles(cfg, n_rows=None, n_groups=None):
     L = overview.labels(cfg)
     dx = L["asset"] == "Test"
     head = ASSET_TITLE.format(title=e(L["title"]), n=f" ({n_rows})" if n_rows else "", what="test and use" if dx else "program",
-                              order="most established status first" if dx else "most advanced stage first")
+                              order=L["order"])
     deck = DECK_TITLE.format(unit="test" if dx else "asset", n=n_groups or 0, many="uses" if dx else "trials")
     return head, deck
 
@@ -747,7 +747,7 @@ def _assets_card(p, slug, latest, items, brief):
                     plain(r["result"]), x.get("date", ""), x.get("mid", ""), x.get("title", ""), x.get("url", ""), r.get("last_updated", "")])
     st.download_button("Download table (CSV)", buf.getvalue(), f"{_stem(p['cfg'])}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
                        icon=":material/download:", help="Every row with its most recent source's title, link and ID.")
-    st.caption("Programs a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
+    st.caption(f"{L['rows'].capitalize()} a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
                "click it to open the source. All sources are in the Source list tab.")
     table, flat, md, n = _deck_parts(rows, lookup, L)
     st.markdown(_titles(p["cfg"], len(rows), n)[1] + table, unsafe_allow_html=True)
@@ -794,7 +794,7 @@ def export_html(p, rs=None):
             + card.format(f"<h3 class='ss-h3'>{o['changed_title']}</h3>{o['new_html']}{feed}")
             + card.format(a_head
                           + (_assets_table_html(rows, lookup, L) + d_head + deck if rows else f"<p class='ss-muted'>No {e(L['title'].lower())} table yet.</p>")
-                          + "<p class='ss-muted'>Programs a scan doesn't mention keep their last entry and sources. Source IDs open the original source.</p>"))
+                          + f"<p class='ss-muted'>{L['rows'].capitalize()} a scan doesn't mention keep their last entry and sources. Source IDs open the original source.</p>"))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(cfg['name'])} · SourceSweep snapshot {date.today().isoformat()}</title>

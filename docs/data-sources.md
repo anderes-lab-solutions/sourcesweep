@@ -7,7 +7,7 @@ is reported in the report header and the rest of the scan continues.
 
 | Source | Endpoint | What is searched | Notes |
 |---|---|---|---|
-| ClinicalTrials.gov | API v2 `/studies` | All fields, plus condition when `restrict.condition` is set; eligibility criteria searched separately with `AREA[EligibilityCriteria]` | Keeps active trials and any updated in the window. Criteria lines that name a keyword are quoted in the pack |
+| ClinicalTrials.gov | API v2 `/studies` | All fields, plus condition when `restrict.condition` is set; eligibility criteria searched separately with `AREA[EligibilityCriteria]` | Keeps active trials and any updated in the window. Criteria lines that name a keyword are quoted in the pack (up to three), then lines that name a keyword's core term: p16 in "p16 IHC", HPV in "HPV-negative oropharyngeal". Method words such as IHC, PCR and DNA are never core terms |
 | EU CTIS | Public search API on euclinicaltrials.eu | Full-text contains | Date is the last update, so older records appear. Endpoint is undocumented and may change |
 | PubMed | NCBI E-utilities `esearch` + `efetch` | Title/abstract, by entry date | NCBI asks for a tool name and email, and limits keyless use to 3 requests a second. An asterisk in a keyword (`HLA-A*02:01`) is read as a wildcard. Results are paged, so long lookbacks keep their oldest papers; E-utilities stops at 9,999 records per search, and the source status says so if a search reaches that |
 | Europe PMC | REST search, `SRC:PPR` | Title and abstract of preprints | bioRxiv, medRxiv, Research Square, Preprints.org and others |
@@ -16,7 +16,7 @@ is reported in the report header and the rest of the scan continues.
 | News | Google News RSS | Keyword must appear in the headline | Stories already found as trade press are dropped |
 | Conference abstracts | The meeting's own public session pages | Abstract title and text | Only meetings in the engine's meeting list (`MEETINGS` in scanner.py; SABCS 2026 so far) that are live on the scan day: from the day their abstracts go public to 14 days after the meeting ends. About 80 pages are read for SABCS, one at a time. An abstract is dropped when its journal record (same title) is in the pack |
 
-| FDA device records (opt in: `"fda": true`) | openFDA `device/510k` and `device/pma`; FDA's companion diagnostic list page | Device name, summary and approval-order text, by decision date; every column of the CDx list | 510(k) includes De Novo grants. PMA supplements are kept only when they change the indication or labeling. `fda_keywords` replaces the keywords for this source; the restrict text isn't applied. openFDA allows 240 requests a minute without a key |
+| FDA device records (opt in: `"fda": true`) | openFDA `device/510k` and `device/pma`; FDA's companion diagnostic list page | Device name, summary and approval-order text, by decision date; every column of the CDx list | 510(k) includes De Novo grants. PMA supplements are kept only when they change the indication or labeling. `fda_keywords` replaces the keywords for this source; the restrict text isn't applied. When no record in the window names the keywords, the source status says so and lists FDA's own device names for records that name every word of a keyword at any date (for example "Kit, Dna Detection, Human Papillomavirus"), as suggestions for `fda_keywords`. Nothing is added to the profile. openFDA allows 240 requests a minute without a key |
 
 ## Not covered
 

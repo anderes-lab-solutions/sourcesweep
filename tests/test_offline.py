@@ -726,3 +726,61 @@ def test_scan_progress_bar(tmp_path):
     assert [f for f, _ in out] == sorted(f for f, _ in out) and out[-1] == (0.92, "Writing the briefing")
     assert out[len(webapp.SOURCE_KEYS)][1] == f"Searched {ai.n} of {ai.n} databases"
     assert out[-4][1] == "AI screening, batch 1 of 2"
+
+
+def test_eligibility_quotes_lines_naming_a_keywords_core_term():
+    cfg = {"keywords": ["TGT7 immunohistochemistry", "VRX-negative melanoma", "ABC inhibitor", "XYZ1"]}
+    assert scanner.core_terms(cfg["keywords"]) == ["TGT7", "VRX", "ABC"]
+    crit = ("Inclusion Criteria:\n* TGT7-positive by local testing\n* TGT70 level above 5\n* Prior ABC inhibitor allowed\n"
+            "* VRX16 status known\n* Measurable disease\n* VRXs excluded")
+    hits = scanner.eligibility_lines(cfg, crit)
+    # the keyword line comes first in the pick but the quote keeps the criteria's order; never TGT70
+    assert hits == ["TGT7-positive by local testing", "Prior ABC inhibitor allowed", "VRX16 status known"]
+    assert scanner.eligibility_lines(cfg, crit, limit=1) == ["Prior ABC inhibitor allowed"]
+    it = {"kind": "trial", "title": "A trial", "eligibility": "* TGT7-positive tumour"}
+    assert scanner.matched(cfg, it) == [] and it["eligibility_hits"] == ["TGT7-positive tumour"]  # quoted, not matched
+    assert scanner.core_terms(["PD-L1 inhibitor", "HPV DNA", "E6/E7 mRNA"]) == ["PD-L1", "HPV", "E6", "E7"]
+    assert re.search(scanner.core_pattern("PD-L1"), "PDL1 high") and not re.search(scanner.core_pattern("p16"), "p160")
+
+
+def test_fda_zero_results_suggest_fdas_own_device_names():
+    asked = []
+
+    def fake(p):
+        asked.append(p["search"])
+        if "decision_date" in p["search"]:
+            return {"results": []}
+        if "generic_name" in p["search"]:
+            return {"meta": {"results": {"total": 2}}, "results": [
+                {"generic_name": "KIT, DNA DETECTION, TARGET ONE"}, {"generic_name": "KIT, DNA DETECTION, TARGET ONE"}]}
+        return {"meta": {"results": {"total": 1}}, "results": [{"openfda": {"device_name": "Target one assay"}}]}
+    cfg = dict(CFG, keywords=["TGT1 DNA test"])
+    notes = []
+    assert scanner.fda_devices(cfg, "2026-10-01", "2026-12-01", fetch=fake, cdx_html=CDX.replace("11/02/2026", "11/02/2020"), notes=notes) == []
+    assert notes == ["no FDA records name these keywords in the window; FDA's device names that come close, to try in "
+                     "fda_keywords: Kit, Dna Detection, Target One; Target one assay"]
+    hint = [s for s in asked if "decision_date" not in s]
+    assert hint and all("TGT1" in s and "DNA" in s and "test:" not in s.lower() for s in hint)
+    assert cfg["keywords"] == ["TGT1 DNA test"] and "fda_keywords" not in cfg  # suggest only, never add
+    notes = []
+    scanner.fda_devices(cfg, "2026-10-01", "2026-12-01", fetch=lambda p: {"results": []}, cdx_html=CDX.replace("11/02/2026", "11/02/2020"), notes=notes)
+    assert notes == ["no FDA records name these keywords in the window; FDA has no device names close to them at any date"]
+    notes = []
+    scanner.fda_devices(CFG, "2026-10-01", "2026-12-01", fetch=fda_fake, cdx_html=CDX, notes=notes)
+    assert notes == []
+
+
+def test_same_test_under_another_name_is_one_row(tmp_path):
+    from sourcesweep import master, overview
+    assert master.same_asset("NavDx (TTMV-HPV DNA)", "TTMV-HPV DNA")
+    assert master.same_asset("TTMV HPV DNA (NavDx)", "NavDx (TTMV-HPV DNA)")
+    assert not master.same_asset("Drug A (Acme)", "Drug B (Acme)")
+    rows = [{"asset": "NavDx (TTMV-HPV DNA)", "company": "Naveris", "mechanism": "", "stage": "LDT", "trial": "Plasma", "result": "r1"},
+            {"asset": "TTMV-HPV DNA", "company": "", "mechanism": "ctDNA", "stage": "LDT", "trial": "Saliva", "result": "r2"}]
+    g = overview.by_asset(rows)
+    assert len(g) == 1 and g[0]["asset"] == "NavDx" and g[0]["aliases"] == "TTMV-HPV DNA" and len(g[0]["programs"]) == 2
+    m = {"runs": ["r1", "r2"], "rows": [dict(rows[0], id="A1", new_in="r1", first_seen="r1", last_updated="r1"), dict(rows[1], id="A2", new_in="r2", first_seen="r2", last_updated="r2")]}
+    assert master.new_assets(m, "r2") == set()
+    md = master.assets_markdown(m, {}, {"type": "diagnostics"})
+    assert md.startswith("# Master test table\n2 tests from 2 runs, most established status first.")
+    assert "2 programs from 2 runs, most advanced stage first" in master.assets_markdown(m, {}, {})

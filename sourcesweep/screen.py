@@ -289,8 +289,11 @@ def narrative(cfg, items, scr, usage, window, changes_md="", known_assets=""):
     listing = "\n".join(line(i) for i in top)
     changes = ("Changes since the previous scan:\n" + changes_md) if changes_md else ""
     if known_assets and "| A" in known_assets:
-        changes += ("\n\nPrograms already in the master asset table (for reference only; cite nothing from it). For a program "
-                    "already listed, reuse its Asset and Lead trial wording exactly, so the rows can be matched:\n" + known_assets)
+        from .overview import labels
+        L = labels(cfg)
+        changes += (f"\n\n{L['rows'].capitalize()} already in the master {L['unit']} table (for reference only; cite nothing from it). "
+                    f"For a {L['unit']} already listed, reuse its {L['asset']} and {L['trial']} wording exactly, even where a source "
+                    f"calls it by another name, so the rows can be matched:\n" + known_assets)
     new_sec = f"## {NEW_HEAD}\n3-6 bullets, the most important first (see above).\n\n" if changes_md else ""
     prompt = f"""Write a landscape briefing for this reader:
 {cfg.get('context') or 'A biotech analyst following: ' + ', '.join(cfg['keywords'])}

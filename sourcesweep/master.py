@@ -133,8 +133,25 @@ def _plain(t):
     return _CITE.sub("", t or "").strip()
 
 
+def _norm(name):
+    return re.sub(r"[-\s]+", " ", _plain(name)).strip().lower()
+
+
 def _base(asset):
-    return re.sub(r"\s*\(.*?\)", "", asset or "").strip().lower()
+    return _norm(re.sub(r"\s*\(.*?\)", "", _plain(asset)))
+
+
+def _aliases(asset):
+    """The other names in an asset's brackets: NavDx (TTMV-HPV DNA) -> {"ttmv hpv dna"}."""
+    return {_norm(a) for x in re.findall(r"\((.*?)\)", _plain(asset)) for a in re.split(r"[;,]", x) if _norm(a)}
+
+
+def same_asset(a, b):
+    """One asset or test under either name: the same name, or one row's name given as the other's alias
+    (NavDx (TTMV-HPV DNA) and TTMV-HPV DNA). Two rows that only share a bracketed alias, such as a company
+    (Drug A (Acme) and Drug B (Acme)), are different assets."""
+    ba, bb = _base(a), _base(b)
+    return bool(ba) and (ba == bb or ba in _aliases(b) or bb in _aliases(a))
 
 
 def _ids(trial):
@@ -146,7 +163,7 @@ def _match(rows, new, run_rows=()):
     the same stage, else same asset and stage when neither names a trial, else the asset's only row when the run
     also has only one row for it (the same program, reworded or moved to a later stage)."""
     from .overview import stage_rank
-    same = [r for r in rows if _base(r["asset"]) == _base(new["asset"])]
+    same = [r for r in rows if same_asset(r["asset"], new["asset"])]
     for r in same:
         if _plain(r["trial"]).lower() == _plain(new["trial"]).lower() and _plain(new["trial"]):
             return r
@@ -162,7 +179,7 @@ def _match(rows, new, run_rows=()):
             return r
     rank = stage_rank(_plain(new["stage"]))
     same_rank = [r for r in same if stage_rank(_plain(r["stage"])) == rank]
-    in_run = [x for x in run_rows if _base(x["asset"]) == _base(new["asset"])]
+    in_run = [x for x in run_rows if same_asset(x["asset"], new["asset"])]
     if len(same_rank) == 1 and len([x for x in in_run if stage_rank(_plain(x["stage"])) == rank]) == 1:
         return same_rank[0]
     if len(same) == 1 and len(in_run) == 1:
@@ -235,8 +252,8 @@ def new_assets(m, run_name):
     from .overview import stage_rank
     if len(m.get("runs", [])) < 2:
         return set()
-    earlier = {_base(r["asset"]) for r in m["rows"] if r.get("new_in") != run_name}
-    return {r["id"] for r in m["rows"] if r.get("new_in") == run_name and _base(r["asset"]) not in earlier
+    earlier = [r["asset"] for r in m["rows"] if r.get("new_in") != run_name]
+    return {r["id"] for r in m["rows"] if r.get("new_in") == run_name and not any(same_asset(r["asset"], a) for a in earlier)
             and stage_rank(_plain(r["stage"])) > 0}
 
 
@@ -261,8 +278,8 @@ def assets_markdown(m, src, cfg=None):
     L = labels(cfg)
     by_mid = {e["mid"]: e for e in src.values()}
     cell = lambda t: str(t or "").replace("|", "/").replace("\n", " ")
-    lines = ["# Master asset table",
-             f"{len(m['rows'])} programs from {len(m['runs'])} run{'s' if len(m['runs']) != 1 else ''}, most advanced stage first. "
+    lines = [f"# Master {L['unit']} table",
+             f"{len(m['rows'])} {L['rows']} from {len(m['runs'])} run{'s' if len(m['runs']) != 1 else ''}, {L['order']}. "
              "Citations are master source IDs (M#, see sources_master.md). Rows not reported by the latest scan keep their last entry.", "",
              f"| ID | {L['asset']} | {L['company']} | {L['mechanism']} | {L['stage']} | {L['trial']} | {L['result']} | Most recent source | First seen | Last updated |",
              "|---|---|---|---|---|---|---|---|---|---|"]
