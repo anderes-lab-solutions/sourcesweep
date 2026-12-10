@@ -14,6 +14,9 @@ Master asset and test tables:
 - **One test or asset under two names is one row.** A row is matched to the master table when one name is given as the other's alias, so "NavDx (TTMV-HPV DNA)" and "TTMV-HPV DNA" no longer make two rows, a renamed test isn't flagged as new, and the by-asset table groups them, listing the other names under the first. Hyphens and spaces in names count as the same. Two rows that only share a bracketed name, such as a company, stay apart. The briefing prompt also asks for a listed test or asset to keep its listed name when a source uses another.
 - **Diagnostics profiles say "tests", not "programs":** the master table file ("Master test table: 12 tests from 3 runs, most established status first"), the app's notes under the tables and the Save page.
 
+Web app:
+- **One-off scans can look back a year** (365 days, up from 120). The default is still 60 days, and the public demo still caps scans at 60.
+
 ## 1.6.2 (2026-12-10)
 
 Web app:

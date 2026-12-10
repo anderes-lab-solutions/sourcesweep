@@ -49,7 +49,7 @@ installs Streamlit and starts the app, on your own Codespaces hours.
   *New profile* in the sidebar creates one: it opens straight away and stays listed in the sidebar under
   Watchlist, ready to re-run. Where the app can't write files (demo mode or a read-only host) a new profile is
   kept for that browser session only, marked with a clock icon: open *Profile* to download its `profile.json`.
-- **One-off scan**: type keywords and run a scan without saving a profile. A progress bar shows how far the scan
+- **One-off scan**: type keywords and run a scan without saving a profile, looking back up to a year. A progress bar shows how far the scan
   has got (databases searched, links checked, AI screening batches, the briefing). *Save as profile* keeps the
   same settings as a profile in the sidebar.
 - **History**: every saved report across profiles, newest first.

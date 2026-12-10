@@ -43,6 +43,7 @@ MAX_RUNS_PER_SESSION = 10
 MAX_SESSION_PROFILES = 10   # profiles a session can keep when the app can't save files (demo, read-only host)
 DEMO_RUNS_PER_SESSION = 3
 DEMO_MAX_DAYS = 60
+ADHOC_MAX_DAYS = 365  # one-off scans; saved profiles allow up to 400 (a baseline can use more from the command line)
 _demo_runs, _demo_lock = [], threading.Lock()   # start times of demo runs in this process, all visitors
 EX = {  # grey example text in the profile forms; never saved into a profile
     "name": "e.g. KRAS G12D landscape",
@@ -984,7 +985,8 @@ def _adhoc_tab(use_ai, root, can_save, profiles):
         c1, c2 = st.columns(2)
         rtext = c1.text_input("Papers must mention", placeholder=EX["text"], key="adhoc_rt")
         rcond = c2.text_input("Trials limited to", placeholder=EX["condition"], key="adhoc_rc")
-        days = st.slider("Look back (days)", 7, _max_days(120), min(60, _max_days(120)), key="adhoc_days")
+        days = st.slider("Look back (days)", 7, _max_days(ADHOC_MAX_DAYS), min(60, _max_days(ADHOC_MAX_DAYS)), key="adhoc_days",
+                         help="Up to a year. Longer lookbacks find more sources, so screening takes longer and costs more.")
         go = st.button("Run scan", type="primary", width="stretch",
                        disabled=not split(kws) or st.session_state.runs >= _max_runs())
         if st.button("Save as profile", width="stretch", icon=":material/bookmark_add:", disabled=not (name.strip() and split(kws)),
