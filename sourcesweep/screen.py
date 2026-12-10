@@ -6,6 +6,7 @@ keyword score instead and the briefing has only the screened-sources table.
 
 Outputs match the skill's: screening.json ({"S1": {"rel": 0-3, "note": "..."}}) and briefing.md.
 """
+import contextvars
 import json
 import os
 import re
@@ -22,8 +23,22 @@ def model():
     return os.environ.get("SOURCESWEEP_MODEL") or DEFAULT_MODEL
 
 
+# A key set for the current session only (the web app sets one per browser session, so a key a
+# visitor pastes never lands in os.environ, where every other session on a hosted copy would use it).
+_session_key = contextvars.ContextVar("sourcesweep_api_key", default="")
+
+
+def use_key(key):
+    """Use `key` for API calls made from this thread/context, instead of ANTHROPIC_API_KEY."""
+    _session_key.set(key or "")
+
+
+def api_key():
+    return _session_key.get() or os.environ.get("ANTHROPIC_API_KEY", "")
+
+
 def available():
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return bool(api_key())
 
 
 class Usage:
@@ -47,7 +62,7 @@ def call(prompt, usage, max_tokens=4000, system=None):
     if system:
         body["system"] = system
     req = urllib.request.Request(API_URL, data=json.dumps(body).encode(), headers={
-        "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+        "x-api-key": api_key(), "anthropic-version": "2023-06-01",
         "content-type": "application/json"})
     for attempt in range(4):
         try:

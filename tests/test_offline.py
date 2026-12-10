@@ -653,3 +653,36 @@ def test_diagnostics_profiles_label_the_table_for_tests():
     ranks = [overview.stage_rank(s) for s in ("FDA cleared", "CE-IVD", "PMA submitted", "Lab-developed test", "Research use only")]
     assert ranks == sorted(ranks) and ranks[0] == 0
     assert scanner._is_assets(head + ["Last mention"]) and screen.asset_table_prompt({"type": "diagnostics"})[0] == "Key tests & companies"
+
+
+def test_session_key_stays_out_of_environ(monkeypatch):
+    """A key pasted in the web app is per session: it must not reach os.environ or other threads."""
+    import os, threading
+    from sourcesweep import screen
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    seen = {}
+
+    def visitor():
+        screen.use_key("sk-ant-visitor")
+        seen["own"] = screen.api_key()
+
+    t = threading.Thread(target=visitor); t.start(); t.join()
+    assert seen["own"] == "sk-ant-visitor"
+    assert "ANTHROPIC_API_KEY" not in os.environ
+    assert screen.api_key() == "" and not screen.available()
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-owner")
+    assert screen.api_key() == "sk-ant-owner"
+
+
+def test_demo_mode_is_read_only_and_capped(monkeypatch, tmp_path):
+    pytest.importorskip("streamlit")
+    from sourcesweep import webapp
+    monkeypatch.delenv("SOURCESWEEP_DEMO", raising=False)
+    assert not webapp._demo() and webapp._writable(tmp_path) and webapp._max_days(120) == 120
+    monkeypatch.setenv("SOURCESWEEP_DEMO", "1")
+    assert webapp._demo() and not webapp._writable(tmp_path)
+    assert webapp._max_runs() == webapp.DEMO_RUNS_PER_SESSION and webapp._max_days(400) == webapp.DEMO_MAX_DAYS
+    monkeypatch.setattr(webapp, "_demo_runs", [])
+    assert all(webapp._demo_slot(now=1000 + i, per_hour=3) for i in range(3))
+    assert not webapp._demo_slot(now=1010, per_hour=3)          # shared hourly cap reached
+    assert webapp._demo_slot(now=1000 + 3601, per_hour=3)       # an hour later a slot frees up

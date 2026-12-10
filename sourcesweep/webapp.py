@@ -11,6 +11,10 @@ Secrets / environment (all optional):
     ANTHROPIC_API_KEY      AI screening and the written briefing; visitors can paste their own key
     APP_PASSWORD           simple password gate for a hosted copy
     SOURCESWEEP_EMAIL      contact address NCBI and SEC ask API users to send
+    SOURCESWEEP_DEMO       "1" for a public demo: profiles are read-only, nothing is saved, visitors must
+                           bring their own API key (the host's key is ignored), scans look back at most
+                           DEMO_MAX_DAYS days, and runs are capped per session and per hour across visitors
+    SOURCESWEEP_DEMO_RUNS_PER_HOUR   the hourly cap for all visitors together (default 20)
 
 Copyright (C) 2026 Tegan Anderes / Anderes Lab Solutions. AGPL-3.0-only; see LICENSE and NOTICE.
 Under AGPL section 13, a hosted copy must offer its users the source: keep the sidebar link.
@@ -24,6 +28,8 @@ import json
 import os
 import re
 import tempfile
+import threading
+import time
 import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -34,6 +40,9 @@ from . import __version__, master, overview, pipeline, screen
 from .scanner import REPO_URL
 
 MAX_RUNS_PER_SESSION = 10
+DEMO_RUNS_PER_SESSION = 3
+DEMO_MAX_DAYS = 60
+_demo_runs, _demo_lock = [], threading.Lock()   # start times of demo runs in this process, all visitors
 EX = {  # grey example text in the profile forms; never saved into a profile
     "name": "e.g. KRAS G12D landscape",
     "keywords": "e.g. KRAS G12D, G12D inhibitor, pan-KRAS inhibitor, KRAS degrader",
@@ -141,7 +150,33 @@ def _when(iso):
         return str(iso)
 
 
+def _demo():
+    return str(_secret("SOURCESWEEP_DEMO")).strip().lower() in ("1", "true", "yes", "on")
+
+
+def _max_runs():
+    return DEMO_RUNS_PER_SESSION if _demo() else MAX_RUNS_PER_SESSION
+
+
+def _max_days(limit):
+    return min(limit, DEMO_MAX_DAYS) if _demo() else limit
+
+
+def _demo_slot(now=None, per_hour=None):
+    """Claim one run from the demo's hourly allowance shared by all visitors; False when it is used up."""
+    now = time.time() if now is None else now
+    per_hour = per_hour or int(_secret("SOURCESWEEP_DEMO_RUNS_PER_HOUR") or 20)
+    with _demo_lock:
+        _demo_runs[:] = [t for t in _demo_runs if now - t < 3600]
+        if len(_demo_runs) >= per_hour:
+            return False
+        _demo_runs.append(now)
+        return True
+
+
 def _writable(path):
+    if _demo():
+        return False
     try:
         path.mkdir(parents=True, exist_ok=True)
         return os.access(path, os.W_OK)
@@ -223,6 +258,16 @@ def split(text):
 
 
 def _run(cfg, out, days, use_ai, history_dir=None):
+    if st.session_state.runs >= _max_runs():
+        st.error(f"This session has used its {_max_runs()} runs.")
+        st.stop()
+    if _demo():
+        if not _demo_slot():
+            st.error("The demo has reached its hourly limit across all visitors. Try again later, or install "
+                     f"SourceSweep and run it yourself: {REPO_URL}")
+            st.stop()
+        days = min(int(days), DEMO_MAX_DAYS)
+        cfg = dict(cfg, days=days)
     st.session_state.runs += 1
     with st.status(f"Scanning {cfg.get('name')}…", expanded=True) as status:
         summary = pipeline.run(cfg, out, days=days, use_ai=use_ai, history_dir=history_dir, progress=status.write)
@@ -791,12 +836,12 @@ def _run_form(p, can_save, use_ai):
     """Settings for one run; they don't change the profile. Each run saves the settings it used in run.json."""
     cfg, slug = p["cfg"], p["slug"]
     with st.form(f"run_{slug}", border=False):
-        days = st.number_input("Lookback (days)", 7, 400, int(cfg.get("days") or 60), key=f"rd_{slug}")
+        days = st.number_input("Lookback (days)", 7, _max_days(400), min(int(cfg.get("days") or 60), _max_days(400)), key=f"rd_{slug}")
         srcs = st.multiselect("Databases", SOURCE_KEYS, _picked(cfg), format_func=lambda k: SRC_HOME[k][0], key=f"rs_{slug}")
         ai = st.toggle("AI screening and briefing", value=use_ai, disabled=not use_ai, key=f"ra_{slug}",
                        help=None if use_ai else "Add an Anthropic API key in the sidebar to turn this on.")
         go = st.form_submit_button("Run scan", type="primary", width="stretch",
-                                   disabled=st.session_state.runs >= MAX_RUNS_PER_SESSION or not srcs)
+                                   disabled=st.session_state.runs >= _max_runs() or not srcs)
     st.caption("These settings apply to this run only and are saved with its report."
                + ("" if can_save else " The result is shown here but not saved."))
     if not go:
@@ -848,9 +893,9 @@ def _adhoc_tab(use_ai):
         c1, c2 = st.columns(2)
         rtext = c1.text_input("Papers must mention", placeholder=EX["text"], key="adhoc_rt")
         rcond = c2.text_input("Trials limited to", placeholder=EX["condition"], key="adhoc_rc")
-        days = st.slider("Look back (days)", 7, 120, 60, key="adhoc_days")
+        days = st.slider("Look back (days)", 7, _max_days(120), min(60, _max_days(120)), key="adhoc_days")
         go = st.button("Run scan", type="primary", width="stretch",
-                       disabled=not split(kws) or st.session_state.runs >= MAX_RUNS_PER_SESSION)
+                       disabled=not split(kws) or st.session_state.runs >= _max_runs())
         st.caption("Sources are public APIs and feeds, searched on a best-effort basis. Check cited sources before relying on a finding.")
     with right:
         if go:
@@ -941,14 +986,14 @@ def _sidebar(profiles, title, subtitle=""):
             st.session_state.page, st.session_state.view = "new", None
             st.rerun()
         st.markdown("<p class='ss-side-label'>AI screening</p>", unsafe_allow_html=True)
-        if not _secret("ANTHROPIC_API_KEY"):
-            key_in = st.text_input("Anthropic API key", type="password",
+        if _demo() or not _secret("ANTHROPIC_API_KEY"):
+            key_in = st.text_input("Anthropic API key", type="password", key="user_api_key",
                                    help="Used only in this session to screen sources and write the briefing. Not stored.")
-            if key_in:
-                os.environ["ANTHROPIC_API_KEY"] = key_in
+            # Per session, never os.environ: on a hosted copy that would hand this key to every visitor.
+            screen.use_key(key_in)
         use_ai = st.toggle("Screen and write briefings with AI", value=screen.available(), disabled=not screen.available())
         st.caption("Without a key, sources get keyword scores and no written briefing." if not screen.available()
-                   else f"Model: {screen.model()} · runs this session: {st.session_state.runs} of {MAX_RUNS_PER_SESSION}")
+                   else f"Model: {screen.model()} · runs this session: {st.session_state.runs} of {_max_runs()}")
         st.markdown(
             f"<div class='ss-side-foot'><a href='{REPO_URL}' target='_blank'>Source code on GitHub ↗</a>"
             f"<a href='{REPO_URL}/tree/main/docs' target='_blank'>Docs ↗</a>"
@@ -964,6 +1009,8 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
     for key in ("ANTHROPIC_API_KEY", "SOURCESWEEP_EMAIL", "SOURCESWEEP_MODEL"):
         if _secret(key) and not os.environ.get(key):
             os.environ[key] = _secret(key)
+    if _demo():   # a public demo never spends the host's key: visitors bring their own
+        os.environ.pop("ANTHROPIC_API_KEY", None)
     password = _secret("APP_PASSWORD")
     if password and not st.session_state.get("authed"):
         st.markdown(CSS, unsafe_allow_html=True)
@@ -985,6 +1032,11 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
 
     st.markdown(CSS, unsafe_allow_html=True)
     use_ai = _sidebar(profiles, title, subtitle)
+    if _demo():
+        st.info(f"Public demo. Nothing is saved, scans look back at most {DEMO_MAX_DAYS} days and each visit gets "
+                f"{DEMO_RUNS_PER_SESSION} runs. Paste your own Anthropic API key in the sidebar for AI screening and "
+                f"the written briefing; without one, sources get keyword scores. To run your own profiles, install "
+                f"SourceSweep from {REPO_URL}.", icon=":material/info:")
     if _report_view():
         return
     page = st.session_state.page
