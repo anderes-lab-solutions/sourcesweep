@@ -773,8 +773,8 @@ _METHOD_WORDS = {"ihc", "pcr", "qpcr", "ddpcr", "dna", "rna", "mrna", "ish", "fi
 
 
 def core_terms(keywords):
-    """The distinctive term inside each multi-word keyword (p16 in "p16 immunohistochemistry", HPV in "HPV-negative
-    oropharyngeal", CDK2 in "CDK2 inhibitor"): a gene, marker or code with a digit, or an acronym of 3+ capitals.
+    """The distinctive term inside each multi-word keyword (p16 in "p16 immunohistochemistry", HER2 in "HER2-low
+    breast cancer", CDK2 in "CDK2 inhibitor"): a gene, marker or code with a digit, or an acronym of 3+ capitals.
     Method words (IHC, PCR, DNA...) don't count. Used only to pick eligibility lines to quote, never to match a source."""
     out = []
     for k in keywords:
@@ -793,7 +793,7 @@ def core_terms(keywords):
 
 def core_pattern(term):
     """A core term with or without a hyphen or space inside it (PD-L1 = PDL1), followed by anything but a letter
-    (HPV16, HPV-negative, a plural s) or, for a term ending in a digit, anything but a digit (p16-positive, never p160)."""
+    (HPV16, HER2-low, a plural s) or, for a term ending in a digit, anything but a digit (p16-positive, never p160)."""
     tail = r"(?!\d)" if term[-1].isdigit() else r"s?(?![A-Za-z])"
     return r"(?<![A-Za-z0-9])" + r"[-\s]?".join(re.escape(w) for w in re.split(r"[-\s]+", term) if w) + tail
 
