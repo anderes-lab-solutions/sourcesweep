@@ -41,6 +41,9 @@ records the calls and tokens used.
 streamlit run app.py
 ```
 
+Or open the repo in [GitHub Codespaces](https://codespaces.new/anderes-lab-solutions/sourcesweep): the dev container
+installs Streamlit and starts the app, on your own Codespaces hours.
+
 - **Profiles**: one card per saved profile with its keywords, scope, latest scan and buttons to open the
   latest report, run a fresh scan or download `profile.json`. The newest report is featured at the top.
   *Add a profile* creates a new one.
@@ -63,6 +66,20 @@ main(profiles_dir="profiles", title="Client scans", subtitle="Powered by SourceS
 and a `requirements.txt` containing `sourcesweep[app]` (or a pinned git URL). Reports committed by the
 scheduled workflow to `profiles/<name>/reports/` then show up on the Profiles and History pages.
 
+### Public demo mode
+
+To host a copy anyone can try without spending your key, deploy `app.py` with the secret
+
+```toml
+SOURCESWEEP_DEMO = "1"
+SOURCESWEEP_EMAIL = "you@example.com"
+```
+
+In demo mode the example profiles are read-only and nothing is saved, any `ANTHROPIC_API_KEY` you set is
+ignored (visitors paste their own key, used only in their browser session, or get keyword scores), scans
+look back at most 60 days, each session gets 3 runs, and all visitors together get 20 runs an hour
+(change it with `SOURCESWEEP_DEMO_RUNS_PER_HOUR`). Don't set `APP_PASSWORD` for a public demo.
+
 ### Deploy on Streamlit Community Cloud
 
 1. *Create app* → pick the repo, branch `main` and the app file (`app.py` here, `streamlit_app.py` in your own repo).
@@ -76,6 +93,6 @@ scheduled workflow to `profiles/<name>/reports/` then show up on the Profiles an
 3. Deploy. Files the app writes (new profiles, scans run from the app) are temporary on Streamlit Cloud:
    commit `profile.json` files to the repo, and let the scheduled GitHub workflow produce saved reports.
 
-Each browser session is limited to 10 runs. If you host it with your own key, you pay for every visitor's
+A key a visitor pastes in the sidebar is used only in their own browser session and is never stored. Each browser session is limited to 10 runs (3 in demo mode). If you host it with your own key, you pay for every visitor's
 scans, so set a password or leave the key out. Under the AGPL, a hosted copy must offer its users the
 source: the sidebar link does that, so keep it.

@@ -7,6 +7,10 @@ screens every source for relevance, and writes a briefing where each claim cites
 (Claudin 18.2, 60 days, 270 sources.) Second example: **[KRAS G12C inhibitors →](https://anderes-lab-solutions.github.io/sourcesweep/kras-g12c.html)**
 (120 days, 317 sources.) Publisher abstracts are left out of the public examples.
 
+**Try the web app in your browser:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/anderes-lab-solutions/sourcesweep)
+starts your own copy of the app on your GitHub Codespaces hours. Paste your Anthropic API key in its sidebar
+for AI screening, or run it without one for keyword scores.
+
 Built by **Tegan Anderes / [Anderes Lab Solutions](https://andereslabsolutions.bio)**.
 Licensed under [AGPL-3.0](https://github.com/anderes-lab-solutions/sourcesweep/blob/main/LICENSE): see [License](#license).
 
