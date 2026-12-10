@@ -686,3 +686,43 @@ def test_demo_mode_is_read_only_and_capped(monkeypatch, tmp_path):
     assert all(webapp._demo_slot(now=1000 + i, per_hour=3) for i in range(3))
     assert not webapp._demo_slot(now=1010, per_hour=3)          # shared hourly cap reached
     assert webapp._demo_slot(now=1000 + 3601, per_hour=3)       # an hour later a slot frees up
+
+
+def test_new_profiles_are_kept_and_listed(tmp_path):
+    pytest.importorskip("streamlit")
+    from sourcesweep import webapp
+    root, sess = tmp_path / "profiles", tmp_path / "session"
+    cfg = {"name": "KRAS G12D / pan-KRAS", "keywords": ["KRAS G12D"], "days": 60}
+    assert webapp.make_slug(cfg["name"]) == "kras-g12d-pan-kras"
+    assert webapp.create_profile(cfg, root) == "kras-g12d-pan-kras"
+    assert webapp.create_profile(cfg, root) == "kras-g12d-pan-kras-2"     # never overwrites an existing profile
+    assert json.loads((root / "kras-g12d-pan-kras" / "profile.json").read_text()) == cfg
+    # Where the app can't save, the profile is kept in the session's folder and listed after the saved ones,
+    # with a slug that can't clash with a saved profile's.
+    taken = {p["slug"] for p in webapp.load_profiles(root)}
+    assert webapp.create_profile(cfg, sess, taken) == "kras-g12d-pan-kras-3"
+    listed = webapp.all_profiles(root, sess)
+    assert [p["slug"] for p in listed] == ["kras-g12d-pan-kras", "kras-g12d-pan-kras-2", "kras-g12d-pan-kras-3"]
+    assert [bool(p.get("session")) for p in listed] == [False, False, True]
+    assert len(webapp.all_profiles(root)) == 2
+
+
+def test_scan_progress_bar(tmp_path):
+    pytest.importorskip("streamlit")
+    from sourcesweep import webapp
+    msgs = []
+    pipeline.run(dict(CFG, skip_sources=list(webapp.SOURCE_KEYS)), tmp_path / "out", days=30, use_ai=False, progress=msgs.append)
+    bar = webapp.ScanProgress(CFG, ai=False)
+    fracs = [bar.update(m)[0] for m in msgs]
+    assert fracs == sorted(fracs) and 0 < fracs[-1] <= 0.99                # moves forward only; 100% only when done
+    assert bar.n == len(webapp.SOURCE_KEYS) - 1 and bar.label == "Links checked"
+    assert webapp.ScanProgress(dict(CFG, skip_sources=["sec", "news"]), ai=False).n == len(webapp.SOURCE_KEYS) - 3
+    ai = webapp.ScanProgress(dict(CFG, fda=True), ai=True)
+    assert ai.n == len(webapp.SOURCE_KEYS)
+    steps = ["Searching sources for 3 keywords over 60 days"] + [f"{k}: ok (5)" for k in webapp.SOURCE_KEYS] + [
+        "conferences: no meeting live on the scan day", "Checking every source's link", "links: 40 ok, 0 broken, 0 could not be checked",
+        "Screening relevance (1/2)", "Screening relevance (2/2)", "Re-checking low scores with full abstracts (1/1)", "Writing the briefing"]
+    out = [ai.update(m) for m in steps]
+    assert [f for f, _ in out] == sorted(f for f, _ in out) and out[-1] == (0.92, "Writing the briefing")
+    assert out[len(webapp.SOURCE_KEYS)][1] == f"Searched {ai.n} of {ai.n} databases"
+    assert out[-4][1] == "AI screening, batch 1 of 2"

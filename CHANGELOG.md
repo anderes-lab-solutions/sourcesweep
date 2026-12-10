@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.6.1 (unreleased)
+## 1.6.2 (unreleased)
+
+Web app:
+- **New profiles show in the sidebar.** Creating a profile now opens it and lists it under Watchlist straight away, so it can be picked up and re-run without retyping it. A name that's already taken gets a `-2` suffix instead of the profile silently not being saved. Where the app can't write files (demo mode or a read-only host), the profile is kept for that browser session, marked with a clock icon, with its `profile.json` one click away under *Profile* (up to 10 per session).
+- **Save as profile** on the one-off scan page keeps that scan's name, keywords, scope, restrict terms and lookback as a profile.
+- **Progress bar for scans.** One-off scans and *Run now* show a progress bar with the current step: databases searched (for example "Searched 4 of 8 databases"), link checks, AI screening batches and the briefing. The step log is still under the status line, which now says how long the scan took.
+
+## 1.6.1 (2026-12-09)
 
 Web app:
 - **A pasted API key stays in its own browser session.** The key a visitor typed in the sidebar was written to the process environment, so on a hosted copy every later visitor's scans ran on it. It is now held for that session only and never written to the environment. The command line and `ANTHROPIC_API_KEY` work as before.
