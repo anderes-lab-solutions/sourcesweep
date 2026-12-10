@@ -41,6 +41,9 @@ records the calls and tokens used.
 streamlit run app.py
 ```
 
+Or open the repo in [GitHub Codespaces](https://codespaces.new/anderes-lab-solutions/sourcesweep): the dev container
+installs Streamlit and starts the app, on your own Codespaces hours.
+
 - **Profiles**: one card per saved profile with its keywords, scope, latest scan and buttons to open the
   latest report, run a fresh scan or download `profile.json`. The newest report is featured at the top.
   *Add a profile* creates a new one.

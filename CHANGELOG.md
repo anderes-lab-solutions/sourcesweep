@@ -5,6 +5,7 @@
 Web app:
 - **A pasted API key stays in its own browser session.** The key a visitor typed in the sidebar was written to the process environment, so on a hosted copy every later visitor's scans ran on it. It is now held for that session only and never written to the environment. The command line and `ANTHROPIC_API_KEY` work as before.
 - **Public demo mode.** Setting `SOURCESWEEP_DEMO = "1"` turns a hosted copy into a public demo: profiles are read-only and nothing is saved, the host's `ANTHROPIC_API_KEY` is ignored so visitors bring their own key (keyword scores without one), scans look back at most 60 days, and each session gets 3 runs. All visitors together are capped at 20 runs an hour (`SOURCESWEEP_DEMO_RUNS_PER_HOUR`), which also keeps the public APIs' rate limits safe. A banner tells visitors what the demo does and links to the source.
+- **Open in GitHub Codespaces** button in the README: anyone can start their own copy of the app without installing anything.
 
 ## 1.6.0 (2026-12-09)
 
