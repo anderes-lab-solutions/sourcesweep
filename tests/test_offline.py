@@ -805,3 +805,16 @@ def test_only_profiles_made_here_can_be_deleted(tmp_path, monkeypatch):
     webapp.delete_profile(root / mine, [str(root), None])
     webapp.delete_profile(sess / temp, [root, sess])
     assert [p["slug"] for p in webapp.all_profiles(root, sess)] == [ex]
+
+
+def test_app_opens_with_no_profiles(tmp_path):
+    pytest.importorskip("streamlit")
+    from streamlit.testing.v1 import AppTest
+    for root in (tmp_path / "empty", tmp_path / "missing"):
+        if root.name == "empty":
+            root.mkdir()
+        app = tmp_path / f"app_{root.name}.py"
+        app.write_text(f"from sourcesweep.webapp import main\nmain(profiles_dir={str(root)!r})\n")
+        at = AppTest.from_file(str(app), default_timeout=60).run()
+        assert not at.exception, [x.value for x in at.exception]
+        assert any("No profiles yet" in i.value for i in at.info)
