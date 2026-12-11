@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.6.3 (unreleased)
+## 1.6.4 (unreleased)
+
+Web app:
+- **The app opens with no profiles.** Starting the app on an empty or missing profiles folder crashed with `st.session_state has no attribute "profile"`, and so did deleting the last profile. It now opens on *New profile* with a note on where profiles go, and the folder is created when it can be.
+
+## 1.6.3 (2026-12-11)
 
 Fixes from the first diagnostics scan on 1.6.0.
 

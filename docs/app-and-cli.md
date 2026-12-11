@@ -50,7 +50,8 @@ installs Streamlit and starts the app, on your own Codespaces hours.
   Profiles, ready to re-run. Where the app can't write files (demo mode or a read-only host) a new profile is
   kept for that browser session only, marked with a clock icon: open *Profile* to download its `profile.json`.
   A profile you created in the app can be deleted from *Profile* (it asks first). Profiles the app started with
-  are locked; on the public demo the examples show a lock icon.
+  are locked; on the public demo the examples show a lock icon. With no profiles yet (an empty or
+  missing `profiles/` folder), the app opens on *New profile*.
 - **One-off scan**: type keywords and run a scan without saving a profile, looking back up to a year. A progress bar shows how far the scan
   has got (databases searched, links checked, AI screening batches, the briefing). *Save as profile* keeps the
   same settings as a profile in the sidebar.

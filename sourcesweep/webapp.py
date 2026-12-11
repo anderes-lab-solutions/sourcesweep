@@ -1101,7 +1101,7 @@ def _history_tab(profiles):
 
 def _sidebar(profiles, title, subtitle=""):
     page = st.session_state.page
-    active = page if page != "profile" else f"p_{st.session_state.profile}"
+    active = page if page != "profile" else f"p_{st.session_state.get('profile', '')}"
     st.markdown(f"<style>.st-key-nav_{active} button{{background:#1E293B!important}}.st-key-nav_{active} button p{{color:#fff!important;font-weight:600}}</style>",
                 unsafe_allow_html=True)
     with st.sidebar:
@@ -1165,6 +1165,8 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
     root = Path(profiles_dir or os.environ.get("SOURCESWEEP_PROFILES") or "profiles").resolve()
     st.session_state._root = str(root)
     profiles = all_profiles(root, st.session_state.get("session_profiles_dir"))
+    if not profiles and st.session_state.page == "profile":
+        st.session_state.page = "new"   # an empty (or missing) profiles folder, or the last profile just deleted
     if "profile" not in st.session_state and profiles:
         latest = sorted(profiles, key=lambda p: max((str(r["ran_at"] or r["date"]) for r in runs_for(p["folder"])), default=""), reverse=True)
         st.session_state.profile = latest[0]["slug"]
