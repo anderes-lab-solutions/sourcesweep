@@ -784,3 +784,24 @@ def test_same_test_under_another_name_is_one_row(tmp_path):
     md = master.assets_markdown(m, {}, {"type": "diagnostics"})
     assert md.startswith("# Master test table\n2 tests from 2 runs, most established status first.")
     assert "2 programs from 2 runs, most advanced stage first" in master.assets_markdown(m, {}, {})
+
+
+def test_only_profiles_made_here_can_be_deleted(tmp_path, monkeypatch):
+    pytest.importorskip("streamlit")
+    from sourcesweep import webapp
+    root, sess = tmp_path / "profiles", tmp_path / "session"
+    ex = webapp.create_profile({"name": "Example", "keywords": ["A"]}, root)
+    mine = webapp.create_profile({"name": "Mine", "keywords": ["B"]}, root)
+    temp = webapp.create_profile({"name": "Temp", "keywords": ["C"]}, sess)
+    (root / mine / "reports").mkdir()
+    state = {"made": {mine}}
+    monkeypatch.setattr(webapp.st, "session_state", state)
+    by = {p["slug"]: p for p in webapp.all_profiles(root, sess)}
+    assert [webapp._deletable(by[s]) for s in (ex, mine, temp)] == [False, True, True]
+    with pytest.raises(ValueError):
+        webapp.delete_profile(tmp_path, [root, sess])                 # never anything but a profile folder in a root
+    with pytest.raises(ValueError):
+        webapp.delete_profile(root / ex / "reports", [root, sess])
+    webapp.delete_profile(root / mine, [str(root), None])
+    webapp.delete_profile(sess / temp, [root, sess])
+    assert [p["slug"] for p in webapp.all_profiles(root, sess)] == [ex]

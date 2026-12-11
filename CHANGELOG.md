@@ -16,6 +16,8 @@ Master asset and test tables:
 
 Web app:
 - **One-off scans can look back a year** (365 days, up from 120). The default is still 60 days.
+- **Profiles are listed under Profiles in the sidebar.** The Profiles button that did nothing and the separate Watchlist heading are gone: One-off scan and Run history sit at the top, then every profile under one Profiles heading, then New profile.
+- **Delete a profile you made.** Profiles created in the app (saved, or kept for the session where the app can't save files) get a *Delete profile* button under *Profile*, which asks before removing the profile and its saved runs. Profiles the app started with are locked: on the public demo the examples show a lock icon and can be run but not changed or deleted.
 - **Public demo scans can look back a year too** (365 days, up from 60), so someone trying the tool can see a full year of sources. Runs are still capped at 3 per visit and 20 an hour across all visitors.
 
 ## 1.6.2 (2026-12-10)

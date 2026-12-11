@@ -27,6 +27,7 @@ import io
 import json
 import os
 import re
+import shutil
 import tempfile
 import threading
 import time
@@ -289,6 +290,20 @@ def all_profiles(root, session_dir=None):
     return load_profiles(root) + ([dict(p, session=True) for p in load_profiles(session_dir)] if session_dir else [])
 
 
+def delete_profile(folder, roots):
+    """Remove a profile's folder (profile.json and its saved runs), only when it sits directly in one of roots."""
+    folder = Path(folder).resolve()
+    if not any(folder.parent == Path(r).resolve() for r in roots if r) or not (folder / "profile.json").is_file():
+        raise ValueError(f"not a profile folder: {folder}")
+    shutil.rmtree(folder)
+
+
+def _deletable(p):
+    """Profiles made in this browser session can be deleted; the ones the app was started with (the examples on the
+    public demo, a team's saved profiles) are locked."""
+    return bool(p.get("session")) or p["slug"] in st.session_state.get("made", set())
+
+
 def _add_profile(cfg, root, can_save, profiles):
     """Create a profile, open it and list it in the sidebar. Where the app can't write files it is kept for this
     browser session, so it can still be picked again and re-run without retyping it."""
@@ -297,6 +312,8 @@ def _add_profile(cfg, root, can_save, profiles):
         st.error(f"This session already has {MAX_SESSION_PROFILES} profiles.")
         return
     slug = create_profile(cfg, _session_root() if session else root, {p["slug"] for p in profiles})
+    if not session:
+        st.session_state.setdefault("made", set()).add(slug)
     st.session_state.page, st.session_state.profile, st.session_state.view = "profile", slug, None
     st.session_state.flash = (
         "Profile created for this session only: this app can't save files. Open **Profile** to download "
@@ -908,6 +925,28 @@ def _profile_form(p, can_save):
     if not can_save:
         st.caption("This app can't save files. Download the edited profile and commit it to your repo.")
     st.download_button("Download profile.json", text, f"{slug}.json", "application/json", width="stretch", key=f"pdl_{slug}")
+    if _deletable(p):
+        if st.button("Delete profile", key=f"pdel_{slug}", width="stretch", icon=":material/delete:"):
+            _confirm_delete(p)
+    else:
+        st.caption(":material/lock: This profile is locked: only profiles you create here can be deleted.")
+
+
+@st.dialog("Delete this profile?")
+def _confirm_delete(p):
+    name = p["cfg"].get("name", p["slug"])
+    st.markdown(f"**{e(name)}** and its saved runs will be removed. This can't be undone."
+                + ("" if p.get("session") else " Download profile.json first if you might want it again."))
+    c1, c2 = st.columns(2)
+    if c1.button("Delete", type="primary", width="stretch", key=f"pdel_yes_{p['slug']}"):
+        delete_profile(p["folder"], [st.session_state.get("_root"), st.session_state.get("session_profiles_dir")])
+        st.session_state.get("made", set()).discard(p["slug"])
+        st.session_state.pop("profile", None)
+        st.session_state.page, st.session_state.view = "profile", None
+        st.session_state.flash = f"Deleted the profile {name}."
+        st.rerun()
+    if c2.button("Cancel", width="stretch", key=f"pdel_no_{p['slug']}"):
+        st.rerun()
 
 
 OPT_IN = ("fda",)  # databases a profile turns on ("fda": true), not off
@@ -1068,18 +1107,17 @@ def _sidebar(profiles, title, subtitle=""):
     with st.sidebar:
         st.markdown(f"<div class='ss-brand'>{LOGO_DARK}<div><span>{html.escape(title.replace('™', ''))}</span>"
                     + (f"<small>{html.escape(subtitle)}</small>" if subtitle else "") + "</div></div>", unsafe_allow_html=True)
-        for key, label, icon in (("profile_home", "Profiles", ":material/dashboard:"), ("adhoc", "One-off scan", ":material/search:"),
-                                 ("history", "Run history", ":material/history:")):
-            target = "profile" if key == "profile_home" else key
-            k = key if key != "profile_home" else ("profile_home")
-            if st.button(label, key=f"nav_{k}", type="tertiary", width="stretch", icon=icon):
-                st.session_state.page, st.session_state.view = target, None
+        for key, label, icon in (("adhoc", "One-off scan", ":material/search:"), ("history", "Run history", ":material/history:")):
+            if st.button(label, key=f"nav_{key}", type="tertiary", width="stretch", icon=icon):
+                st.session_state.page, st.session_state.view = key, None
                 st.rerun()
-        st.markdown("<p class='ss-side-label'>Watchlist</p>", unsafe_allow_html=True)
+        st.markdown("<p class='ss-side-label'>Profiles</p>", unsafe_allow_html=True)
         for p in profiles:
+            locked = _demo() and not _deletable(p)
             if st.button(p["cfg"]["name"], key=f"nav_p_{p['slug']}", type="tertiary", width="stretch",
-                         icon=":material/schedule:" if p.get("session") else None,
-                         help="Kept for this session only. Open Profile to download profile.json and keep it." if p.get("session") else None):
+                         icon=":material/schedule:" if p.get("session") else (":material/lock:" if locked else None),
+                         help="Kept for this session only. Open Profile to download profile.json and keep it." if p.get("session")
+                         else ("Example profile: you can run it, not change or delete it." if locked else None)):
                 st.session_state.page, st.session_state.profile, st.session_state.view = "profile", p["slug"], None
                 st.rerun()
         if st.button("New profile", key="nav_new", type="tertiary", width="stretch", icon=":material/add:"):
@@ -1125,6 +1163,7 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
     st.session_state.setdefault("runs", 0)
     st.session_state.setdefault("page", "profile")
     root = Path(profiles_dir or os.environ.get("SOURCESWEEP_PROFILES") or "profiles").resolve()
+    st.session_state._root = str(root)
     profiles = all_profiles(root, st.session_state.get("session_profiles_dir"))
     if "profile" not in st.session_state and profiles:
         latest = sorted(profiles, key=lambda p: max((str(r["ran_at"] or r["date"]) for r in runs_for(p["folder"])), default=""), reverse=True)
