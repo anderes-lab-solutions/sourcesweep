@@ -1,6 +1,26 @@
 # Changelog
 
-## 1.6.2 (unreleased)
+## 1.6.3 (unreleased)
+
+Fixes from the first diagnostics scan on 1.6.0.
+
+Trials:
+- **Eligibility quotes catch more criteria.** A criteria line was quoted only when it named a whole keyword, so "p16-positive" or "p16 immunohistochemical staining" wasn't quoted for a profile searching "p16 IHC". Lines that name a keyword are still quoted first; up to the limit of three, the pack and report now also quote lines that name a keyword's core term: the gene, marker or code inside a multi-word keyword (p16 in "p16 IHC", HER2 in "HER2-low breast cancer", CDK2 in "CDK2 inhibitor"). Method words such as IHC, PCR and DNA never count as core terms, and "p16" never matches "p160". Quotes only: which sources a scan keeps and how they are matched are unchanged.
+
+FDA device records:
+- **A hint when FDA finds nothing.** When no FDA record in the window names the profile's keywords (or `fda_keywords`), the FDA source status says so and lists FDA's own device names that come close: the names on 510(k), De Novo and PMA records, at any date, that contain every word of a keyword (for example "Kit, Dna Detection, Human Papillomavirus" for "HPV DNA"). They are suggestions for `fda_keywords`; nothing is added to the profile.
+
+Master asset and test tables:
+- **One test or asset under two names is one row.** A row is matched to the master table when one name is given as the other's alias, so "NavDx (TTMV-HPV DNA)" and "TTMV-HPV DNA" no longer make two rows, a renamed test isn't flagged as new, and the by-asset table groups them, listing the other names under the first. Hyphens and spaces in names count as the same. Two rows that only share a bracketed name, such as a company, stay apart. The briefing prompt also asks for a listed test or asset to keep its listed name when a source uses another.
+- **Diagnostics profiles say "tests", not "programs":** the master table file ("Master test table: 12 tests from 3 runs, most established status first"), the app's notes under the tables and the Save page.
+
+Web app:
+- **One-off scans can look back a year** (365 days, up from 120). The default is still 60 days.
+- **Profiles are listed under Profiles in the sidebar.** The Profiles button that did nothing and the separate Watchlist heading are gone: One-off scan and Run history sit at the top, then every profile under one Profiles heading, then New profile.
+- **Delete a profile you made.** Profiles created in the app (saved, or kept for the session where the app can't save files) get a *Delete profile* button under *Profile*, which asks before removing the profile and its saved runs. Profiles the app started with are locked: on the public demo the examples show a lock icon and can be run but not changed or deleted.
+- **Public demo scans can look back a year too** (365 days, up from 60), so someone trying the tool can see a full year of sources. Runs are still capped at 3 per visit and 20 an hour across all visitors.
+
+## 1.6.2 (2026-12-10)
 
 Web app:
 - **New profiles show in the sidebar.** Creating a profile now opens it and lists it under Watchlist straight away, so it can be picked up and re-run without retyping it. A name that's already taken gets a `-2` suffix instead of the profile silently not being saved. Where the app can't write files (demo mode or a read-only host), the profile is kept for that browser session, marked with a clock icon, with its `profile.json` one click away under *Profile* (up to 10 per session).

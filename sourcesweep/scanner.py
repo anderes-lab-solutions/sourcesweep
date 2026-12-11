@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.6.2"
+__version__ = "1.6.3"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -654,7 +654,32 @@ def fda_cdx_rows(html_text):
     return rows
 
 
-def fda_devices(cfg, start, end, log=None, fetch=None, cdx_html=None):
+_FDA_STOP = {"a", "an", "and", "of", "in", "on", "for", "the", "to", "with", "or", "by", "test", "testing", "assay", "kit",
+             "positive", "negative", "low", "high", "status", "companion", "diagnostic", "diagnostics"}
+
+
+def fda_names_near(kw, fetch=None, limit=6, per_keyword=100):
+    """FDA's own device names for records that name every word of a keyword, at any date: the classification names on
+    510(k) and De Novo records and the generic names on PMA records, most frequent first. A hint for "fda_keywords"
+    when the profile's keywords find nothing; nothing is added to the profile."""
+    count, shown = {}, {}
+    for k in kw[:12]:
+        words = [w for w in re.split(r"[^A-Za-z0-9]+", k) if w and w.lower() not in _FDA_STOP]
+        if not words:
+            continue
+        for endpoint, fields in (("510k", ("device_name", "openfda.device_name")),
+                                 ("pma", ("trade_name", "generic_name", "openfda.device_name"))):
+            search = " AND ".join("(" + " OR ".join(f"{f}:{w}" for f in fields) + ")" for w in words)
+            for r in _fda_search(endpoint, search, fetch=fetch, limit=per_keyword):
+                n = clean((r.get("openfda") or {}).get("device_name") or r.get("generic_name") or "")
+                if n:
+                    key = n.lower()
+                    count[key] = count.get(key, 0) + 1
+                    shown.setdefault(key, n.title() if n.isupper() else n)
+    return [shown[k] for k, _ in sorted(count.items(), key=lambda x: (-x[1], x[0]))[:limit]]
+
+
+def fda_devices(cfg, start, end, log=None, fetch=None, cdx_html=None, notes=None):
     """FDA device records that name a keyword, decided in the window: 510(k) clearances and De Novo grants, PMA
     approvals (originals and supplements that change the indication; manufacturing notices are left out), and
     entries on FDA's companion diagnostic list. Opt in per profile with "fda": true. FDA names devices in its own
@@ -704,6 +729,14 @@ def fda_devices(cfg, start, end, log=None, fetch=None, cdx_html=None):
             seen.add(it["id"]); uniq.append(it)
     if log:
         log(f"fda: {len(uniq)} device records ({len(rows)} companion diagnostic list rows read)")
+    if not uniq and notes is not None:  # say why nothing came back, and what FDA calls these devices
+        head = "no FDA records name these keywords in the window"
+        try:
+            near = fda_names_near(kw, fetch=fetch)
+            notes.append(head + "; " + (f"FDA's device names that come close, to try in fda_keywords: {'; '.join(near)}" if near
+                                        else "FDA has no device names close to them at any date"))
+        except Exception as e:
+            notes.append(f"{head} (FDA's device names couldn't be looked up: {type(e).__name__})")
     return uniq
 
 
@@ -734,16 +767,47 @@ def match_text(cfg, text):
     return found, via
 
 
-def eligibility_lines(cfg, criteria, limit=3, width=400):
-    """The eligibility criteria lines that name a profile keyword (or a spelling variant), trimmed."""
+# Words in a multi-word keyword that say how something is measured, not what: never a core term on their own.
+_METHOD_WORDS = {"ihc", "pcr", "qpcr", "ddpcr", "dna", "rna", "mrna", "ish", "fish", "ngs", "cdx", "ctdna", "cfdna", "elisa",
+                 "rt", "lc", "ms", "ivd", "ldt", "clia", "ffpe", "adc", "car", "bite", "tki", "mab", "nda", "bla", "pma"}
+
+
+def core_terms(keywords):
+    """The distinctive term inside each multi-word keyword (p16 in "p16 immunohistochemistry", HER2 in "HER2-low
+    breast cancer", CDK2 in "CDK2 inhibitor"): a gene, marker or code with a digit, or an acronym of 3+ capitals.
+    Method words (IHC, PCR, DNA...) don't count. Used only to pick eligibility lines to quote, never to match a source."""
     out = []
-    for line in re.split(r"\n+", criteria or ""):
-        line = re.sub(r"^[\s*•\-\d.)]+", "", line).strip()
-        if line and match_text(cfg, line)[0]:
-            out.append(line if len(line) <= width else line[:width - 1].rstrip() + "…")
-            if len(out) == limit:
-                break
+    for k in keywords:
+        toks = re.split(r"[\s/]+", k.strip())
+        if len(toks) < 2 and "-" not in k:
+            continue
+        for t in toks:
+            t = "-".join(x for x in t.split("-") if x and not re.fullmatch(r"[a-z]+", x)).strip("()[],;:.")
+            if not t or t.lower() == k.strip().lower() or t.lower() in _METHOD_WORDS:
+                continue
+            if (re.search(r"\d", t) and re.search(r"[A-Za-z]", t)) or re.fullmatch(r"[A-Z]{3,}(?:-[A-Z]+)*", t):
+                if t.lower() not in {x.lower() for x in out}:
+                    out.append(t)
     return out
+
+
+def core_pattern(term):
+    """A core term with or without a hyphen or space inside it (PD-L1 = PDL1), followed by anything but a letter
+    (HPV16, HER2-low, a plural s) or, for a term ending in a digit, anything but a digit (p16-positive, never p160)."""
+    tail = r"(?!\d)" if term[-1].isdigit() else r"s?(?![A-Za-z])"
+    return r"(?<![A-Za-z0-9])" + r"[-\s]?".join(re.escape(w) for w in re.split(r"[-\s]+", term) if w) + tail
+
+
+def eligibility_lines(cfg, criteria, limit=3, width=400):
+    """The eligibility criteria lines that name a profile keyword (or a spelling variant), then, up to the limit,
+    lines that name a keyword's core term ("p16-positive" for "p16 IHC"), trimmed and in their original order."""
+    lines = [re.sub(r"^[\s*•\-\d.)]+", "", x).strip() for x in re.split(r"\n+", criteria or "")]
+    lines = [x for x in lines if x]
+    pick = [n for n, x in enumerate(lines) if match_text(cfg, x)[0]][:limit]
+    cores = [core_pattern(t) for t in core_terms(cfg["keywords"])]
+    if cores and len(pick) < limit:
+        pick += [n for n, x in enumerate(lines) if n not in pick and any(re.search(c, x, re.I) for c in cores)][:limit - len(pick)]
+    return [x if len(x) <= width else x[:width - 1].rstrip() + "…" for x in (lines[n] for n in sorted(pick))]
 
 
 def matched(cfg, item):
@@ -825,7 +889,7 @@ def write(cfg, items, status, start, end, out):
                   f"- Conditions: {'; '.join(i['conditions'])}", f"- Interventions: {'; '.join(i['interventions'])}",
                   f"- Primary endpoints: {'; '.join(i['endpoints'])}"]
             if i.get("eligibility_hits"):
-                L += ["- Eligibility (lines naming a keyword): " + " | ".join(i["eligibility_hits"])]
+                L += ["- Eligibility (lines naming a keyword or its core term): " + " | ".join(i["eligibility_hits"])]
         if i["kind"] == "eu_trial":
             L += [f"- EU trial: {i['id']} · {i['phase'] or 'phase n/a'} · CTIS status code {i['status_code']} · "
                   f"decision {i['decision'] or '?'} · EU start {i['start'] or '?'} · last updated {i['date'] or '?'}",
@@ -1075,7 +1139,7 @@ def render(out, hub="", title="", abstracts=True, heading=""):
         rows.append({"s": i["sid"], "k": i["kind"], "d": i.get("date", ""), "t": i["title"], "u": i["url"],
                      "v": i.get("venue", ""), "m": label(i), "r": rel if rel is not None else (0 if scr else None),
                      "n": sc.get("note", ""), "a": (i.get("abstract", "")[:6000] if abstracts else "") + (
-                         "\n\nEligibility (lines naming a keyword): " + " | ".join(i["eligibility_hits"]) if i.get("eligibility_hits") else ""), "x": meta,
+                         "\n\nEligibility (lines naming a keyword or its core term): " + " | ".join(i["eligibility_hits"]) if i.get("eligibility_hits") else ""), "x": meta,
                      "l": i.get("link"), "c": (i.get("comments_on") or "yes") if i.get("commentary") else "",
                      "y": sc.get("type", ""), "lim": sc.get("limits", "")})
     payload = {"name": cfg.get("name", "Landscape scan"), "window": data["window"], "status": data["status"],
@@ -1469,7 +1533,7 @@ def scan(cfg, days, out, log=None):
                "sec": lambda: sec_filings(qcfg, start, end), "press": lambda: trade_press(qcfg, days),
                "news": lambda: news(qcfg, days), "conferences": lambda: conferences(cfg, start, end, log)}
     if cfg.get("fda"):  # opt-in: device records only matter to diagnostics and device profiles
-        sources["fda"] = lambda: fda_devices(cfg, start, end, log)
+        sources["fda"] = lambda: fda_devices(cfg, start, end, log, notes=notes.setdefault("fda", []))
     skip = set(cfg.get("skip_sources") or [])
     for name, fn in sources.items():
         if name in skip:

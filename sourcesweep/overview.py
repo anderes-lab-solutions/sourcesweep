@@ -138,23 +138,30 @@ def section(brief, title):
 
 def by_asset(rows):
     """Group per-program rows (master asset rows, ranked) into one entry per asset for a slide-style table:
-    name and aliases, company, mechanism, and every program's stage, trial and result, most advanced first."""
+    name and aliases, company, mechanism, and every program's stage, trial and result, most advanced first.
+    Rows for one asset or test under another name (NavDx and TTMV-HPV DNA (NavDx)) share an entry."""
     import re as _re
-    groups = {}
+    from .master import same_asset
+    groups = []
     for r in rows:
-        key = _re.sub(r"\s*\(.*?\)", "", r["asset"]).strip().lower()
-        g = groups.setdefault(key, {"asset": "", "aliases": "", "company": "", "mechanism": "", "programs": []})
+        g = next((x for x in groups if any(same_asset(r["asset"], p["asset"]) for p in x["programs"])), None)
+        if g is None:
+            g = {"asset": "", "aliases": "", "company": "", "mechanism": "", "programs": [], "_names": []}
+            groups.append(g)
         name = _re.sub(r"\s*\(.*?\)", "", r["asset"]).strip()
-        alias = "; ".join(_re.findall(r"\((.*?)\)", r["asset"]))
         g["asset"] = g["asset"] or name
-        if len(alias) > len(g["aliases"]):
-            g["aliases"] = alias
+        for n in [name] + [a.strip() for x in _re.findall(r"\((.*?)\)", r["asset"]) for a in _re.split(r"[;,]", x)]:
+            if n and n.lower() != g["asset"].lower() and n.lower() not in {x.lower() for x in g["_names"]}:
+                g["_names"].append(n)
+        g["aliases"] = "; ".join(g["_names"])
         g["company"] = g["company"] or r.get("company", "")
         mech = r.get("mechanism", "")
         if not g["mechanism"] and mech and not _re.match(r"not stated", _re.sub(r"\[.*?\]", "", mech).strip(), _re.I):
             g["mechanism"] = mech
         g["programs"].append(r)
-    return list(groups.values())
+    for g in groups:
+        g.pop("_names")
+    return groups
 
 
 def mix(items, scr):
@@ -198,10 +205,12 @@ FIELD_NAMES = {
 LABELS = {
     "drug": {"asset": "Asset", "company": "Company", "mechanism": "Mechanism", "stage": "Stage", "trial": "Lead trial",
              "result": "Latest result", "title": "Key assets & companies", "agent": "Agent", "trials": "Trials",
-             "results": "Key results", "none": "No results reported yet"},
+             "results": "Key results", "none": "No results reported yet", "unit": "asset", "rows": "programs",
+             "order": "most advanced stage first"},
     "diagnostics": {"asset": "Test", "company": "Manufacturer", "mechanism": "Method", "stage": "Regulatory status",
                     "trial": "Intended use / specimen", "result": "Latest evidence", "title": "Key tests & companies",
-                    "agent": "Test", "trials": "Intended use", "results": "Key evidence", "none": "No performance data reported yet"},
+                    "agent": "Test", "trials": "Intended use", "results": "Key evidence", "none": "No performance data reported yet",
+                    "unit": "test", "rows": "tests", "order": "most established status first"},
 }
 
 

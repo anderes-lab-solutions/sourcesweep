@@ -27,6 +27,7 @@ import io
 import json
 import os
 import re
+import shutil
 import tempfile
 import threading
 import time
@@ -42,7 +43,8 @@ from .scanner import REPO_URL
 MAX_RUNS_PER_SESSION = 10
 MAX_SESSION_PROFILES = 10   # profiles a session can keep when the app can't save files (demo, read-only host)
 DEMO_RUNS_PER_SESSION = 3
-DEMO_MAX_DAYS = 60
+DEMO_MAX_DAYS = 365  # demo visitors can try a full year; runs stay capped per session and per hour
+ADHOC_MAX_DAYS = 365  # one-off scans; saved profiles allow up to 400 (a baseline can use more from the command line)
 _demo_runs, _demo_lock = [], threading.Lock()   # start times of demo runs in this process, all visitors
 EX = {  # grey example text in the profile forms; never saved into a profile
     "name": "e.g. KRAS G12D landscape",
@@ -288,6 +290,20 @@ def all_profiles(root, session_dir=None):
     return load_profiles(root) + ([dict(p, session=True) for p in load_profiles(session_dir)] if session_dir else [])
 
 
+def delete_profile(folder, roots):
+    """Remove a profile's folder (profile.json and its saved runs), only when it sits directly in one of roots."""
+    folder = Path(folder).resolve()
+    if not any(folder.parent == Path(r).resolve() for r in roots if r) or not (folder / "profile.json").is_file():
+        raise ValueError(f"not a profile folder: {folder}")
+    shutil.rmtree(folder)
+
+
+def _deletable(p):
+    """Profiles made in this browser session can be deleted; the ones the app was started with (the examples on the
+    public demo, a team's saved profiles) are locked."""
+    return bool(p.get("session")) or p["slug"] in st.session_state.get("made", set())
+
+
 def _add_profile(cfg, root, can_save, profiles):
     """Create a profile, open it and list it in the sidebar. Where the app can't write files it is kept for this
     browser session, so it can still be picked again and re-run without retyping it."""
@@ -296,6 +312,8 @@ def _add_profile(cfg, root, can_save, profiles):
         st.error(f"This session already has {MAX_SESSION_PROFILES} profiles.")
         return
     slug = create_profile(cfg, _session_root() if session else root, {p["slug"] for p in profiles})
+    if not session:
+        st.session_state.setdefault("made", set()).add(slug)
     st.session_state.page, st.session_state.profile, st.session_state.view = "profile", slug, None
     st.session_state.flash = (
         "Profile created for this session only: this app can't save files. Open **Profile** to download "
@@ -669,7 +687,7 @@ def _titles(cfg, n_rows=None, n_groups=None):
     L = overview.labels(cfg)
     dx = L["asset"] == "Test"
     head = ASSET_TITLE.format(title=e(L["title"]), n=f" ({n_rows})" if n_rows else "", what="test and use" if dx else "program",
-                              order="most established status first" if dx else "most advanced stage first")
+                              order=L["order"])
     deck = DECK_TITLE.format(unit="test" if dx else "asset", n=n_groups or 0, many="uses" if dx else "trials")
     return head, deck
 
@@ -747,7 +765,7 @@ def _assets_card(p, slug, latest, items, brief):
                     plain(r["result"]), x.get("date", ""), x.get("mid", ""), x.get("title", ""), x.get("url", ""), r.get("last_updated", "")])
     st.download_button("Download table (CSV)", buf.getvalue(), f"{_stem(p['cfg'])}_key_assets.csv", "text/csv", key=f"acsv_{slug}",
                        icon=":material/download:", help="Every row with its most recent source's title, link and ID.")
-    st.caption("Programs a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
+    st.caption(f"{L['rows'].capitalize()} a scan doesn't mention keep their last entry and sources. Hover a source ID for its title; "
                "click it to open the source. All sources are in the Source list tab.")
     table, flat, md, n = _deck_parts(rows, lookup, L)
     st.markdown(_titles(p["cfg"], len(rows), n)[1] + table, unsafe_allow_html=True)
@@ -794,7 +812,7 @@ def export_html(p, rs=None):
             + card.format(f"<h3 class='ss-h3'>{o['changed_title']}</h3>{o['new_html']}{feed}")
             + card.format(a_head
                           + (_assets_table_html(rows, lookup, L) + d_head + deck if rows else f"<p class='ss-muted'>No {e(L['title'].lower())} table yet.</p>")
-                          + "<p class='ss-muted'>Programs a scan doesn't mention keep their last entry and sources. Source IDs open the original source.</p>"))
+                          + f"<p class='ss-muted'>{L['rows'].capitalize()} a scan doesn't mention keep their last entry and sources. Source IDs open the original source.</p>"))
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(cfg['name'])} · SourceSweep snapshot {date.today().isoformat()}</title>
@@ -907,6 +925,28 @@ def _profile_form(p, can_save):
     if not can_save:
         st.caption("This app can't save files. Download the edited profile and commit it to your repo.")
     st.download_button("Download profile.json", text, f"{slug}.json", "application/json", width="stretch", key=f"pdl_{slug}")
+    if _deletable(p):
+        if st.button("Delete profile", key=f"pdel_{slug}", width="stretch", icon=":material/delete:"):
+            _confirm_delete(p)
+    else:
+        st.caption(":material/lock: This profile is locked: only profiles you create here can be deleted.")
+
+
+@st.dialog("Delete this profile?")
+def _confirm_delete(p):
+    name = p["cfg"].get("name", p["slug"])
+    st.markdown(f"**{e(name)}** and its saved runs will be removed. This can't be undone."
+                + ("" if p.get("session") else " Download profile.json first if you might want it again."))
+    c1, c2 = st.columns(2)
+    if c1.button("Delete", type="primary", width="stretch", key=f"pdel_yes_{p['slug']}"):
+        delete_profile(p["folder"], [st.session_state.get("_root"), st.session_state.get("session_profiles_dir")])
+        st.session_state.get("made", set()).discard(p["slug"])
+        st.session_state.pop("profile", None)
+        st.session_state.page, st.session_state.view = "profile", None
+        st.session_state.flash = f"Deleted the profile {name}."
+        st.rerun()
+    if c2.button("Cancel", width="stretch", key=f"pdel_no_{p['slug']}"):
+        st.rerun()
 
 
 OPT_IN = ("fda",)  # databases a profile turns on ("fda": true), not off
@@ -984,7 +1024,8 @@ def _adhoc_tab(use_ai, root, can_save, profiles):
         c1, c2 = st.columns(2)
         rtext = c1.text_input("Papers must mention", placeholder=EX["text"], key="adhoc_rt")
         rcond = c2.text_input("Trials limited to", placeholder=EX["condition"], key="adhoc_rc")
-        days = st.slider("Look back (days)", 7, _max_days(120), min(60, _max_days(120)), key="adhoc_days")
+        days = st.slider("Look back (days)", 7, _max_days(ADHOC_MAX_DAYS), min(60, _max_days(ADHOC_MAX_DAYS)), key="adhoc_days",
+                         help="Up to a year. Longer lookbacks find more sources, so screening takes longer and costs more.")
         go = st.button("Run scan", type="primary", width="stretch",
                        disabled=not split(kws) or st.session_state.runs >= _max_runs())
         if st.button("Save as profile", width="stretch", icon=":material/bookmark_add:", disabled=not (name.strip() and split(kws)),
@@ -1066,18 +1107,17 @@ def _sidebar(profiles, title, subtitle=""):
     with st.sidebar:
         st.markdown(f"<div class='ss-brand'>{LOGO_DARK}<div><span>{html.escape(title.replace('™', ''))}</span>"
                     + (f"<small>{html.escape(subtitle)}</small>" if subtitle else "") + "</div></div>", unsafe_allow_html=True)
-        for key, label, icon in (("profile_home", "Profiles", ":material/dashboard:"), ("adhoc", "One-off scan", ":material/search:"),
-                                 ("history", "Run history", ":material/history:")):
-            target = "profile" if key == "profile_home" else key
-            k = key if key != "profile_home" else ("profile_home")
-            if st.button(label, key=f"nav_{k}", type="tertiary", width="stretch", icon=icon):
-                st.session_state.page, st.session_state.view = target, None
+        for key, label, icon in (("adhoc", "One-off scan", ":material/search:"), ("history", "Run history", ":material/history:")):
+            if st.button(label, key=f"nav_{key}", type="tertiary", width="stretch", icon=icon):
+                st.session_state.page, st.session_state.view = key, None
                 st.rerun()
-        st.markdown("<p class='ss-side-label'>Watchlist</p>", unsafe_allow_html=True)
+        st.markdown("<p class='ss-side-label'>Profiles</p>", unsafe_allow_html=True)
         for p in profiles:
+            locked = _demo() and not _deletable(p)
             if st.button(p["cfg"]["name"], key=f"nav_p_{p['slug']}", type="tertiary", width="stretch",
-                         icon=":material/schedule:" if p.get("session") else None,
-                         help="Kept for this session only. Open Profile to download profile.json and keep it." if p.get("session") else None):
+                         icon=":material/schedule:" if p.get("session") else (":material/lock:" if locked else None),
+                         help="Kept for this session only. Open Profile to download profile.json and keep it." if p.get("session")
+                         else ("Example profile: you can run it, not change or delete it." if locked else None)):
                 st.session_state.page, st.session_state.profile, st.session_state.view = "profile", p["slug"], None
                 st.rerun()
         if st.button("New profile", key="nav_new", type="tertiary", width="stretch", icon=":material/add:"):
@@ -1123,6 +1163,7 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
     st.session_state.setdefault("runs", 0)
     st.session_state.setdefault("page", "profile")
     root = Path(profiles_dir or os.environ.get("SOURCESWEEP_PROFILES") or "profiles").resolve()
+    st.session_state._root = str(root)
     profiles = all_profiles(root, st.session_state.get("session_profiles_dir"))
     if "profile" not in st.session_state and profiles:
         latest = sorted(profiles, key=lambda p: max((str(r["ran_at"] or r["date"]) for r in runs_for(p["folder"])), default=""), reverse=True)
