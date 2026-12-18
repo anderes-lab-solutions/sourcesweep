@@ -12,6 +12,7 @@ HTML report:
 - The example reports in `docs/` are re-rendered with the new template (same sources).
 
 Web app:
+- **The app opens with no profiles.** Starting the app on an empty or missing profiles folder crashed with `st.session_state has no attribute "profile"`, and so did deleting the last profile. It now opens on *New profile* with a note on where profiles go, and the folder is created when it can be.
 - **The sidebar closes after you pick a page** on a phone, instead of staying open over the page.
 - **Profile, Run now and Save page sit in one row** on a phone instead of three full-width buttons.
 - **Tables turn into labelled cards on a phone:** the key assets table, the by-asset table and the source list no longer scroll sideways, and the source list shows the whole title.
