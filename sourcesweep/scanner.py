@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 import os
 from pathlib import Path
 
-__version__ = "1.6.3"
+__version__ = "1.6.4"
 UA_NAME = "sourcesweep"
 REPO_URL = "https://github.com/anderes-lab-solutions/sourcesweep"
 
@@ -1291,8 +1291,11 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
 .made:hover,.made:focus-visible{color:var(--ink);border-color:var(--mute)}
 .printmark{display:none}
 @media print{.made,.hbtns,.toc,.tbar,.tools,.chips{display:none}.top{background:#fff;color:#111}.top h1,.brand{color:#111}.layout{display:block}.printmark{display:block;position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:10px;color:#777;background:#fff;padding:4px 0}}
-@media(max-width:1000px){.toc{display:none}}
-@media(max-width:600px){.wrap{padding:0 16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;position:relative;border:0;padding:2px 0 2px 7.5em;white-space:normal!important}.stack td::before{content:attr(data-l);position:absolute;left:0;width:7em;color:var(--mute);font-weight:500}.tr{grid-template-columns:6em minmax(0,1fr) 2.5em}.src{grid-template-columns:minmax(0,1fr)}.sid{display:flex;gap:8px;align-items:center}.sid em{margin:0}.tip{right:auto;left:0;width:min(300px,80vw)}}
+@media(max-width:1000px){.layout{gap:20px}.toc{flex:1 1 100%;max-width:none;margin:0;position:sticky;top:0;z-index:3;flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);padding:8px 0}.toc::-webkit-scrollbar{display:none}.toc .lbl{display:none}.toc a{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:500;min-height:36px;align-items:center}.toc a::before{display:none}h2,h3,.src{scroll-margin-top:64px}}
+@media(pointer:coarse){.cite{position:relative}.cite::after{content:"";position:absolute;inset:-10px -4px}}
+.more{display:block;width:100%;font:500 15px Inter,sans-serif;color:var(--accent);background:#fff;border:0;border-top:1px solid var(--faint);border-radius:0 0 10px 10px;min-height:48px;cursor:pointer}
+.more:hover,.more:focus-visible{background:#EFF6FF;outline:none}
+@media(max-width:600px){.wrap{padding:0 16px}.brief table.assets{min-width:0;table-layout:auto}.stack colgroup{display:none}.brief table.stack tr{padding-inline:12px}.brief table.stack td{padding:3px 0 3px 7.5em;border:0}.hbtn{min-height:44px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;position:relative;border:0;padding:2px 0 2px 7.5em;white-space:normal!important}.stack td::before{content:attr(data-l);position:absolute;left:0;width:7em;color:var(--mute);font-weight:500}.tr{grid-template-columns:6em minmax(0,1fr) 2.5em}.src{grid-template-columns:minmax(0,1fr)}.sid{display:flex;gap:8px;align-items:center}.sid em{margin:0}.tip{right:auto;left:0;width:min(300px,80vw)}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:flex-grow .4s}}
 </style></head><body>
 <header class="top"><div class="wrap">
@@ -1428,15 +1431,22 @@ function card(r) {
     <div class="mt">Matched: ${esc(r.m)}</div>${r.a ? `<details><summary>${r.k === "sec" ? "Filing excerpts" : r.k.includes("trial") ? "Summary" : "Abstract"}</summary><p>${esc(r.a)}</p></details>` : ""}</div></article>`;
 }
 
-function draw() {
+const PAGE = 25, phone = window.matchMedia("(max-width:600px)");
+st.limit = PAGE;
+function draw(keep) {
+  if (!keep) st.limit = PAGE;
   const q = st.q.toLowerCase();
   let list = rows.filter(r => st.types.has(r.k) && (st.rel === 0 || (r.r ?? 0) >= st.rel) &&
     (!q || [r.t, r.v, r.n, r.a, r.m, r.s].join(" ").toLowerCase().includes(q)));
   const num = s => +s.slice(1);
   if (st.sort === "date") list = list.slice().sort((a, b) => (b.d || "").localeCompare(a.d || "") || num(a.s) - num(b.s));
   if (st.sort === "rel") list = list.slice().sort((a, b) => (b.r ?? 0) - (a.r ?? 0) || num(a.s) - num(b.s));
+  // Phones get the first PAGE cards and a "Show more" button; the full list makes the page tens of thousands of pixels tall.
+  const shown = phone.matches ? list.slice(0, st.limit) : list;
   document.getElementById("count").textContent = `Showing ${list.length} of ${rows.length} sources`;
-  document.getElementById("list").innerHTML = list.length ? list.map(card).join("") : `<p class="quiet">No sources match these filters.</p>`;
+  document.getElementById("list").innerHTML = list.length ? shown.map(card).join("") +
+    (shown.length < list.length ? `<button type="button" class="more" id="more">Show ${Math.min(PAGE, list.length - shown.length)} more (${list.length - shown.length} hidden)</button>` : "")
+    : `<p class="quiet">No sources match these filters.</p>`;
   for (const b of tchips.querySelectorAll(".chip")) b.setAttribute("aria-pressed", String(st.types.has(b.dataset.k)));
   try { localStorage.setItem("lw-filter", JSON.stringify({rel: st.rel, sort: st.sort})); } catch (e) {}
 }
@@ -1444,7 +1454,11 @@ function draw() {
 function reveal(id) {
   const r = rows.find(x => x.s === id);
   if (!r) return;
-  if (!document.getElementById(id)) { st.types.add(r.k); st.rel = 0; st.q = ""; document.getElementById("q").value = ""; document.getElementById("rel").value = "0"; draw(); }
+  if (!document.getElementById(id)) {
+    const hidden = st.types.has(r.k) && (st.rel === 0 || (r.r ?? 0) >= st.rel) && !st.q;  // filtered in, but past the phone page
+    if (!hidden) { st.types.add(r.k); st.rel = 0; st.q = ""; document.getElementById("q").value = ""; document.getElementById("rel").value = "0"; }
+    st.limit = Infinity; draw(true);
+  }
   const el = document.getElementById(id);
   if (el) { el.scrollIntoView({block:"start"}); const d = el.querySelector("details"); if (d) d.open = true; }
 }
@@ -1453,6 +1467,8 @@ tchips.addEventListener("click", e => { const b = e.target.closest(".chip"); if 
   st.types.has(b.dataset.k) && st.types.size > 1 ? st.types.delete(b.dataset.k) : st.types.add(b.dataset.k); draw(); });
 document.getElementById("tape").addEventListener("click", e => { const b = e.target.closest("[data-only]"); if (!b) return;
   st.types = new Set([b.dataset.only]); draw(); document.getElementById("sources").scrollIntoView({block:"start"}); });
+document.getElementById("list").addEventListener("click", e => { if (!e.target.closest("#more")) return; st.limit += PAGE; draw(true); });
+phone.addEventListener?.("change", () => draw(true));
 document.getElementById("q").addEventListener("input", e => { st.q = e.target.value; draw(); });
 document.getElementById("rel").addEventListener("change", e => { st.rel = +e.target.value; draw(); });
 document.getElementById("sort").addEventListener("change", e => { st.sort = e.target.value; draw(); });
