@@ -2,8 +2,23 @@
 
 ## 1.6.4 (unreleased)
 
+Phones. The report and the web app were built for a laptop screen; these changes make them readable on a phone without changing the desktop layout.
+
+HTML report:
+- **The asset and test table fits a phone.** Below 600px wide it already turned into one card per row, but kept its 980px desktop width, so labels overlapped values and text ran off the screen. It now fits the screen.
+- **Phones show 25 sources at a time** with a *Show more* button, instead of every source at once (a 300-source report was about 80,000px tall on a phone). Filters, search and sorting still cover every source, and a citation link still jumps to its source, loading it if it isn't shown yet. Laptops and printing still show the full list.
+- **A jump bar on narrow screens.** Below 1000px wide, where the side menu was hidden, the page menu becomes a row of section links that stays at the top while you scroll.
+- **Citation links are easier to tap** on touch screens: each [S#] link has a larger tap area, with no change to how it looks.
+- The example reports in `docs/` are re-rendered with the new template (same sources).
+
 Web app:
 - **The app opens with no profiles.** Starting the app on an empty or missing profiles folder crashed with `st.session_state has no attribute "profile"`, and so did deleting the last profile. It now opens on *New profile* with a note on where profiles go, and the folder is created when it can be.
+- **The sidebar closes after you pick a page** on a phone, instead of staying open over the page.
+- **Profile, Run now and Save page sit in one row** on a phone instead of three full-width buttons.
+- **Tables turn into labelled cards on a phone:** the key assets table, the by-asset table and the source list no longer scroll sideways, and the source list shows the whole title.
+- **Run history keeps its labels on a phone.** Each run is a card with Type, Sources, Directly relevant and Context labelled, instead of a column of unlabelled numbers under the stacked headings.
+- **Save page** files have narrower margins on a phone.
+- Streamlit's *Deploy* button is hidden (`toolbarMode = "minimal"` in `.streamlit/config.toml`).
 
 ## 1.6.3 (2026-12-11)
 

@@ -59,6 +59,9 @@ installs Streamlit and starts the app, on your own Codespaces hours.
 
 Reports open inside the app with download buttons (report, source pack, briefing, or everything as a zip).
 
+On a phone the sidebar closes after you pick a page, the profile buttons sit in one row, and the tables
+(key assets, source list, run history) turn into labelled cards instead of scrolling sideways.
+
 ### Host it from your own repo
 
 The app is part of the package, so a private repo of your own profiles can host it with one file,
@@ -70,7 +73,8 @@ from sourcesweep.webapp import main
 main(profiles_dir="profiles", title="Client scans", subtitle="Powered by SourceSweep")
 ```
 
-and a `requirements.txt` containing `sourcesweep[app]` (or a pinned git URL). Reports committed by the
+and a `requirements.txt` containing `sourcesweep[app]` (or a pinned git URL). To hide Streamlit's *Deploy*
+button, add `.streamlit/config.toml` with `[client]` and `toolbarMode = "minimal"`. Reports committed by the
 scheduled workflow to `profiles/<name>/reports/` then show up on the Profiles and History pages.
 
 ### Public demo mode

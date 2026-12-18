@@ -128,6 +128,30 @@ section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *{color:#94A
 .ss-side-foot{margin-top:26px;border-top:1px solid #1E293B;padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:.82rem}
 .ss-side-foot a{color:#7DD3FC!important;text-decoration:none}.ss-side-foot a:hover{text-decoration:underline}
 .ss-side-foot p{color:#94A3B8!important;font-size:.75rem;margin:8px 0 0}
+.ss-ml{display:none}
+/* phones: Streamlit stacks every column; keep the profile actions in one row, turn tables into labelled cards */
+@media(max-width:640px){
+.block-container{padding-left:1rem;padding-right:1rem;padding-top:3.5rem}
+.st-key-ss_actions [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:6px}
+.st-key-ss_actions [data-testid="stColumn"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+.st-key-ss_actions button{padding-left:6px;padding-right:6px}
+.ss-scroll{overflow-x:visible}
+.ss-table{min-width:0}
+.ss-stack thead{display:none}.ss-stack tr{display:block;padding:10px 0;border-top:1px solid #E5E7EB}
+.ss-stack td{display:block;border:0!important;padding:2px 0 2px 7.5em!important;position:relative}
+.ss-stack td::before{content:attr(data-l);position:absolute;left:0;width:7em;color:#4B5563;font-size:.75rem;line-height:1.9}
+.ss-stack td:first-child{padding-left:0!important;font-size:1rem}.ss-stack td:first-child::before{content:none}
+.ss-srcs thead{display:none}.ss-srcs tr{display:flex;flex-wrap:wrap;gap:0 10px;padding:10px 0;border-top:1px solid #E5E7EB}
+.ss-srcs td{border:0!important;padding:0!important;font-size:.8rem;color:#4B5563}
+.ss-srcs td.ss-title{flex:1 1 100%;order:-1;font-size:.92rem;color:#111827;padding-bottom:2px!important}
+.ss-srcs td[data-l]::before{content:attr(data-l) " ";}
+.st-key-hist_head{display:none}
+[class*="st-key-hist_row_"] [data-testid="stHorizontalBlock"]{flex-flow:row wrap!important;gap:6px 12px!important}
+[class*="st-key-hist_row_"] [data-testid="stColumn"]{min-width:0!important;width:auto!important;flex:1 1 calc(50% - 12px)!important}
+[class*="st-key-hist_row_"] [data-testid="stColumn"]:nth-child(-n+2),[class*="st-key-hist_row_"] [data-testid="stColumn"]:last-child{flex-basis:100%!important}
+.ss-ml{display:block;font-size:.72rem;color:#4B5563;text-transform:uppercase;letter-spacing:.05em}
+.ss-feed .ss-row{grid-template-columns:minmax(0,1fr)}.ss-when{text-align:left}
+}
 </style>
 """
 
@@ -504,7 +528,7 @@ def _overview(p, can_save, use_ai):
         if cfg.get("cadence_days"):
             facts.append(f"runs every {cfg['cadence_days']} days")
         st.markdown(_chips(cfg.get("keywords", []), tail=" · ".join(facts)), unsafe_allow_html=True)
-    with right:
+    with right, st.container(key="ss_actions"):
         b1, b2, b3 = st.columns(3)
         with b1.popover("Profile", width="stretch", icon=":material/tune:"):
             _profile_form(p, can_save)
@@ -702,14 +726,15 @@ def _assets_table_html(rows, lookup, L=None):
             return ""
         return (f"<span class='ss-nw'>{e(str(x.get('date', '')))}</span><br><a href='{e(x.get('url', ''))}' target='_blank' "
                 f"title='{e(x.get('title', ''))}' class='ss-sid'>{e(x.get('mid', ''))}</a>")
+    heads = [L[k] for k in ("asset", "company", "mechanism", "stage", "trial", "result")] + ["Last mention"]
     trs = ""
     for r in rows:
         badge = "<br>" + _pill("New", _NEW) if r["new"] else ""
-        trs += (f"<tr><td><b>{e(plain(r['asset']))}</b>{badge}</td><td>{e(plain(r['company']))}</td>"
-                f"<td>{_cited(r['mechanism'], lookup)}</td><td>{_cited(r['stage'], lookup)}</td><td>{_cited(r['trial'], lookup)}</td>"
-                f"<td>{_cited(r['result'], lookup)}</td><td>{last_cell(r)}</td></tr>")
-    ths = "".join(f"<th>{e(L[k])}</th>" for k in ("asset", "company", "mechanism", "stage", "trial", "result")) + "<th>Last mention</th>"
-    return f"<div class='ss-scroll'><table class='ss-table ss-assets'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
+        cells = [f"<b>{e(plain(r['asset']))}</b>{badge}", e(plain(r["company"])), _cited(r["mechanism"], lookup), _cited(r["stage"], lookup),
+                 _cited(r["trial"], lookup), _cited(r["result"], lookup), last_cell(r)]
+        trs += "<tr>" + "".join(f"<td data-l='{e(h)}'>{c}</td>" for h, c in zip(heads, cells)) + "</tr>"
+    ths = "".join(f"<th>{e(h)}</th>" for h in heads)
+    return f"<div class='ss-scroll'><table class='ss-table ss-assets ss-stack'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
 
 
 def _deck_parts(rows, lookup, L=None):
@@ -731,8 +756,8 @@ def _deck_parts(rows, lookup, L=None):
         trials = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['trial'], lookup)}</li>" for r in ps if plain(r["trial"]))
         found = [r for r in ps if plain(r["result"]) and not plain(r["result"]).lower().startswith(("no results", "no new results"))]
         res = "".join(f"<li><b>{e(short(r['stage']))}</b>: {_cited(r['result'], lookup)}</li>" for r in found) or f"<li class='ss-muted'>{e(L['none'])}</li>"
-        trs += (f"<tr><td>{agent}</td><td>{_cited(g['mechanism'], lookup) or '<span class=ss-muted>Not stated</span>'}</td>"
-                f"<td><ul class='ss-ul'>{trials}</ul></td><td><ul class='ss-ul'>{res}</ul></td></tr>")
+        trs += (f"<tr><td>{agent}</td><td data-l='{e(L['mechanism'])}'>{_cited(g['mechanism'], lookup) or '<span class=ss-muted>Not stated</span>'}</td>"
+                f"<td data-l='{e(L['trials'])}'><ul class='ss-ul'>{trials}</ul></td><td data-l='{e(L['results'])}'><ul class='ss-ul'>{res}</ul></td></tr>")
         cells = [g["asset"] + (f" ({g['aliases']})" if g["aliases"] else ""), plain(g["company"]), plain(top["stage"]),
                  plain(g["mechanism"]) or "Not stated",
                  "\n".join(f"{short(r['stage'])}: {plain(r['trial'])}" for r in ps if plain(r["trial"])),
@@ -740,7 +765,7 @@ def _deck_parts(rows, lookup, L=None):
         flat.append(cells)
         md.append("| " + " | ".join(c.replace("|", "/").replace("\n", "<br>") for c in cells) + " |")
     ths = "".join(f"<th>{e(h)}</th>" for h in (L["agent"], L["mechanism"], L["trials"], L["results"]))
-    table = f"<div class='ss-scroll'><table class='ss-table ss-deck'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
+    table = f"<div class='ss-scroll'><table class='ss-table ss-deck ss-stack'><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>"
     return table, flat, md, len(groups)
 
 
@@ -818,7 +843,7 @@ def export_html(p, rs=None):
 <title>{e(cfg['name'])} · SourceSweep snapshot {date.today().isoformat()}</title>
 <style>{css}
 body{{margin:0;background:#F8FAFC;color:#111827;font-family:'Source Sans 3','Source Sans Pro',-apple-system,'Segoe UI',Roboto,Arial,sans-serif}}
-main{{max-width:1360px;margin:0 auto;padding:36px 28px 48px}}
+main{{max-width:1360px;margin:0 auto;padding:36px 28px 48px}}@media(max-width:640px){{main{{padding:20px 16px 32px}}}}
 .ss-card{{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:18px 20px;margin:0 0 16px}}
 .ss-two{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}@media(max-width:900px){{.ss-two{{grid-template-columns:1fr}}}}
 .ss-runs{{list-style:none;margin:0;padding:0;font-size:.9rem}}.ss-runs li{{padding:6px 0;border-top:1px solid #F1F5F9}}
@@ -871,12 +896,12 @@ def _source_list(p):
     st.markdown(f"<p class='ss-muted'>{len(rows)} of {len(srcs)} sources from {len(m['runs'])} run{'s' if len(m['runs']) != 1 else ''}. "
                 "M# IDs stay the same across runs; the Key assets table cites them.</p>", unsafe_allow_html=True)
     trs = "".join(
-        f"<tr id='{e(x['mid'])}'><td class='ss-nw'><b>{e(x['mid'])}</b></td><td>{e(master.KIND.get(x['kind'], x['kind']))}</td>"
-        f"<td class='ss-nw'>{e(str(x.get('date', '')))}</td><td>{e(master.REL.get(x.get('rel'), ''))}</td>"
-        f"<td><a href='{e(x.get('url', ''))}' target='_blank'>{e(x.get('title', '')[:160])}</a>"
+        f"<tr id='{e(x['mid'])}' class='ss-src'><td class='ss-nw ss-meta'><b>{e(x['mid'])}</b></td><td class='ss-meta'>{e(master.KIND.get(x['kind'], x['kind']))}</td>"
+        f"<td class='ss-nw ss-meta'>{e(str(x.get('date', '')))}</td><td class='ss-meta'>{e(master.REL.get(x.get('rel'), ''))}</td>"
+        f"<td class='ss-title'><a href='{e(x.get('url', ''))}' target='_blank'>{e(x.get('title', '')[:160])}</a>"
         + (f"<div class='ss-note'>{e(x['note'])}</div>" if x.get("note") else "")
-        + f"</td><td class='ss-nw'>{e(x.get('first_seen', ''))}</td></tr>" for x in rows[:500])
-    st.markdown("<div class='ss-scroll'><table class='ss-table'><thead><tr><th>ID</th><th>Type</th><th>Date</th><th>Relevance</th>"
+        + f"</td><td class='ss-nw' data-l='First seen'>{e(x.get('first_seen', ''))}</td></tr>" for x in rows[:500])
+    st.markdown("<div class='ss-scroll'><table class='ss-table ss-srcs'><thead><tr><th>ID</th><th>Type</th><th>Date</th><th>Relevance</th>"
                 f"<th>Source</th><th>First seen</th></tr></thead><tbody>{trs}</tbody></table></div>", unsafe_allow_html=True)
     if len(rows) > 500:
         st.caption(f"Showing the newest 500; narrow the filters or download the full list.")
@@ -1081,7 +1106,7 @@ def _history_tab(profiles):
         return
     rows.sort(key=lambda x: str(x[1]["ran_at"] or x[1]["date"]), reverse=True)
     widths = [1.4, 2.2, 1.4, 0.8, 1, 0.8, 1]
-    head = st.columns(widths, vertical_alignment="center")
+    head = st.container(key="hist_head").columns(widths, vertical_alignment="center")
     for c, t in zip(head, ("Profile", "Run", "Type", "Sources", "Directly relevant", "Context", "")):
         c.markdown(f"<p class='ss-th'>{t}</p>", unsafe_allow_html=True)
     for n, (p, r) in enumerate(rows):
@@ -1089,15 +1114,24 @@ def _history_tab(profiles):
             c = st.columns(widths, vertical_alignment="center")
             c[0].markdown(f"**{html.escape(p['cfg']['name'])}**")
             c[1].markdown(html.escape(_when_tz(r["ran_at"]) if r["ran_at"] else f"{r['date']} (time not recorded)"))
-            c[2].markdown(html.escape(_run_kind(r)))
-            for i, k in ((3, "total"), (4, "direct"), (5, "context")):
-                c[i].markdown("–" if r[k] is None else str(r[k]))
+            c[2].markdown(f"<span class='ss-ml'>Type</span>{html.escape(_run_kind(r))}", unsafe_allow_html=True)
+            for i, k, lab in ((3, "total", "Sources"), (4, "direct", "Directly relevant"), (5, "context", "Context")):
+                c[i].markdown(f"<span class='ss-ml'>{lab}</span>" + ("–" if r[k] is None else str(r[k])), unsafe_allow_html=True)
             if c[6].button("Open", key=f"hist_open_{n}", type="primary", width="stretch"):
                 st.session_state.view = {"path": r["path"], "title": f"{p['cfg']['name']} · {r['path'].name}", "stem": _stem(p["cfg"]), "ts": _ts(r.get("ran_at"), r["path"].name)}
                 st.rerun()
 
 
 # ------------------------------------------------------------------ app
+
+def _close_sidebar_on_phone():
+    """On a phone the sidebar covers the page, and Streamlit leaves it open after you pick a page. Close it."""
+    import streamlit.components.v1 as components
+    components.html("""<script>
+const w = window.parent, b = w.document.querySelector('[data-testid="stSidebarCollapseButton"] button');
+if (b && w.matchMedia("(max-width: 768px)").matches) b.click();
+</script>""", height=0)
+
 
 def _sidebar(profiles, title, subtitle=""):
     page = st.session_state.page
@@ -1110,6 +1144,7 @@ def _sidebar(profiles, title, subtitle=""):
         for key, label, icon in (("adhoc", "One-off scan", ":material/search:"), ("history", "Run history", ":material/history:")):
             if st.button(label, key=f"nav_{key}", type="tertiary", width="stretch", icon=icon):
                 st.session_state.page, st.session_state.view = key, None
+                st.session_state._close_nav = True
                 st.rerun()
         st.markdown("<p class='ss-side-label'>Profiles</p>", unsafe_allow_html=True)
         for p in profiles:
@@ -1119,9 +1154,11 @@ def _sidebar(profiles, title, subtitle=""):
                          help="Kept for this session only. Open Profile to download profile.json and keep it." if p.get("session")
                          else ("Example profile: you can run it, not change or delete it." if locked else None)):
                 st.session_state.page, st.session_state.profile, st.session_state.view = "profile", p["slug"], None
+                st.session_state._close_nav = True
                 st.rerun()
         if st.button("New profile", key="nav_new", type="tertiary", width="stretch", icon=":material/add:"):
             st.session_state.page, st.session_state.view = "new", None
+            st.session_state._close_nav = True
             st.rerun()
         st.markdown("<p class='ss-side-label'>AI screening</p>", unsafe_allow_html=True)
         if _demo() or not _secret("ANTHROPIC_API_KEY"):
@@ -1173,6 +1210,8 @@ def main(profiles_dir=None, title="SourceSweep™", subtitle="Cited competitive 
 
     st.markdown(CSS, unsafe_allow_html=True)
     use_ai = _sidebar(profiles, title, subtitle)
+    if st.session_state.pop("_close_nav", False):
+        _close_sidebar_on_phone()
     if _demo():
         st.info(f"Public demo. Nothing is saved (profiles you create last for this visit only), scans look back at most {DEMO_MAX_DAYS} days and each visit gets "
                 f"{DEMO_RUNS_PER_SESSION} runs. Paste your own Anthropic API key in the sidebar for AI screening and "
